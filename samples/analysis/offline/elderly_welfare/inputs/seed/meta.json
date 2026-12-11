@@ -1,0 +1,11 @@
+{
+  "analysis_year": 2025,
+  "base_year": 2020,
+  "trend_years": [
+    2015,
+    2020,
+    2025
+  ],
+  "counts": {},
+  "source": "synthetic_demo_only"
+}

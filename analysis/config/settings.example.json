@@ -1,0 +1,33 @@
+{
+  "work_root": "./실행결과",
+  "stage_settings": {
+    "commercial_poi_analysis": {
+      "CARD_DIR": "",
+      "MASTER_DIR": "",
+      "OUTPUT_DIR": "",
+      "LOG_DIR": "",
+      "TARGET_YM": ""
+    }
+  },
+  "path_bindings": {
+    "commercial_card_etl.path_01": "",
+    "commercial_card_etl.path_02": "",
+    "commercial_card_etl.path_03": "",
+    "commercial_grid_mapping.path_01": "",
+    "commercial_grid_mapping.path_02": "",
+    "commercial_grid_mapping.path_03": "",
+    "settlement_card_etl.path_01": "",
+    "settlement_card_etl.path_02": "",
+    "settlement_card_etl.path_03": "",
+    "settlement_public_data.path_01": "",
+    "settlement_public_data.path_02": "",
+    "settlement_analysis.path_01": ""
+  },
+  "deprecated": true,
+  "replacement_profiles": {
+    "commercial": "config/commercial.json",
+    "settlement": "config/settlement.json",
+    "jecheon_poi": "config/jecheon_poi.json",
+    "population_risk": "config/population_risk.json"
+  }
+}

@@ -1,0 +1,4 @@
+mlflow==3.18.0
+psycopg2-binary
+psycopg[binary]>=3,<4
+boto3

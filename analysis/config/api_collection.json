@@ -1,0 +1,570 @@
+{
+  "analysis_catalog": "datahub_sources.json",
+  "providers": {
+    "broker": {
+      "url": "https://broker.example.invalid/entities",
+      "selector_param": "type",
+      "credential_env": "CB_SERVICE_BROKER_TOKEN",
+      "credential_header": "Authorization",
+      "credential_prefix": "Bearer ",
+      "context_base": "https://context.example.invalid"
+    },
+    "file_etl": {
+      "url": "https://file-etl.example.invalid/entities",
+      "selector_param": "dataset",
+      "credential_env": "CB_FILE_ETL_API_KEY",
+      "credential_header": "X-API-Key",
+      "require_count": true,
+      "unverified_totals": [
+        10000
+      ]
+    }
+  },
+  "datasets": {
+    "01": {
+      "provider": "broker",
+      "selector": "UniversityInfo",
+      "context": "university-info-context",
+      "table": "tn_univ_lctn_stat",
+      "hold": "브로커 주소 보정 결과 제공 회신 대기"
+    },
+    "02": {
+      "provider": "broker",
+      "selector": "UrbanPark",
+      "context": "urban-park-context",
+      "table": "tn_city_park_stat",
+      "hold": "브로커 주소 보정 결과 제공 회신 대기"
+    },
+    "03": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_03",
+      "table": "tn_rgst_frgnr_rgn_age_stat",
+      "period_fields": [
+        "stdr_yr"
+      ],
+      "scope_field": "stdr_yr",
+      "scope_digits": 4,
+      "scope_optional": true
+    },
+    "04": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_04",
+      "table": "tn_prps_od_sgg_stat",
+      "period_fields": [
+        "stdr_yr"
+      ],
+      "page_size": 1000,
+      "max_pages": 300
+    },
+    "05": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_05",
+      "table": "tn_prps_od_cb_dtl_stat",
+      "period_fields": [
+        "stdr_yr"
+      ],
+      "page_size": 1000,
+      "max_pages": 600
+    },
+    "06": {
+      "source_kind": "api",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_06",
+      "table": "tn_bus_sttn_info_stat",
+      "hold": "TAGO API의 서비스브로커 연계 확인 대기. 기존 File ETL은 점검 조회용."
+    },
+    "07": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_07",
+      "table": "tn_store_zone_stat",
+      "page_size": 1000,
+      "max_pages": 600,
+      "page_workers": 3,
+      "page_retries": 3
+    },
+    "08": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_08",
+      "table": "tn_hh_mbr_cnt_hh_stat",
+      "period_fields": [
+        "stdr_yr",
+        "stdr_mm"
+      ],
+      "collection_since_year": "2025",
+      "page_size": 1000,
+      "max_pages": 300
+    },
+    "09": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_09",
+      "table": "tn_trnsport_mns_od_stat",
+      "period_fields": [
+        "reference_year"
+      ],
+      "scope_kind": "transport_origin",
+      "page_size": 1000,
+      "max_pages": 600
+    },
+    "10": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_10",
+      "table": "tn_bus_trmnl_info_stat"
+    },
+    "11": {
+      "source_kind": "api",
+      "provider": "broker",
+      "selector": "ApartmentTradeDetail",
+      "context": "apartment-trade-detail-context",
+      "table": "tn_apt_actl_deal_stat",
+      "period_fields": [
+        "dealYear",
+        "dealMonth"
+      ]
+    },
+    "12": {
+      "provider": "broker",
+      "selector": "DaycareBasicInfo",
+      "context": "daycare-basic-info-context",
+      "table": "tn_childcare_bsc_info_stat",
+      "hold": "브로커 주소 보정 결과 제공 회신 대기"
+    },
+    "13": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_13",
+      "table": "tn_induty_ksic_map_stat"
+    },
+    "14": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_14",
+      "table": "tn_adstr_age_popltn_stat",
+      "period_fields": [
+        "stdr_yr",
+        "stdr_mm"
+      ],
+      "scope_kind": "resident_population",
+      "page_size": 1000,
+      "max_pages": 2000
+    },
+    "15": {
+      "provider": "broker",
+      "selector": "KindergartenGeneralInfo",
+      "context": "kindergarten-general-info-context",
+      "table": "tn_kndrgtn_bsc_info_stat",
+      "hold": "브로커 주소·좌표 보정 결과 제공 회신 대기"
+    },
+    "16": {
+      "provider": "broker",
+      "selector": "TraditionalMarket",
+      "context": "traditional-market-context",
+      "table": "tn_trdit_market_stat",
+      "hold": "브로커 주소 보정 결과 제공 회신 대기"
+    },
+    "17": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_17",
+      "table": "tn_adstr_dth_del_stat",
+      "period_fields": [
+        "stdr_yr",
+        "stdr_mm"
+      ],
+      "collection_since_year": "2025",
+      "page_size": 1000,
+      "max_pages": 300
+    },
+    "18": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_18",
+      "table": "tn_adstr_brth_reg_stat",
+      "period_fields": [
+        "stdr_yr",
+        "stdr_mm"
+      ],
+      "collection_since_year": "2025",
+      "page_size": 1000,
+      "max_pages": 300
+    },
+    "19": {
+      "provider": "broker",
+      "selector": "ParkingLot",
+      "context": "parking-lot-context",
+      "table": "tn_parking_lctn_stat",
+      "hold": "브로커 주소·좌표 보정 결과 제공 회신 대기"
+    },
+    "20": {
+      "source_kind": "api",
+      "provider": "broker",
+      "selector": "HpBasisOuln",
+      "context": "housing-permit-basis-context",
+      "table": "tn_hs_prms_stat",
+      "period_fields": [
+        "apprvDay"
+      ]
+    },
+    "21": {
+      "source_kind": "api",
+      "table": "tn_lcl_gov_large_store_stat",
+      "hold": "대규모·준대규모점포 원천 API의 서비스브로커 연계 확인 대기"
+    },
+    "22": {
+      "provider": "broker",
+      "selector": "Hospital",
+      "context": "hospital-context",
+      "table": "tn_lcl_gov_hospitals_stat",
+      "hold": "브로커 주소 보정 결과 제공 회신 대기"
+    },
+    "23": {
+      "provider": "broker",
+      "selector": "SwimmingPoolBiz",
+      "context": "swimming-pool-biz-context",
+      "table": "tn_lcl_gov_swimming_pools_stat",
+      "hold": "브로커 주소 보정 결과 제공 회신 대기"
+    },
+    "24": {
+      "provider": "broker",
+      "selector": "Clinic",
+      "context": "clinic-context",
+      "table": "tn_lcl_gov_clinics_stat",
+      "hold": "브로커 주소 보정 결과 제공 회신 대기"
+    },
+    "25": {
+      "provider": "broker",
+      "selector": "SportsComplex",
+      "context": "sports-complex-context",
+      "table": "tn_lcl_gov_cprs_spts_fclt_stat",
+      "hold": "허가취소일 제공 여부 확인 대기"
+    },
+    "26": {
+      "provider": "broker",
+      "selector": "FitnessGym",
+      "context": "fitness-gym-context",
+      "table": "tn_lcl_gov_fitness_centers_stat",
+      "hold": "허가취소일 제공 여부 확인 대기"
+    },
+    "27": {
+      "provider": "broker",
+      "selector": "SportsDojo",
+      "context": "sports-dojo-context",
+      "table": "tn_lcl_gov_martial_arts_dojo_stat",
+      "hold": "허가취소일 제공 여부 확인 대기"
+    },
+    "28": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_28",
+      "table": "tn_cadastral_stat",
+      "period_fields": [
+        "stdr_yr"
+      ]
+    },
+    "29": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_29",
+      "table": "tn_rlroad_sttn_info_stat"
+    },
+    "30": {
+      "source_kind": "api",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_30",
+      "table": "tn_emhsch_lctn_stat",
+      "hold": "학교 위치 API의 서비스브로커 운영 유형 확인 대기. 기존 File ETL은 점검 조회용."
+    },
+    "31": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "pnu",
+      "region_code": "43130",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_yeongdong": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_YEONGDONG",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "pnu",
+      "region_code": "43740",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_eumseong": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_EUMSEONG",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43770",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_jecheon": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_JECHEON",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43150",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_goesan": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_GOESAN",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43760",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_okcheon": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_OKCHEON",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43730",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_jincheon": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_JINCHEON",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43750",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_boeun": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_BOEUN",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43720",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_danyang": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_DANYANG",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43800",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_sangdang": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_SANGDANG",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43111",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_cheongwon": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_CHEONGWON",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43114",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_heungdeok": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_HEUNGDEOK",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43113",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_seowon": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_SEOWON",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43112",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "31_jeungpyeong": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_31_JEUNGPYEONG",
+      "table": "tn_lnd_chrctr_stat",
+      "scope_kind": "land_parcel",
+      "parcel_field": "parcel_id",
+      "region_code": "43745",
+      "page_size": 500,
+      "max_pages": 1000,
+      "page_retries": 2
+    },
+    "32": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_32",
+      "table": "tn_adstr_stdg_dong_map",
+      "page_size": 1000,
+      "max_pages": 200
+    },
+    "33": {
+      "source_kind": "api",
+      "provider": "broker",
+      "selector": "DT118NSAUPN78",
+      "context": "kosis-context",
+      "table": "tn_biz_emply_stat",
+      "period_fields": [
+        "prdDe"
+      ]
+    },
+    "34": {
+      "source_kind": "api",
+      "provider": "broker",
+      "selector": "DT1YL20921",
+      "context": "kosis-context",
+      "table": "tn_fsc_indep_rt_stat",
+      "period_fields": [
+        "prdDe"
+      ]
+    },
+    "35": {
+      "source_kind": "api",
+      "provider": "broker",
+      "selector": "DT1YL20921",
+      "context": "kosis-context",
+      "table": "tn_cbn_fsc_indep_rt_stat",
+      "period_fields": [
+        "prdDe"
+      ]
+    },
+    "36": {
+      "provider": "broker",
+      "selector": "INH1B26001A022",
+      "context": "kosis-context",
+      "table": "tn_inout_popltn_stat",
+      "hold": "전입 조회 가능. 충북 시군구 전출 제공 경로 확인 대기"
+    },
+    "37": {
+      "source_kind": "api",
+      "provider": "broker",
+      "selector": "DT1B8000I",
+      "context": "kosis-context",
+      "table": "tn_brth_rt_stat",
+      "period_fields": [
+        "prdDe"
+      ]
+    },
+    "38": {
+      "source_kind": "api",
+      "provider": "broker",
+      "selector": "DT1YL20642",
+      "context": "kosis-context",
+      "table": "tn_youth_mvmn_rt_stat",
+      "period_fields": [
+        "prdDe"
+      ]
+    },
+    "40": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_40",
+      "table": "tn_senior_welfare_fclt_stat",
+      "page_size": 1000
+    },
+    "41": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_41",
+      "table": "tn_jecheon_inout_popltn_stat",
+      "period_fields": [
+        "stdr_yr"
+      ]
+    },
+    "42": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_42",
+      "table": "living_population_{month}",
+      "scope_field": "stdr_ymd",
+      "scope_digits": 8,
+      "scope_region_field": {
+        "10": "adstr_dong_cd"
+      },
+      "max_pages": 18000
+    },
+    "43": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_43",
+      "table": "tn_living_mvmn_od_stat",
+      "scope_field": "stdr_ym",
+      "scope_digits": 6,
+      "scope_region_field": {
+        "5": "d_sgg_cd",
+        "10": "d_adstr_dong_cd"
+      },
+      "max_pages": 30000
+    },
+    "44": {
+      "source_kind": "file",
+      "provider": "file_etl",
+      "selector": "SET_DATASET_44",
+      "table": "tn_card_cnsm_grid_stat",
+      "scope_field": "stdr_ymd",
+      "scope_digits": 8,
+      "scope_region_field": {
+        "10": "adstr_dong_cd"
+      },
+      "max_pages": 15000
+    }
+  }
+}

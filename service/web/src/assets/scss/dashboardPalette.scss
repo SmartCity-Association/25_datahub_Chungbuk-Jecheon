@@ -1,0 +1,76 @@
+// The land-statistics screen is the shared portal colour reference.
+$background: #0c121e;
+$navigation: #0f1726;
+$panel: #172131;
+$surface: #111a2a;
+$selected: #1b2942;
+$line: #283952;
+$text: #e7eef6;
+$muted: #9db2c7;
+$accent: #71c8f4;
+$blue: #5079c9;
+
+@mixin tokens {
+  --dash-bg: #{$background};
+  --dash-panel: #{$panel};
+  --dash-panel-alt: #{$surface};
+  --dash-selected: #{$selected};
+  --dash-line: #{$line};
+  --dash-text: #{$text};
+  --dash-muted: #{$muted};
+  --dash-cyan: #{$accent};
+  --dash-blue: #{$blue};
+  --dash-control-line: #415e84;
+  --dash-control-text: #c8ddf2;
+  --dash-hover: #22324c;
+  --dash-map: #172234;
+  --active: var(--dash-cyan);
+  --active_light: #71c8f41a;
+  --active_sub: var(--dash-selected);
+  --font_main: var(--dash-text);
+  --font_sub: var(--dash-muted);
+  --font_des: var(--dash-control-text);
+  --font_placeholder: var(--dash-muted);
+  --font_gray: var(--dash-muted);
+  --black: var(--dash-text);
+  --border1: var(--dash-line);
+  --bg: var(--dash-panel-alt);
+  --bg-black: var(--dash-bg);
+}
+
+@mixin chrome {
+  .dashboard-nav { background: $navigation; border-color: var(--dash-line); }
+  .dashboard-heading { background: var(--dash-bg); border-color: var(--dash-line); }
+  .dashboard-home { background: var(--dash-selected); border-color: var(--dash-control-line); color: var(--dash-text); }
+  .dashboard-home:hover { background: var(--dash-hover); border-color: var(--dash-cyan); }
+  .dashboard-links > a, .dashboard-menu summary, .dashboard-brand p { color: var(--dash-muted); }
+  .dashboard-links > a.router-link-active { color: var(--dash-cyan); border-color: var(--dash-cyan); }
+  .dashboard-account { border-color: var(--dash-line); }
+  .dashboard-user, .dashboard-login { color: var(--dash-text); }
+  .assistant-context-button { background: var(--dash-selected); border-color: var(--dash-control-line); color: var(--dash-control-text); }
+  .assistant-context-button:hover { background: var(--dash-hover); border-color: var(--dash-cyan); }
+  .dashboard-menu-items { background: var(--dash-panel); border-color: var(--dash-line); }
+  .dashboard-menu-items a { color: var(--dash-control-text); }
+  .dashboard-menu-items a:hover, .dashboard-menu-items a:focus-visible { background: var(--dash-selected); color: var(--dash-cyan); }
+  button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline-color: var(--dash-cyan); }
+  * { scrollbar-color: var(--dash-control-line) var(--dash-panel-alt); }
+  *::-webkit-scrollbar { background: var(--dash-panel-alt); }
+  *::-webkit-scrollbar-thumb { background: var(--dash-control-line); }
+
+  .dark-boundary-map { background: var(--dash-map); }
+  .dark-map-controls button { background: var(--dash-panel-alt); border-color: var(--dash-line); color: var(--dash-control-text); }
+  .dark-map-controls button:hover { background: var(--dash-blue); color: white; }
+  .dark-map-label, .dark-map-tip, .dark-map-poi-tip, .dark-map-cluster-list {
+    background: var(--dash-panel-alt); border-color: var(--dash-control-line); color: var(--dash-text);
+  }
+  .dark-map-source, .dark-map-empty, .dark-map-cluster-list .cluster-list-hint,
+  .dark-map-cluster-list li p, .dark-map-poi-tip p { color: var(--dash-muted); }
+  .dark-map-cluster-list li { border-color: var(--dash-line); }
+  .dark-map-cluster-list li span, .dark-map-poi-tip span { color: var(--dash-cyan); }
+  .dark-map-cluster-list footer button { background: var(--dash-selected); border-color: var(--dash-control-line); color: var(--dash-control-text); }
+  .region-polygon-map .rp-mode { background: var(--dash-panel-alt); border-color: var(--dash-control-line); }
+  .region-polygon-map .rp-mode button { color: var(--dash-muted); }
+  .region-polygon-map .rp-mode button[aria-pressed='true'] { background: var(--dash-blue); color: white; }
+  .region-polygon-map .rp-label, .map-hover-tooltip { background: var(--dash-panel-alt); border-color: var(--dash-control-line); color: var(--dash-text); }
+  .region-polygon-map .rp-error { background: var(--dash-panel-alt); }
+}

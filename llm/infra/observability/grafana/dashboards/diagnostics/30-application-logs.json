@@ -1,0 +1,61 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [{"asDropdown": false, "includeVars": true, "keepTime": true, "tags": [], "targetBlank": false, "title": "전체 운영 현황", "type": "link", "url": "/d/smartcity-global-ops/global-operations"}],
+  "panels": [
+    {
+      "datasource": {"type": "loki", "uid": "loki"},
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "decimals": 0, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 1}, {"color": "red", "value": 10}]}, "unit": "short"}, "overrides": []},
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0},
+      "id": 1,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [{"expr": "sum(count_over_time({job=\"docker\",compose_project=~\"$log_project\",service_name=~\"$service\"} |~ \"(?i)(warn(ing)?|error|critical|exception|traceback|fail(ed|ure)?|unauthori[sz]ed|timeout|timed out)\" [$__range]))", "queryType": "instant", "refId": "A"}],
+      "title": "경고 / 오류",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "loki", "uid": "loki"},
+      "fieldConfig": {"defaults": {"color": {"mode": "palette-classic"}, "custom": {"drawStyle": "line", "fillOpacity": 8, "lineInterpolation": "smooth", "lineWidth": 2, "pointSize": 5, "showPoints": "never", "spanNulls": true}, "unit": "short"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 18, "x": 6, "y": 0},
+      "id": 2,
+      "options": {"legend": {"calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [{"expr": "sum by (service_name, level) (count_over_time({job=\"docker\",compose_project=~\"$log_project\",service_name=~\"$service\",level=~\"$level\"}[$__interval]))", "legendFormat": "{{service_name}} / {{level}}", "refId": "A"}],
+      "title": "서비스 및 로그 수준별 이벤트",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "loki", "uid": "loki"},
+      "gridPos": {"h": 12, "w": 10, "x": 0, "y": 8},
+      "id": 3,
+      "options": {"dedupStrategy": "none", "enableLogDetails": true, "prettifyLogMessage": false, "showCommonLabels": false, "showLabels": false, "showTime": true, "sortOrder": "Descending", "wrapLogMessage": true},
+      "targets": [{"expr": "{job=\"docker\",compose_project=~\"$log_project\",service_name=~\"$service\"} |~ \"(?i)(warn(ing)?|error|critical|exception|traceback|fail(ed|ure)?|unauthori[sz]ed|timeout|timed out)\"", "refId": "A"}],
+      "title": "경고 및 오류",
+      "type": "logs"
+    },
+    {
+      "datasource": {"type": "loki", "uid": "loki"},
+      "gridPos": {"h": 12, "w": 14, "x": 10, "y": 8},
+      "id": 4,
+      "options": {"dedupStrategy": "none", "enableLogDetails": true, "prettifyLogMessage": false, "showCommonLabels": false, "showLabels": false, "showTime": true, "sortOrder": "Descending", "wrapLogMessage": true},
+      "targets": [{"expr": "{job=\"docker\",compose_project=~\"$log_project\",service_name=~\"$service\",level=~\"$level\"} |~ \"$search\"", "refId": "A"}],
+      "title": "선택한 서비스 로그",
+      "type": "logs"
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 38,
+  "tags": ["smartcity", "logs", "loki"],
+  "templating": {"list": [
+    {"current": {"selected": true, "text": "충북", "value": "sc-chungbuk-app"}, "includeAll": false, "label": "Tenant 프로젝트", "multi": false, "name": "log_project", "options": [{"selected": true, "text": "충북", "value": "sc-chungbuk-app"}], "query": "충북 : sc-chungbuk-app", "type": "custom"},
+    {"allValue": ".*", "current": {"selected": true, "text": "전체", "value": "$__all"}, "datasource": {"type": "loki", "uid": "loki"}, "definition": "label_values({job=\"docker\",compose_project=~\"$log_project\"}, service_name)", "includeAll": true, "label": "서비스", "multi": true, "name": "service", "options": [], "query": "label_values({job=\"docker\",compose_project=~\"$log_project\"}, service_name)", "refresh": 1, "type": "query"},
+    {"allValue": ".*", "current": {"selected": true, "text": "전체", "value": "$__all"}, "includeAll": true, "label": "로그 수준", "multi": true, "name": "level", "options": [], "query": "debug,info,warn,warning,error,critical", "type": "custom"},
+    {"current": {"selected": true, "text": "", "value": ""}, "label": "검색 정규식", "name": "search", "options": [{"selected": true, "text": "", "value": ""}], "query": "", "type": "textbox"}
+  ]},
+  "time": {"from": "now-1h", "to": "now"},
+  "timezone": "browser",
+  "title": "애플리케이션 로그",
+  "uid": "smartcity-app-logs",
+  "version": 1
+}

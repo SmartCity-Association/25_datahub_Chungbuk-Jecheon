@@ -1,0 +1,2990 @@
+{
+  "models": {
+    "commercial": [
+      {
+        "source": "tb_cbsm_dong_summary",
+        "target": "tn_dong_cmrcldstrct_vtlty_anls_rslt",
+        "pk": [
+          "mois_dong_cd",
+          "crtr_ym"
+        ],
+        "columns": [
+          {
+            "source": "mois_dong_cd",
+            "target": "mois_dong_cd",
+            "db_type": "VARCHAR(10)",
+            "transform": "identity"
+          },
+          {
+            "source": "crtr_ym",
+            "target": "crtr_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_cd",
+            "target": "sigun_cd",
+            "db_type": "VARCHAR(5)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_nm",
+            "target": "sigun_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "gu_nm",
+            "target": "sgg_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "region_name"
+          },
+          {
+            "source": "dong_nm",
+            "target": "dong_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "attract_score",
+            "target": "attract_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "operate_score",
+            "target": "oper_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "stable_score",
+            "target": "stbl_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "env_score",
+            "target": "env_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "space_score",
+            "target": "spce_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "attract_stay_score",
+            "target": "attract_stay_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "attract_density_score",
+            "target": "attract_dnsty_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "operate_spend_score",
+            "target": "oper_cnsm_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "operate_prod_score",
+            "target": "oper_prdctv_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "stable_startup_score",
+            "target": "stbl_stup_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "stable_survival_score",
+            "target": "stbl_srvl_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "env_infra_score",
+            "target": "env_infra_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "env_mix_score",
+            "target": "env_mix_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "space_transit_score",
+            "target": "spce_pbtr_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "space_car_score",
+            "target": "spce_car_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "dom_pop_score",
+            "target": "ppltn_sect_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "dom_econ_score",
+            "target": "ecnm_sect_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "dom_infra_score",
+            "target": "infra_sect_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "dom_land_score",
+            "target": "land_sect_scr",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "commercial_score",
+            "target": "cmrcldstrct_vtlty_snths_idx",
+            "db_type": "NUMERIC(6,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "lifecycle_nm",
+            "target": "lifecycle_nm",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "persona_nm",
+            "target": "persona_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "avg_demand_idx",
+            "target": "avg_potntl_dmd_idx",
+            "db_type": "NUMERIC(6,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "is_reliable",
+            "target": "crtr_stsf_yn",
+            "db_type": "CHAR(1)",
+            "transform": "bool_yn"
+          },
+          {
+            "source": "top_neg_1",
+            "target": "sbpt_rnk1_idct_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "top_neg_2",
+            "target": "sbpt_rnk2_idct_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "top_pos_1",
+            "target": "strpt_rnk1_idct_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "reason_text",
+            "target": "idct_jgmt_rsn",
+            "db_type": "VARCHAR(1000)",
+            "transform": "identity"
+          },
+          {
+            "source": "pop_cnt",
+            "target": "ppltn_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "pop_60p_cnt",
+            "target": "age60ge_ppltn_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "hh_cnt",
+            "target": "hh_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "hh_one_cnt",
+            "target": "onepsn_hh_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "frgnr_cnt",
+            "target": "reg_frgnr_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "store_active_cnt",
+            "target": "crtr_sals_stor_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "store_base_cnt",
+            "target": "bscs_sals_stor_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "store_open_cnt",
+            "target": "opbiz_stor_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "store_close_cnt",
+            "target": "clsbiz_stor_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "card_amt",
+            "target": "crcd_use_amt",
+            "db_type": "NUMERIC(15,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "card_outer_amt",
+            "target": "otsd_sigun_crcd_use_amt",
+            "db_type": "NUMERIC(15,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "card_weekend_amt",
+            "target": "wknd_crcd_use_amt",
+            "db_type": "NUMERIC(15,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "card_month_cnt",
+            "target": "crcd_tot_mcnt",
+            "db_type": "NUMERIC(3,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "lp_davg",
+            "target": "avg_dlylvng_ppltn_cnt",
+            "db_type": "NUMERIC(10,3)",
+            "transform": "identity"
+          },
+          {
+            "source": "lp_wd_davg",
+            "target": "wkdy_avg_dlylvng_ppltn_cnt",
+            "db_type": "NUMERIC(10,3)",
+            "transform": "identity"
+          },
+          {
+            "source": "lp_we_davg",
+            "target": "wknd_avg_dlylvng_ppltn_cnt",
+            "db_type": "NUMERIC(10,3)",
+            "transform": "identity"
+          },
+          {
+            "source": "model_version",
+            "target": "anls_mdl_ver_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "index_def",
+            "target": "idx_crtr_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "std_method",
+            "target": "stndrz_mthd_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "weight_scheme",
+            "target": "wgvl_aplcn_mthd_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "ref_date",
+            "target": "calc_crtr_ymd",
+            "db_type": "CHAR(8)",
+            "transform": "date8"
+          },
+          {
+            "source": null,
+            "target": "sgg_cd",
+            "db_type": "VARCHAR(5)",
+            "transform": "derived_region",
+            "region_code_source": "mois_dong_cd"
+          }
+        ]
+      },
+      {
+        "source": "tb_cbsm_dong_dist",
+        "target": "tn_dong_cmrcldstrct_vtlty_dstb_stats",
+        "pk": [
+          "mois_dong_cd",
+          "crtr_ym",
+          "dstb_type_cd",
+          "dstb_artcl_cd"
+        ],
+        "columns": [
+          {
+            "source": "mois_dong_cd",
+            "target": "mois_dong_cd",
+            "db_type": "VARCHAR(10)",
+            "transform": "identity"
+          },
+          {
+            "source": "crtr_ym",
+            "target": "crtr_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "dist_type",
+            "target": "dstb_type_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "dim_cd",
+            "target": "dstb_artcl_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_cd",
+            "target": "sigun_cd",
+            "db_type": "VARCHAR(5)",
+            "transform": "identity"
+          },
+          {
+            "source": "dim_nm",
+            "target": "artcl_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "sort_no",
+            "target": "indct_seq",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "val",
+            "target": "dstb_nvl",
+            "db_type": "NUMERIC(22,6)",
+            "transform": "identity"
+          }
+        ]
+      },
+      {
+        "source": "tb_cbsm_demand_industry",
+        "target": "tn_dong_ksic_potntl_dmd_anls_rslt",
+        "pk": [
+          "mois_dong_cd",
+          "crtr_ym",
+          "ksic_sclsf_cd"
+        ],
+        "columns": [
+          {
+            "source": "mois_dong_cd",
+            "target": "mois_dong_cd",
+            "db_type": "VARCHAR(10)",
+            "transform": "identity"
+          },
+          {
+            "source": "crtr_ym",
+            "target": "crtr_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "ksic_s_cd",
+            "target": "ksic_sclsf_cd",
+            "db_type": "VARCHAR(3)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_cd",
+            "target": "sigun_cd",
+            "db_type": "VARCHAR(5)",
+            "transform": "identity"
+          },
+          {
+            "source": "ksic_l_cd",
+            "target": "ksic_lclsf_cd",
+            "db_type": "VARCHAR(1)",
+            "transform": "identity"
+          },
+          {
+            "source": "ksic_l_nm",
+            "target": "ksic_lclsf_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "ksic_m_cd",
+            "target": "ksic_mclsf_cd",
+            "db_type": "VARCHAR(2)",
+            "transform": "identity"
+          },
+          {
+            "source": "ksic_m_nm",
+            "target": "ksic_mclsf_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "ksic_s_nm",
+            "target": "ksic_sclsf_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "utztn_amt",
+            "target": "crcd_use_amt",
+            "db_type": "NUMERIC(15,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "utztn_nocs",
+            "target": "crcd_use_nocs",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "cv",
+            "target": "crcd_use_amt_flctn_cfc",
+            "db_type": "NUMERIC(19,18)",
+            "transform": "identity"
+          },
+          {
+            "source": "supply_cnt",
+            "target": "sply_stor_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "integral"
+          },
+          {
+            "source": "is_opportunity",
+            "target": "dmdoppty_yn",
+            "db_type": "VARCHAR(1)",
+            "transform": "bool_yn"
+          },
+          {
+            "source": "potential_idx",
+            "target": "potntl_dmd_idx",
+            "db_type": "NUMERIC(25,22)",
+            "transform": "identity"
+          }
+        ]
+      },
+      {
+        "source": "tb_cbsm_facility",
+        "target": "tn_cmrcldstrct_anls_fclt_pstn_info",
+        "pk": [
+          "fclt_id",
+          "crtr_ym"
+        ],
+        "columns": [
+          {
+            "source": "fac_id",
+            "target": "fclt_id",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "crtr_ym",
+            "target": "crtr_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "fac_type_cd",
+            "target": "fclt_type_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "fac_type_nm",
+            "target": "fclt_type_nm",
+            "db_type": "VARCHAR(300)",
+            "transform": "identity"
+          },
+          {
+            "source": "fac_grp_nm",
+            "target": "fclt_group_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "fac_nm",
+            "target": "fclt_nm",
+            "db_type": "VARCHAR(256)",
+            "transform": "identity"
+          },
+          {
+            "source": "fac_subtype",
+            "target": "fclt_knd_nm",
+            "db_type": "VARCHAR(300)",
+            "transform": "identity"
+          },
+          {
+            "source": "mois_dong_cd",
+            "target": "mois_dong_cd",
+            "db_type": "VARCHAR(10)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_cd",
+            "target": "sigun_cd",
+            "db_type": "VARCHAR(5)",
+            "transform": "identity"
+          },
+          {
+            "source": "lot",
+            "target": "lot",
+            "db_type": "NUMERIC(13,10)",
+            "transform": "identity"
+          },
+          {
+            "source": "lat",
+            "target": "lat",
+            "db_type": "NUMERIC(12,10)",
+            "transform": "identity"
+          },
+          {
+            "source": "coord_ok",
+            "target": "coord_vld_yn",
+            "db_type": "VARCHAR(1)",
+            "transform": "bool_yn"
+          }
+        ]
+      },
+      {
+        "source": "tn_poi_crcd_use_ppltn_chrc_stats",
+        "target": "tn_poi_crcd_use_ppltn_chrc_stats",
+        "original_source": "tb_jc_poi_card_demographic",
+        "group": "jecheon_poi",
+        "pk": [
+          "poi_nm",
+          "poi_clsf_nm",
+          "crtr_ym",
+          "wkdy_wknd_se_nm",
+          "dmnsn_se_cd",
+          "dmnsn_vl"
+        ],
+        "columns": [
+          {
+            "source": "poi_nm",
+            "target": "poi_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity",
+            "original_source": "area_name"
+          },
+          {
+            "source": "poi_clsf_nm",
+            "target": "poi_clsf_nm",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity",
+            "original_source": "category"
+          },
+          {
+            "source": "crtr_ym",
+            "target": "crtr_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity",
+            "original_source": "stdr_ym"
+          },
+          {
+            "source": "wkdy_wknd_se_nm",
+            "target": "wkdy_wknd_se_nm",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity",
+            "original_source": "wk_type"
+          },
+          {
+            "source": "dmnsn_se_cd",
+            "target": "dmnsn_se_cd",
+            "db_type": "VARCHAR(4)",
+            "transform": "identity",
+            "original_source": "dim"
+          },
+          {
+            "source": "dmnsn_vl",
+            "target": "dmnsn_vl",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity",
+            "original_source": "label"
+          },
+          {
+            "source": "crcd_use_amt",
+            "target": "crcd_use_amt",
+            "db_type": "DECIMAL(15,0)",
+            "transform": "identity",
+            "original_source": "use_amt"
+          },
+          {
+            "source": "crcd_use_nocs",
+            "target": "crcd_use_nocs",
+            "db_type": "DECIMAL(10,0)",
+            "transform": "identity",
+            "original_source": "use_cnt"
+          }
+        ]
+      },
+      {
+        "source": "tn_poi_ksic_crcd_use_stats",
+        "target": "tn_poi_ksic_crcd_use_stats",
+        "original_source": "tb_jc_poi_card_ksic",
+        "group": "jecheon_poi",
+        "pk": [
+          "poi_nm",
+          "poi_clsf_nm",
+          "rsdnt_vstr_se_cd",
+          "ksic_sclsf_nm"
+        ],
+        "columns": [
+          {
+            "source": "poi_nm",
+            "target": "poi_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity",
+            "original_source": "area_name"
+          },
+          {
+            "source": "poi_clsf_nm",
+            "target": "poi_clsf_nm",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity",
+            "original_source": "category"
+          },
+          {
+            "source": "rsdnt_vstr_se_cd",
+            "target": "rsdnt_vstr_se_cd",
+            "db_type": "VARCHAR(3)",
+            "transform": "identity",
+            "original_source": "residence_type"
+          },
+          {
+            "source": "ksic_sclsf_nm",
+            "target": "ksic_sclsf_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity",
+            "original_source": "ksic_s_nm"
+          },
+          {
+            "source": "crcd_use_amt",
+            "target": "crcd_use_amt",
+            "db_type": "DECIMAL(15,0)",
+            "transform": "identity",
+            "original_source": "use_amt"
+          },
+          {
+            "source": "crcd_use_amt_rt",
+            "target": "crcd_use_amt_rt",
+            "db_type": "DECIMAL(5,1)",
+            "transform": "identity",
+            "original_source": "share_ratio"
+          }
+        ]
+      },
+      {
+        "source": "tn_poi_ym_dlylvng_ppltn_crcd_use_stats",
+        "target": "tn_poi_ym_dlylvng_ppltn_crcd_use_stats",
+        "original_source": "tb_jc_poi_monthly_ts",
+        "group": "jecheon_poi",
+        "pk": [
+          "poi_nm",
+          "poi_clsf_nm",
+          "crtr_ym",
+          "wkdy_wknd_se_nm"
+        ],
+        "columns": [
+          {
+            "source": "poi_nm",
+            "target": "poi_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity",
+            "original_source": "area_name"
+          },
+          {
+            "source": "poi_clsf_nm",
+            "target": "poi_clsf_nm",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity",
+            "original_source": "category"
+          },
+          {
+            "source": "crtr_ym",
+            "target": "crtr_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity",
+            "original_source": "stdr_ym"
+          },
+          {
+            "source": "wkdy_wknd_se_nm",
+            "target": "wkdy_wknd_se_nm",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity",
+            "original_source": "wk_type"
+          },
+          {
+            "source": "dlylvng_ppltn_cnt",
+            "target": "dlylvng_ppltn_cnt",
+            "db_type": "DECIMAL(22,12)",
+            "transform": "identity",
+            "original_source": "popltn_cnt"
+          },
+          {
+            "source": "rsdnt_crcd_use_amt",
+            "target": "rsdnt_crcd_use_amt",
+            "db_type": "DECIMAL(15,0)",
+            "transform": "identity",
+            "original_source": "res_use_amt"
+          },
+          {
+            "source": "vstr_crcd_use_amt",
+            "target": "vstr_crcd_use_amt",
+            "db_type": "DECIMAL(15,0)",
+            "transform": "identity",
+            "original_source": "vis_use_amt"
+          }
+        ]
+      },
+      {
+        "source": "tn_poi_tmzon_dlylvng_ppltn_stats",
+        "target": "tn_poi_tmzon_dlylvng_ppltn_stats",
+        "original_source": "tb_jc_poi_pop_hourly",
+        "group": "jecheon_poi",
+        "pk": [
+          "poi_nm",
+          "poi_clsf_nm",
+          "tmzon_cd",
+          "wkdy_wknd_se_nm"
+        ],
+        "columns": [
+          {
+            "source": "poi_nm",
+            "target": "poi_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity",
+            "original_source": "area_name"
+          },
+          {
+            "source": "poi_clsf_nm",
+            "target": "poi_clsf_nm",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity",
+            "original_source": "category"
+          },
+          {
+            "source": "tmzon_cd",
+            "target": "tmzon_cd",
+            "db_type": "VARCHAR(2)",
+            "transform": "identity",
+            "original_source": "tmzon_cd"
+          },
+          {
+            "source": "wkdy_wknd_se_nm",
+            "target": "wkdy_wknd_se_nm",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity",
+            "original_source": "wk_type"
+          },
+          {
+            "source": "avg_dlylvng_ppltn_cnt",
+            "target": "avg_dlylvng_ppltn_cnt",
+            "db_type": "DECIMAL(10,3)",
+            "transform": "identity",
+            "original_source": "avg_popltn_cnt"
+          }
+        ]
+      },
+      {
+        "source": "tn_poi_vtlty_type_anls_rslt",
+        "target": "tn_poi_vtlty_type_anls_rslt",
+        "original_source": "tb_jc_poi_quadrant",
+        "group": "jecheon_poi",
+        "pk": [
+          "poi_nm",
+          "poi_clsf_nm"
+        ],
+        "columns": [
+          {
+            "source": "poi_nm",
+            "target": "poi_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity",
+            "original_source": "area_name"
+          },
+          {
+            "source": "poi_clsf_nm",
+            "target": "poi_clsf_nm",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity",
+            "original_source": "category"
+          },
+          {
+            "source": "dlylvng_ppltn_wknd_rt",
+            "target": "dlylvng_ppltn_wknd_rt",
+            "db_type": "DECIMAL(5,1)",
+            "transform": "identity",
+            "original_source": "pop_wkend_ratio"
+          },
+          {
+            "source": "vstr_crcd_use_amt_wknd_rt",
+            "target": "vstr_crcd_use_amt_wknd_rt",
+            "db_type": "DECIMAL(5,1)",
+            "transform": "identity",
+            "original_source": "card_wkend_ratio"
+          },
+          {
+            "source": "vtlty_type_nm",
+            "target": "vtlty_type_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity",
+            "original_source": "quadrant"
+          },
+          {
+            "source": "crcd_use_sls_amt",
+            "target": "crcd_use_sls_amt",
+            "db_type": "DECIMAL(15,2)",
+            "transform": "identity",
+            "original_source": "total_sales_100m"
+          }
+        ]
+      },
+      {
+        "source": "tn_poi_day_cctv_vhcl_stats",
+        "target": "tn_poi_day_cctv_vhcl_stats",
+        "original_source": "tb_jc_poi_cctv_daily",
+        "group": "jecheon_poi",
+        "pk": [
+          "poi_nm",
+          "cctv_nm",
+          "crtr_ymd"
+        ],
+        "columns": [
+          {
+            "source": "poi_nm",
+            "target": "poi_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity",
+            "original_source": "area_name"
+          },
+          {
+            "source": "poi_clsf_nm",
+            "target": "poi_clsf_nm",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity",
+            "original_source": "category"
+          },
+          {
+            "source": "cctv_nm",
+            "target": "cctv_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity",
+            "original_source": "cctv_nm"
+          },
+          {
+            "source": "crtr_ymd",
+            "target": "crtr_ymd",
+            "db_type": "CHAR(8)",
+            "transform": "identity",
+            "original_source": "stdr_ymd"
+          },
+          {
+            "source": "wkdy_wknd_se_nm",
+            "target": "wkdy_wknd_se_nm",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity",
+            "original_source": "wk_type"
+          },
+          {
+            "source": "vhcl_cntom",
+            "target": "vhcl_cntom",
+            "db_type": "DECIMAL(10,0)",
+            "transform": "identity",
+            "original_source": "vhcl_cnt"
+          }
+        ]
+      },
+      {
+        "source": "tb_cbsm_industry_store",
+        "target": "tn_dong_ksic_stor_stats",
+        "pk": [
+          "mois_dong_cd",
+          "crtr_ym",
+          "ksic_sclsf_cd",
+          "stats_type_cd",
+          "stats_artcl_cd"
+        ],
+        "columns": [
+          {
+            "source": "mois_dong_cd",
+            "target": "mois_dong_cd",
+            "db_type": "VARCHAR(10)",
+            "logical_name": "행정안전부행정동코드",
+            "display_name": "행정안전부 행정동 코드",
+            "description": "원천 10자리 행정동코드 유지.",
+            "domain": "코드C10",
+            "transform": "identity",
+            "raw_source": "adstr_dong_cd"
+          },
+          {
+            "source": "crtr_ym",
+            "target": "crtr_ym",
+            "db_type": "CHAR(6)",
+            "logical_name": "기준연월",
+            "display_name": "기준 연월",
+            "description": "분석 결과 기준연월(YYYYMM).",
+            "domain": "연월C6",
+            "transform": "identity",
+            "raw_source": "stdr_ym"
+          },
+          {
+            "source": "ksic_s_cd",
+            "target": "ksic_sclsf_cd",
+            "db_type": "VARCHAR(3)",
+            "logical_name": "한국표준산업분류소분류코드",
+            "display_name": "한국표준산업분류 소분류 코드",
+            "description": "잠재수요 결과와 동일한 14개 업종 코드.",
+            "domain": "코드C3",
+            "transform": "identity",
+            "raw_source": "ksic_s_cd"
+          },
+          {
+            "source": "stat_type",
+            "target": "stats_type_cd",
+            "db_type": "VARCHAR(20)",
+            "logical_name": "통계유형코드",
+            "display_name": "통계 유형 코드",
+            "description": "ind_stat, ind_open_year, ind_close_year, ind_oper_bin.",
+            "domain": "코드V20",
+            "transform": "identity",
+            "raw_source": "stat_type"
+          },
+          {
+            "source": "dim_cd",
+            "target": "stats_artcl_cd",
+            "db_type": "VARCHAR(20)",
+            "logical_name": "통계항목코드",
+            "display_name": "통계 항목 코드",
+            "description": "통계유형에 따른 점포 요약 항목·연도·영업기간 구간.",
+            "domain": "코드V20",
+            "transform": "identity",
+            "raw_source": "dim_cd"
+          },
+          {
+            "source": "sgg_cd",
+            "target": "sigun_cd",
+            "db_type": "VARCHAR(5)",
+            "logical_name": "시군코드",
+            "display_name": "시군 코드",
+            "description": "청주시 4개 구는 43110으로 통합한 시군 범위.",
+            "domain": "코드C5",
+            "transform": "identity",
+            "raw_source": "sgg_cd"
+          },
+          {
+            "source": "ksic_s_nm",
+            "target": "ksic_sclsf_nm",
+            "db_type": "VARCHAR(100)",
+            "logical_name": "한국표준산업분류소분류명",
+            "display_name": "한국표준산업분류 소분류명",
+            "description": "원천 업종명 전체 유지.",
+            "domain": "명V100",
+            "transform": "identity",
+            "raw_source": "ksic_s_nm"
+          },
+          {
+            "source": "dim_nm",
+            "target": "artcl_nm",
+            "db_type": "VARCHAR(100)",
+            "logical_name": "항목명",
+            "display_name": "항목명",
+            "description": "통계 항목명. 원천 표기 유지.",
+            "domain": "명V100",
+            "transform": "identity",
+            "raw_source": "dim_nm"
+          },
+          {
+            "source": "sort_no",
+            "target": "indct_seq",
+            "db_type": "NUMERIC(10,0)",
+            "logical_name": "표시순서",
+            "display_name": "표시 순서",
+            "description": "통계유형 내 표시 순서.",
+            "domain": "순서N6",
+            "transform": "integral",
+            "raw_source": "sort_no"
+          },
+          {
+            "source": "val",
+            "target": "stor_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "logical_name": "점포수",
+            "display_name": "점포 수",
+            "description": "해당 통계유형·항목의 점포 수. 0값 포함.",
+            "domain": "수N18",
+            "transform": "integral",
+            "raw_source": "val"
+          }
+        ]
+      }
+    ],
+    "settlement": [
+      {
+        "source": "tb_dong_result",
+        "target": "tn_dong_stlmt_env_anls_rslt",
+        "pk": [
+          "crtr_ym",
+          "mois_dong_cd",
+          "scnr_id"
+        ],
+        "columns": [
+          {
+            "source": "crtr_ym",
+            "target": "crtr_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "mois_dong_cd",
+            "target": "mois_dong_cd",
+            "db_type": "VARCHAR(10)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_cd",
+            "target": "sigun_cd",
+            "db_type": "VARCHAR(5)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_nm",
+            "target": "sigun_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_nm",
+            "target": "emd_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "scenario_id",
+            "target": "scnr_id",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "scenario_nm",
+            "target": "scnr_nm",
+            "db_type": "VARCHAR(300)",
+            "transform": "identity"
+          },
+          {
+            "source": "scenario_type",
+            "target": "scnr_se_cd",
+            "db_type": "VARCHAR(10)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_pop",
+            "target": "ppltn_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_econ",
+            "target": "ecnm_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_housing",
+            "target": "hous_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_land",
+            "target": "land_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_transport",
+            "target": "trfc_infra_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_edu",
+            "target": "edu_infra_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_health",
+            "target": "pbhlth_mdlcr_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_nature",
+            "target": "nature_hlth_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_pop",
+            "target": "ppltn_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_econ",
+            "target": "ecnm_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_housing",
+            "target": "hous_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_land",
+            "target": "land_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_transport",
+            "target": "trfc_infra_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_edu",
+            "target": "edu_infra_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_health",
+            "target": "pbhlth_mdlcr_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_nature",
+            "target": "nature_hlth_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "na_factors",
+            "target": "anls_excl_sect_cd_cn",
+            "db_type": "VARCHAR(200)",
+            "transform": "identity"
+          },
+          {
+            "source": "composite_idx",
+            "target": "snths_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "rank_cb",
+            "target": "ctpv_rnk",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "rank_sgg",
+            "target": "sigun_rnk",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "decile",
+            "target": "decile_no",
+            "db_type": "NUMERIC(2,0)",
+            "transform": "identity"
+          }
+        ]
+      },
+      {
+        "source": "tb_sgg_result",
+        "target": "tn_sigun_stlmt_env_anls_rslt",
+        "pk": [
+          "crtr_ym",
+          "sigun_cd",
+          "scnr_id"
+        ],
+        "columns": [
+          {
+            "source": "crtr_ym",
+            "target": "crtr_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_cd",
+            "target": "sigun_cd",
+            "db_type": "VARCHAR(5)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_nm",
+            "target": "sigun_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "dong_cnt",
+            "target": "emd_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "scenario_id",
+            "target": "scnr_id",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "scenario_nm",
+            "target": "scnr_nm",
+            "db_type": "VARCHAR(300)",
+            "transform": "identity"
+          },
+          {
+            "source": "scenario_type",
+            "target": "scnr_se_cd",
+            "db_type": "VARCHAR(10)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_pop",
+            "target": "ppltn_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_econ",
+            "target": "ecnm_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_housing",
+            "target": "hous_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_land",
+            "target": "land_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_transport",
+            "target": "trfc_infra_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_edu",
+            "target": "edu_infra_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_health",
+            "target": "pbhlth_mdlcr_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "w_nature",
+            "target": "nature_hlth_sect_wgvl_nvl",
+            "db_type": "NUMERIC(4,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_pop",
+            "target": "ppltn_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_econ",
+            "target": "ecnm_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_housing",
+            "target": "hous_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_land",
+            "target": "land_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_transport",
+            "target": "trfc_infra_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_edu",
+            "target": "edu_infra_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_health",
+            "target": "pbhlth_mdlcr_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "idx_nature",
+            "target": "nature_hlth_sect_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "na_factors",
+            "target": "anls_excl_sect_cd_cn",
+            "db_type": "VARCHAR(200)",
+            "transform": "identity"
+          },
+          {
+            "source": "composite_idx",
+            "target": "snths_idx",
+            "db_type": "NUMERIC(7,2)",
+            "transform": "identity"
+          },
+          {
+            "source": "rank_cb",
+            "target": "ctpv_rnk",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          }
+        ]
+      },
+      {
+        "source": "tb_infra_status",
+        "target": "tn_stlmt_env_infra_prst",
+        "pk": [
+          "crtr_ym",
+          "anls_unit_se_cd",
+          "rgn_cd"
+        ],
+        "columns": [
+          {
+            "source": "crtr_ym",
+            "target": "crtr_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "area_level",
+            "target": "anls_unit_se_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "area_cd",
+            "target": "rgn_cd",
+            "db_type": "VARCHAR(10)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_cd",
+            "target": "sigun_cd",
+            "db_type": "VARCHAR(5)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_nm",
+            "target": "rgn_nm",
+            "db_type": "VARCHAR(200)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_nm",
+            "target": "emd_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "pop_res_cnt",
+            "target": "respop_ppltn_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "pop_live_avg",
+            "target": "liveppltn_mmavg_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "pop_age_0_6",
+            "target": "infant_ppltn_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "pop_age_20_39",
+            "target": "youth_ppltn_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "pop_age_65p",
+            "target": "eldrly_ppltn_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "hhld_cnt",
+            "target": "aptcpx_lcpmt_hh_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "bldg_age_avg",
+            "target": "arch_tyrs_avg_nvl",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "agri_land_ratio",
+            "target": "agfrrgn_area_rt",
+            "db_type": "NUMERIC(7,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "card_spend_avg",
+            "target": "crcd_mmavg_use_amt",
+            "db_type": "NUMERIC(16,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "hosp_cnt",
+            "target": "hsptl_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "clin_cnt",
+            "target": "clin_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "senior_fclt_cnt",
+            "target": "snwlfclt_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "school_cnt",
+            "target": "schl_nvl",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "childcare_cnt",
+            "target": "chcarecntr_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "kndrgtn_cnt",
+            "target": "kndrgtn_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "bus_stop_cnt",
+            "target": "busstop_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "bus_term_cnt",
+            "target": "bustml_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "rail_stn_cnt",
+            "target": "railstn_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "parking_cnt",
+            "target": "prkspc_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "park_cnt",
+            "target": "park_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "park_area",
+            "target": "prkar",
+            "db_type": "NUMERIC(19,9)",
+            "transform": "identity"
+          },
+          {
+            "source": "spts_fclt_cnt",
+            "target": "cprssptsfclt_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "fitness_cnt",
+            "target": "ftnscntr_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "swim_cnt",
+            "target": "swmpool_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "dojo_cnt",
+            "target": "sptsdojo_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "sports_cnt",
+            "target": "sptsfclt_sum_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "bzent_cnt",
+            "target": "bzent_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "emp_cnt",
+            "target": "prctr_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "biz_per_1000",
+            "target": "ppltn1kper_bzent_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "emp_per_100",
+            "target": "ppltn100per_prctr_cnt",
+            "db_type": "NUMERIC(12,1)",
+            "transform": "identity"
+          },
+          {
+            "source": "no_housing_yn",
+            "target": "hous_lcpmt_hstry_absn_yn",
+            "db_type": "VARCHAR(1)",
+            "transform": "flag_yn"
+          },
+          {
+            "source": "no_land_yn",
+            "target": "land_tot_imps_yn",
+            "db_type": "VARCHAR(1)",
+            "transform": "flag_yn"
+          },
+          {
+            "source": "fac_gap_yn",
+            "target": "fclt_tot_omsn_suspcn_yn",
+            "db_type": "VARCHAR(1)",
+            "transform": "flag_yn"
+          },
+          {
+            "source": "sgg_econ_yn",
+            "target": "sigun_ecnm_aprt_yn",
+            "db_type": "VARCHAR(1)",
+            "transform": "flag_yn"
+          }
+        ]
+      },
+      {
+        "source": "tb_infra_point",
+        "target": "tn_stlmt_env_fclt_pstn_info",
+        "pk": [
+          "crtr_ym",
+          "fclt_pstn_sn"
+        ],
+        "columns": [
+          {
+            "source": "crtr_ym",
+            "target": "crtr_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": null,
+            "target": "fclt_pstn_sn",
+            "db_type": "BIGINT",
+            "transform": "row_number"
+          },
+          {
+            "source": "fac_type_cd",
+            "target": "fclt_type_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "fac_type_nm",
+            "target": "fclt_type_nm",
+            "db_type": "VARCHAR(300)",
+            "transform": "identity"
+          },
+          {
+            "source": "fac_nm",
+            "target": "fclt_nm",
+            "db_type": "VARCHAR(256)",
+            "transform": "identity"
+          },
+          {
+            "source": "bus_sttn_id",
+            "target": "busstop_id",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "lat",
+            "target": "lat",
+            "db_type": "NUMERIC(12,10)",
+            "transform": "identity"
+          },
+          {
+            "source": "lot",
+            "target": "lot",
+            "db_type": "NUMERIC(13,10)",
+            "transform": "identity"
+          },
+          {
+            "source": "mois_dong_cd",
+            "target": "mois_dong_cd",
+            "db_type": "VARCHAR(10)",
+            "transform": "identity"
+          },
+          {
+            "source": "sgg_nm",
+            "target": "sgg_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_nm",
+            "target": "emd_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          }
+        ]
+      }
+    ],
+    "population_risk": [
+      {
+        "source": "tb_emd_risk_result",
+        "target": "tn_emd_ppltn_extsh_risk_anls_rslt",
+        "pk": [
+          "crt_ym",
+          "ctpv_nm",
+          "sigun_nm",
+          "emd_nm",
+          "crtr_yr"
+        ],
+        "columns": [
+          {
+            "source": "crtr_ym",
+            "target": "crt_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "ctpv_nm",
+            "target": "ctpv_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "sigun_nm",
+            "target": "sigun_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_nm",
+            "target": "emd_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "crtr_yr",
+            "target": "crtr_yr",
+            "db_type": "CHAR(4)",
+            "transform": "identity"
+          },
+          {
+            "source": "pdi_score",
+            "target": "ppltn_dcrs_idx",
+            "db_type": "NUMERIC(18,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "extinction_risk_score",
+            "target": "extsh_risk_scr",
+            "db_type": "NUMERIC(3,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "extinction_risk_grade",
+            "target": "extsh_risk_grd_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_risk_driver_rt",
+            "target": "risk_lead_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_risk_defender_rt",
+            "target": "risk_defns_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_top1_driver_factor",
+            "target": "risk_lead_rnk1_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_top2_driver_factor",
+            "target": "risk_lead_rnk2_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_top3_driver_factor",
+            "target": "risk_lead_rnk3_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_top1_defender_factor",
+            "target": "risk_defns_rnk1_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_top2_defender_factor",
+            "target": "risk_defns_rnk2_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_top3_defender_factor",
+            "target": "risk_defns_rnk3_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "model_algo",
+            "target": "mdl_algo_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_youth_pop_rt",
+            "target": "yth_ppltn_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_young_pop_rt",
+            "target": "youth_ppltn_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_middle_pop_rt",
+            "target": "midage_ppltn_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_elderly_pop_rt",
+            "target": "eldrly_ppltn_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_nat_pop_inc_rt",
+            "target": "nature_ppltn_icdc_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_soc_pop_inc_rt",
+            "target": "scty_ppltn_icdc_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_one_psn_hh_rt",
+            "target": "onepsn_hshd_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_rgst_frgnr_rt",
+            "target": "reg_frgnr_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_biz_dens",
+            "target": "bzent_dnsty_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_emp_rt",
+            "target": "prctr_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_has_apt",
+            "target": "apt_dlng_yn_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_deal_amt_per_sqm",
+            "target": "perarea_apt_trd_prc_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_public_transit_rt",
+            "target": "pbtr_utztn_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_childcare_kndrgtn_per_1k_under_6",
+            "target": "chldcare_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_emh_school_per_1k_7_to_18",
+            "target": "edu_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_medical_facility_per_1k",
+            "target": "mdlcr_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_snr_wlfr_fclt_per_1k_elderly",
+            "target": "snctz_wlfar_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_park_ar_per_capita",
+            "target": "leis_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_sports_facility_per_1k",
+            "target": "cult_sport_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_extinction_risk_idx",
+            "target": "ppltn_reprd_strct_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_youth_pop_rt",
+            "target": "yth_ppltn_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_young_pop_rt",
+            "target": "youth_ppltn_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_middle_pop_rt",
+            "target": "midage_ppltn_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_elderly_pop_rt",
+            "target": "eldrly_ppltn_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_nat_pop_inc_rt",
+            "target": "nature_ppltn_icdc_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_soc_pop_inc_rt",
+            "target": "scty_ppltn_icdc_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_one_psn_hh_rt",
+            "target": "onepsn_hshd_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_rgst_frgnr_rt",
+            "target": "reg_frgnr_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_biz_dens",
+            "target": "bzent_dnsty_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_emp_rt",
+            "target": "prctr_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_has_apt",
+            "target": "apt_dlng_yn_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_deal_amt_per_sqm",
+            "target": "perarea_apt_trd_prc_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_public_transit_rt",
+            "target": "pbtr_utztn_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_childcare_kndrgtn_per_1k_under_6",
+            "target": "chldcare_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_emh_school_per_1k_7_to_18",
+            "target": "edu_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_medical_facility_per_1k",
+            "target": "mdlcr_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_snr_wlfr_fclt_per_1k_elderly",
+            "target": "snctz_wlfar_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_park_ar_per_capita",
+            "target": "leis_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_sports_facility_per_1k",
+            "target": "cult_sport_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_extinction_risk_idx",
+            "target": "ppltn_reprd_strct_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          }
+        ]
+      },
+      {
+        "source": "tb_sg_risk_result",
+        "target": "tn_sigun_ppltn_extsh_risk_anls_rslt",
+        "pk": [
+          "crt_ym",
+          "ctpv_nm",
+          "sigun_nm",
+          "crtr_yr"
+        ],
+        "columns": [
+          {
+            "source": "crtr_ym",
+            "target": "crt_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "ctpv_nm",
+            "target": "ctpv_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "sigun_nm",
+            "target": "sigun_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "crtr_yr",
+            "target": "crtr_yr",
+            "db_type": "CHAR(4)",
+            "transform": "identity"
+          },
+          {
+            "source": "pdi_score",
+            "target": "ppltn_dcrs_idx",
+            "db_type": "NUMERIC(18,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "extinction_risk_score",
+            "target": "extsh_risk_scr",
+            "db_type": "NUMERIC(3,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "extinction_risk_grade",
+            "target": "extsh_risk_grd_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_risk_driver_rt",
+            "target": "risk_lead_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_risk_defender_rt",
+            "target": "risk_defns_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_top1_driver_factor",
+            "target": "risk_lead_rnk1_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_top2_driver_factor",
+            "target": "risk_lead_rnk2_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_top3_driver_factor",
+            "target": "risk_lead_rnk3_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_top1_defender_factor",
+            "target": "risk_defns_rnk1_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_top2_defender_factor",
+            "target": "risk_defns_rnk2_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_top3_defender_factor",
+            "target": "risk_defns_rnk3_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "model_algo",
+            "target": "mdl_algo_cd",
+            "db_type": "VARCHAR(20)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_youth_pop_rt",
+            "target": "yth_ppltn_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_young_pop_rt",
+            "target": "youth_ppltn_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_middle_pop_rt",
+            "target": "midage_ppltn_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_elderly_pop_rt",
+            "target": "eldrly_ppltn_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_nat_pop_inc_rt",
+            "target": "nature_ppltn_icdc_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_soc_pop_inc_rt",
+            "target": "scty_ppltn_icdc_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_one_psn_hh_rt",
+            "target": "onepsn_hshd_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_rgst_frgnr_rt",
+            "target": "reg_frgnr_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_biz_dens",
+            "target": "bzent_dnsty_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_emp_rt",
+            "target": "prctr_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_deal_amt_per_sqm",
+            "target": "perarea_apt_trd_prc_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_public_transit_rt",
+            "target": "pbtr_utztn_rt_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_childcare_kndrgtn_per_1k_under_6",
+            "target": "chldcare_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_emh_school_per_1k_7_to_18",
+            "target": "edu_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_medical_facility_per_1k",
+            "target": "mdlcr_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_snr_wlfr_fclt_per_1k_elderly",
+            "target": "snctz_wlfar_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_park_ar_per_capita",
+            "target": "leis_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_sports_facility_per_1k",
+            "target": "cult_sport_infra_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "shap_extinction_risk_idx",
+            "target": "ppltn_reprd_strct_shap_cndg_scr",
+            "db_type": "NUMERIC(23,19)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_youth_pop_rt",
+            "target": "yth_ppltn_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_young_pop_rt",
+            "target": "youth_ppltn_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_middle_pop_rt",
+            "target": "midage_ppltn_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_elderly_pop_rt",
+            "target": "eldrly_ppltn_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_nat_pop_inc_rt",
+            "target": "nature_ppltn_icdc_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_soc_pop_inc_rt",
+            "target": "scty_ppltn_icdc_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_one_psn_hh_rt",
+            "target": "onepsn_hshd_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_rgst_frgnr_rt",
+            "target": "reg_frgnr_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_biz_dens",
+            "target": "bzent_dnsty_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_emp_rt",
+            "target": "prctr_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_deal_amt_per_sqm",
+            "target": "perarea_apt_trd_prc_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_public_transit_rt",
+            "target": "pbtr_utztn_rt_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_childcare_kndrgtn_per_1k_under_6",
+            "target": "chldcare_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_emh_school_per_1k_7_to_18",
+            "target": "edu_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_medical_facility_per_1k",
+            "target": "mdlcr_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_snr_wlfr_fclt_per_1k_elderly",
+            "target": "snctz_wlfar_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_park_ar_per_capita",
+            "target": "leis_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_sports_facility_per_1k",
+            "target": "cult_sport_infra_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "contrib_rt_extinction_risk_idx",
+            "target": "ppltn_reprd_strct_cndg_rt",
+            "db_type": "NUMERIC(20,17)",
+            "transform": "identity"
+          }
+        ]
+      },
+      {
+        "source": "tb_cb_year_summary",
+        "target": "tn_ctpv_ppltn_extsh_risk_smry_stats",
+        "pk": [
+          "crt_ym",
+          "ctpv_nm",
+          "crtr_yr"
+        ],
+        "columns": [
+          {
+            "source": "crtr_ym",
+            "target": "crt_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "ctpv_nm",
+            "target": "ctpv_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "crtr_yr",
+            "target": "crtr_yr",
+            "db_type": "CHAR(4)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_cnt",
+            "target": "sigun_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_avg_extinction_risk_score",
+            "target": "sigun_avg_extsh_risk_scr",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_high_risk_cnt",
+            "target": "sigun_highrisk_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_cnt",
+            "target": "emd_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_avg_extinction_risk_score",
+            "target": "emd_avg_extsh_risk_scr",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_high_risk_cnt",
+            "target": "emd_highrisk_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_avg_extinction_risk_grade",
+            "target": "sigun_avg_extsh_risk_grd_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_avg_extinction_risk_grade",
+            "target": "emd_avg_extsh_risk_grd_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_low_risk_cnt",
+            "target": "sigun_lowrisk_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_low_risk_cnt",
+            "target": "emd_lowrisk_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_moderate_cnt",
+            "target": "sigun_modrt_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_moderate_cnt",
+            "target": "emd_modrt_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_caution_cnt",
+            "target": "sigun_cutn_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_caution_cnt",
+            "target": "emd_cutn_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_danger_cnt",
+            "target": "sigun_risk_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_danger_cnt",
+            "target": "emd_risk_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          }
+        ]
+      },
+      {
+        "source": "tb_sg_emd_summary",
+        "target": "tn_sigun_emd_ppltn_extsh_risk_stats",
+        "pk": [
+          "crt_ym",
+          "crtr_yr",
+          "sigun_nm"
+        ],
+        "columns": [
+          {
+            "source": "crtr_ym",
+            "target": "crt_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "crtr_yr",
+            "target": "crtr_yr",
+            "db_type": "CHAR(4)",
+            "transform": "identity"
+          },
+          {
+            "source": "sigun_nm",
+            "target": "sigun_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_cnt",
+            "target": "emd_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_avg_extinction_risk_score",
+            "target": "emd_avg_extsh_risk_scr",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_high_risk_cnt",
+            "target": "emd_highrisk_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_extinction_risk_score",
+            "target": "sigun_extsh_risk_scr",
+            "db_type": "NUMERIC(3,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_extinction_risk_grade",
+            "target": "sigun_extsh_risk_grd_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_avg_extinction_risk_grade",
+            "target": "emd_avg_extsh_risk_grd_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          }
+        ]
+      },
+      {
+        "source": "tb_sg_top1_driver",
+        "target": "tn_sigun_ppltn_extsh_risk_lead_rnk1_fctr_dstb",
+        "pk": [
+          "crt_ym",
+          "crtr_yr",
+          "risk_lead_rnk1_fctr_nm"
+        ],
+        "columns": [
+          {
+            "source": "crtr_ym",
+            "target": "crt_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "crtr_yr",
+            "target": "crtr_yr",
+            "db_type": "CHAR(4)",
+            "transform": "identity"
+          },
+          {
+            "source": "top1_driver_factor_name",
+            "target": "risk_lead_rnk1_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_cnt",
+            "target": "sigun_cnt",
+            "db_type": "NUMERIC(10,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_list",
+            "target": "sigun_list_cn",
+            "db_type": "VARCHAR(1000)",
+            "transform": "identity"
+          }
+        ]
+      },
+      {
+        "source": "tb_emd_cluster_result",
+        "target": "tn_emd_ppltn_extsh_risk_clstr_anls_rslt",
+        "pk": [
+          "crt_ym",
+          "crtr_yr",
+          "sigun_nm",
+          "emd_nm"
+        ],
+        "columns": [
+          {
+            "source": "crtr_ym",
+            "target": "crt_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "crtr_yr",
+            "target": "crtr_yr",
+            "db_type": "CHAR(4)",
+            "transform": "identity"
+          },
+          {
+            "source": "sigun_nm",
+            "target": "sigun_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_nm",
+            "target": "emd_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "extinction_risk_score",
+            "target": "extsh_risk_scr",
+            "db_type": "NUMERIC(3,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "emd_cluster_persona",
+            "target": "clstr_type_nm",
+            "db_type": "VARCHAR(200)",
+            "transform": "identity"
+          },
+          {
+            "source": "avg_extinction_risk_score",
+            "target": "clstr_avg_extsh_risk_scr",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top1_name",
+            "target": "clstr_risk_lead_rnk1_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top1_score",
+            "target": "clstr_risk_lead_rnk1_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top1_pct",
+            "target": "clstr_risk_lead_rnk1_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top2_name",
+            "target": "clstr_risk_lead_rnk2_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top2_score",
+            "target": "clstr_risk_lead_rnk2_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top2_pct",
+            "target": "clstr_risk_lead_rnk2_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top3_name",
+            "target": "clstr_risk_lead_rnk3_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top3_score",
+            "target": "clstr_risk_lead_rnk3_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top3_pct",
+            "target": "clstr_risk_lead_rnk3_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top1_name",
+            "target": "clstr_risk_defns_rnk1_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top1_score",
+            "target": "clstr_risk_defns_rnk1_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top1_pct",
+            "target": "clstr_risk_defns_rnk1_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top2_name",
+            "target": "clstr_risk_defns_rnk2_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top2_score",
+            "target": "clstr_risk_defns_rnk2_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top2_pct",
+            "target": "clstr_risk_defns_rnk2_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top3_name",
+            "target": "clstr_risk_defns_rnk3_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top3_score",
+            "target": "clstr_risk_defns_rnk3_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top3_pct",
+            "target": "clstr_risk_defns_rnk3_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          }
+        ]
+      },
+      {
+        "source": "tb_sg_cluster_result",
+        "target": "tn_sigun_ppltn_extsh_risk_clstr_anls_rslt",
+        "pk": [
+          "crt_ym",
+          "crtr_yr",
+          "sigun_nm"
+        ],
+        "columns": [
+          {
+            "source": "crtr_ym",
+            "target": "crt_ym",
+            "db_type": "CHAR(6)",
+            "transform": "identity"
+          },
+          {
+            "source": "crtr_yr",
+            "target": "crtr_yr",
+            "db_type": "CHAR(4)",
+            "transform": "identity"
+          },
+          {
+            "source": "sigun_nm",
+            "target": "sigun_nm",
+            "db_type": "VARCHAR(40)",
+            "transform": "identity"
+          },
+          {
+            "source": "extinction_risk_score",
+            "target": "extsh_risk_scr",
+            "db_type": "NUMERIC(3,0)",
+            "transform": "identity"
+          },
+          {
+            "source": "sg_cluster_persona",
+            "target": "clstr_type_nm",
+            "db_type": "VARCHAR(200)",
+            "transform": "identity"
+          },
+          {
+            "source": "avg_extinction_risk_score",
+            "target": "clstr_avg_extsh_risk_scr",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top1_name",
+            "target": "clstr_risk_lead_rnk1_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top1_score",
+            "target": "clstr_risk_lead_rnk1_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top1_pct",
+            "target": "clstr_risk_lead_rnk1_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top2_name",
+            "target": "clstr_risk_lead_rnk2_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top2_score",
+            "target": "clstr_risk_lead_rnk2_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top2_pct",
+            "target": "clstr_risk_lead_rnk2_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top3_name",
+            "target": "clstr_risk_lead_rnk3_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top3_score",
+            "target": "clstr_risk_lead_rnk3_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_driver_top3_pct",
+            "target": "clstr_risk_lead_rnk3_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top1_name",
+            "target": "clstr_risk_defns_rnk1_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top1_score",
+            "target": "clstr_risk_defns_rnk1_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top1_pct",
+            "target": "clstr_risk_defns_rnk1_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top2_name",
+            "target": "clstr_risk_defns_rnk2_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top2_score",
+            "target": "clstr_risk_defns_rnk2_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top2_pct",
+            "target": "clstr_risk_defns_rnk2_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top3_name",
+            "target": "clstr_risk_defns_rnk3_fctr_nm",
+            "db_type": "VARCHAR(100)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top3_score",
+            "target": "clstr_risk_defns_rnk3_fctr_cndg_scr",
+            "db_type": "NUMERIC(22,17)",
+            "transform": "identity"
+          },
+          {
+            "source": "cluster_defender_top3_pct",
+            "target": "clstr_risk_defns_rnk3_fctr_cndg_rt",
+            "db_type": "NUMERIC(18,15)",
+            "transform": "identity"
+          }
+        ]
+      }
+    ]
+  }
+}

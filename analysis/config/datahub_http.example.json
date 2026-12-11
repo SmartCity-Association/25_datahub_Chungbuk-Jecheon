@@ -1,0 +1,28 @@
+{
+  "table": "replace_with_registered_dataset_id",
+  "models": ["settlement"],
+  "stage": "preprocessed",
+  "delivery": "snapshot",
+  "http": {
+    "url": "",
+    "format": "json_records",
+    "filename": "received.jsonl",
+    "records_path": "data.items",
+    "params": {},
+    "headers_env": {"Authorization": "DATAHUB_AUTHORIZATION"},
+    "conditional": false,
+    "timeout": 120,
+    "pagination": {
+      "page_param": "page",
+      "size_param": "size",
+      "size": 10000,
+      "start": 1,
+      "max_pages": 10000,
+      "total_path": "data.total"
+    }
+  },
+  "columns": {},
+  "types": {},
+  "depends_on": [],
+  "allow_empty": false
+}

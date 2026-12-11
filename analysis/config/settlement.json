@@ -1,0 +1,59 @@
+{
+  "model": "settlement",
+  "paths": {
+    "work_root": "../data/work",
+    "cache_directory": "../data/analysis/settlement/cache",
+    "mart_directory": "../data/analysis/settlement/mart",
+    "standardized_directory": "../data/results/settlement/base",
+    "living_directory": "../data/analysis/settlement/native_pop",
+    "log_directory": "../data/logs/settlement",
+    "tscore_base": "../data/reference/tscore_base.json"
+  },
+  "period": {
+    "start": "202401",
+    "end": "202512",
+    "target_year_month": "202512",
+    "creation_year_month": "202610",
+    "facility_reference_date": "2026-11-05",
+    "living_start": "202501",
+    "housing_reference_year": 2026
+  },
+  "processing": {
+    "partitioned_private_etl": true,
+    "chunk_size": 500000,
+    "flush_every": 50,
+    "parquet_columns": {
+      "settlement_public_data": {
+        "card_*.parquet": ["crtr_ym", "mois_dong_cd", "utztn_amt"]
+      }
+    }
+  },
+  "database": {
+    "source_url_env": "ANALYSIS_DB_URL",
+    "result_url_env": "ANALYSIS_RESULT_DB_URL"
+  },
+  "sources": "settlement_sources.json",
+  "mart_schema": "settlement_mart_schema.json",
+  "living_population_settings": "living_population.json",
+  "load": {
+    "mode": "replace_snapshot",
+    "batch_size": 500
+  },
+  "input": {
+    "mode": "datahub",
+    "catalog": "datahub_sources.json",
+    "cache_directory": "../data/prepared",
+    "preprocessor_root": "../preprocessing",
+    "reference_bindings": {},
+    "spatial_bindings": {},
+    "allow_enrichment_api": false,
+    "data_directory": "../data",
+    "bootstrap_manifest": "../data/bootstrap/manifest.json",
+    "reference_root": "../data/reference/preprocessing"
+  },
+  "output": {
+    "llm_enabled": true,
+    "llm_directory": "../data/results/settlement/llm",
+    "database_enabled": false
+  }
+}

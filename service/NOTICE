@@ -1,0 +1,9 @@
+Data Hub Portal Dashboards
+Copyright 2026 디토닉
+
+디토닉이 배포하는 소스코드의 이용 조건은 동봉된 Apache License 2.0(LICENSE)에 따른다.
+설치 시 가져오는 외부 구성요소의 버전과 출처는 SBOM과 해당 프로젝트의 배포물에서 확인할 수 있다.
+
+행정구역 경계 원자료: 통계청 통계지리정보서비스(SGIS), 공공누리 제1유형. 가공: vuski/admdongkor, CC BY 4.0. 충청북도 추출 및 시군 경계 병합: 디토닉. 원문 고지와 자료 경로: web/public/geojson/attribution.txt
+
+웹 번들 의존성의 배포 고지는 web/public/third-party-notices.txt에 수록했다. 설치한 사이트에서는 /third-party-notices.txt로 열 수 있다.

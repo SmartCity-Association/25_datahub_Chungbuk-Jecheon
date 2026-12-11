@@ -1,0 +1,31 @@
+{
+  "connection": {
+    "host": "postgres.example.invalid",
+    "port": 5432,
+    "database": "smartcity_demo",
+    "user": "datasrc_reader",
+    "schema": "datasrc",
+    "sslmode": "require",
+    "ca_file": null
+  },
+  "datasets": {
+    "tn_adstr_age_popltn_stat": {
+      "relation": "replace_with_ditonic_resident_view",
+      "columns": {
+        "adstr_dong_cd": "replace_with_dong_code",
+        "sg_cd": "replace_with_city_code",
+        "sg_nm": "replace_with_city_name",
+        "sgg_cd": "replace_with_district_code",
+        "sgg_nm": "replace_with_district_name",
+        "ctpv_nm": "replace_with_province_name",
+        "emd_nm": "replace_with_dong_name",
+        "stdr_yr": "replace_with_year",
+        "stdr_mm": "replace_with_month",
+        "gndr": "replace_with_sex_code",
+        "age_no": "replace_with_age",
+        "popltn_cnt": "replace_with_population"
+      },
+      "order_by": ["adstr_dong_cd", "stdr_yr", "stdr_mm", "gndr", "age_no"]
+    }
+  }
+}

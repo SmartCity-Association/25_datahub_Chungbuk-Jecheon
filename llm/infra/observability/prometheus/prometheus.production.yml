@@ -1,0 +1,225 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+  - /etc/prometheus/rules/service_alerts.yml
+  - /etc/prometheus/rules/llm_alerts.yml
+  - /etc/prometheus/rules/system_alerts.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: otel-collector
+    static_configs:
+      - targets: ["otel-collector:8889"]
+
+  - job_name: alloy
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["alloy:12345"]
+
+  - job_name: loki
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["loki:3100"]
+
+  - job_name: chat-api-chungbuk
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["sc-chungbuk-app-chat-api-1:8001"]
+        labels:
+          tenant: chungbuk-do
+          tenant_slug: chungbuk
+    scrape_interval: 10s
+
+  - job_name: chat-api-jecheon
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["sc-jecheon-app-chat-api-1:8001"]
+        labels:
+          tenant: jecheon-si
+          tenant_slug: jecheon
+    scrape_interval: 10s
+
+  - job_name: service-health
+    metrics_path: /probe
+    params:
+      module: [http_service]
+    static_configs:
+      - targets: ["http://sc-chungbuk-app-admin-api-1:8003/health/ready"]
+        labels:
+          tenant: chungbuk-do
+          tenant_slug: chungbuk
+          service: admin-api
+      - targets: ["http://sc-chungbuk-app-chatbot-1:3000/"]
+        labels:
+          tenant: chungbuk-do
+          tenant_slug: chungbuk
+          service: chatbot
+      - targets: ["http://sc-jecheon-app-admin-api-1:8003/health/ready"]
+        labels:
+          tenant: jecheon-si
+          tenant_slug: jecheon
+          service: admin-api
+      - targets: ["http://sc-jecheon-app-chatbot-1:3000/"]
+        labels:
+          tenant: jecheon-si
+          tenant_slug: jecheon
+          service: chatbot
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+    scrape_interval: 15s
+
+  - job_name: blackbox-exporter
+    static_configs:
+      - targets: ["blackbox-exporter:9115"]
+    scrape_interval: 30s
+
+  # admin-api: add tenant-specific static_configs here once the service exposes /metrics.
+
+  - job_name: celery-flower-chungbuk
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["sc-chungbuk-app-flower-1:5565"]
+        labels:
+          tenant: chungbuk-do
+          tenant_slug: chungbuk
+    scrape_interval: 10s
+
+  - job_name: celery-flower-jecheon
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["sc-jecheon-app-flower-1:5565"]
+        labels:
+          tenant: jecheon-si
+          tenant_slug: jecheon
+    scrape_interval: 10s
+
+  # ── Infra & reliability (targets live on tenant/common networks) ─────────
+  # When redis/qdrant/app are not running, these series show ``up==0``. That is
+  # expected in partial stacks: mute PrometheusTargetDown for those jobs or
+  # stop the corresponding exporter container.
+
+  - job_name: redis-chungbuk
+    static_configs:
+      - targets: ["redis-exporter-chungbuk:9121"]
+        labels:
+          tenant: chungbuk-do
+          tenant_slug: chungbuk
+    scrape_interval: 30s
+
+  - job_name: redis-jecheon
+    static_configs:
+      - targets: ["redis-exporter-jecheon:9121"]
+        labels:
+          tenant: jecheon-si
+          tenant_slug: jecheon
+    scrape_interval: 30s
+
+  - job_name: node-exporter
+    static_configs:
+      - targets: ["node-exporter:9100"]
+    scrape_interval: 30s
+
+  - job_name: cadvisor
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["cadvisor:8080"]
+    scrape_interval: 30s
+
+  - job_name: dcgm-exporter
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["gpu1.example.invalid:11940"]
+        labels:
+          gpu_host: gpu1
+      - targets: ["gpu2.example.invalid:11940"]
+        labels:
+          gpu_host: gpu2
+    # Short LLM inference can finish between the global 15s scrapes.
+    scrape_interval: 5s
+
+  # Qdrant exposes Prometheus text on the HTTP API port (default 6333).
+  - job_name: qdrant-chungbuk
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["sc-chungbuk-app-infra-qdrant-1:6333"]
+        labels:
+          tenant: chungbuk-do
+          tenant_slug: chungbuk
+    scrape_interval: 30s
+
+  - job_name: qdrant-jecheon
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["sc-jecheon-app-infra-qdrant-1:6333"]
+        labels:
+          tenant: jecheon-si
+          tenant_slug: jecheon
+    scrape_interval: 30s
+
+  # vLLM engines are served from the model host. If the engine ports change,
+  # update these targets together with engines/*.sh and docs/observability.
+  # These jobs are optional: if an engine is not running, `up==0` is expected
+  # in partial/dev stacks. Dashboard panels should use these jobs for model
+  # serving metrics such as TTFT, queue time, KV cache usage, and token rate.
+  - job_name: vllm-llm
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["gpu1.example.invalid:8110"]
+        labels:
+          engine: llm
+          gpu_host: gpu1
+      - targets: ["gpu2.example.invalid:8110"]
+        labels:
+          engine: llm
+          gpu_host: gpu2
+    scrape_interval: 10s
+
+  - job_name: vllm-embedding
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["gpu1.example.invalid:8130"]
+        labels:
+          engine: embedding
+          gpu_host: gpu1
+      - targets: ["gpu2.example.invalid:8130"]
+        labels:
+          engine: embedding
+          gpu_host: gpu2
+    scrape_interval: 30s
+
+  - job_name: vllm-reranker
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["gpu1.example.invalid:8140"]
+        labels:
+          engine: reranker
+          gpu_host: gpu1
+      - targets: ["gpu2.example.invalid:8140"]
+        labels:
+          engine: reranker
+          gpu_host: gpu2
+    scrape_interval: 30s
+
+  - job_name: vllm-guardrail
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["gpu1.example.invalid:8150"]
+        labels:
+          engine: guardrail
+          gpu_host: gpu1
+      - targets: ["gpu2.example.invalid:8150"]
+        labels:
+          engine: guardrail
+          gpu_host: gpu2
+    scrape_interval: 30s

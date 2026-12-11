@@ -1,0 +1,325 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "graphTooltip": 0,
+  "id": null,
+  "panels": [
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 16,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showLabels": false,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          },
+          "expr": "{job=\"docker\", compose_project=~\"$log_project\", service_name=~\"$service\"}",
+          "refId": "A"
+        }
+      ],
+      "title": "Selected app service logs",
+      "type": "logs"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showLabels": false,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          },
+          "expr": "{job=\"docker\", compose_project=~\"$log_project\", service_name=~\"$service\"} |~ \"(?i)(error|exception|traceback|failed|warning|warn|unauthorized|timeout)\"",
+          "refId": "A"
+        }
+      ],
+      "title": "Warnings and errors",
+      "type": "logs"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "id": 3,
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showLabels": false,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          },
+          "expr": "{job=\"docker\", compose_project=~\"$log_project\", service_name=\"chat-api\"}",
+          "refId": "A"
+        }
+      ],
+      "title": "chat-api",
+      "type": "logs"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "id": 4,
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showLabels": false,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          },
+          "expr": "{job=\"docker\", compose_project=~\"$log_project\", service_name=\"admin-api\"}",
+          "refId": "A"
+        }
+      ],
+      "title": "admin-api",
+      "type": "logs"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 19
+      },
+      "id": 5,
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showLabels": false,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          },
+          "expr": "{job=\"docker\", compose_project=~\"$log_project\", service_name=\"rag-worker\"}",
+          "refId": "A"
+        }
+      ],
+      "title": "rag-worker",
+      "type": "logs"
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 19
+      },
+      "id": 6,
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showLabels": false,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "loki"
+          },
+          "expr": "{job=\"docker\", compose_project=~\"$log_project\", service_name=\"ingest-worker\"}",
+          "refId": "A"
+        }
+      ],
+      "title": "ingest-worker",
+      "type": "logs"
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": [
+    "logs",
+    "loki",
+    "app"
+  ],
+  "templating": {
+    "list": [
+      {
+        "allValue": "sc-chungbuk-app|sc-jecheon-app",
+        "current": {
+          "selected": true,
+          "text": "sc-chungbuk-app",
+          "value": "sc-chungbuk-app"
+        },
+        "includeAll": true,
+        "label": "Compose project",
+        "multi": true,
+        "name": "log_project",
+        "options": [
+          {
+            "selected": true,
+            "text": "sc-chungbuk-app",
+            "value": "sc-chungbuk-app"
+          },
+          {
+            "selected": false,
+            "text": "sc-jecheon-app",
+            "value": "sc-jecheon-app"
+          }
+        ],
+        "query": "sc-chungbuk-app,sc-jecheon-app",
+        "type": "custom"
+      },
+      {
+        "allValue": "chat-api|admin-api|rag-worker|ingest-worker",
+        "current": {
+          "selected": true,
+          "text": [
+            "chat-api",
+            "admin-api",
+            "rag-worker",
+            "ingest-worker"
+          ],
+          "value": [
+            "chat-api",
+            "admin-api",
+            "rag-worker",
+            "ingest-worker"
+          ]
+        },
+        "includeAll": true,
+        "label": "Service",
+        "multi": true,
+        "name": "service",
+        "options": [
+          {
+            "selected": true,
+            "text": "chat-api",
+            "value": "chat-api"
+          },
+          {
+            "selected": true,
+            "text": "admin-api",
+            "value": "admin-api"
+          },
+          {
+            "selected": true,
+            "text": "rag-worker",
+            "value": "rag-worker"
+          },
+          {
+            "selected": true,
+            "text": "ingest-worker",
+            "value": "ingest-worker"
+          }
+        ],
+        "query": "chat-api,admin-api,rag-worker,ingest-worker",
+        "type": "custom"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Application logs (Loki)",
+  "uid": "app-logs",
+  "version": 1
+}

@@ -1,0 +1,37 @@
+# =============================================================================
+# 모델 서버 로드밸런서 (WAS 서버에서 실행)
+#
+# GPU-1/GPU-2의 vLLM(LLM 8110, 임베딩 8130, 리랭커 8140, 가드레일 8150)을 같은 포트로 묶는다.
+# 백엔드의 OPENAI_LLM_BASE_URL 등은 이 서버의 해당 포트를 가리키면 된다.
+#
+# 실행:
+#   cd /opt/smartcity/app
+#   # BUNDLE: verified offline image bundle directory (infra/scripts/OFFLINE.md)
+#   docker compose --env-file /etc/smartcity/model-lb/.env.production \
+#     -f docker-compose.model-lb.yml -f "$BUNDLE/compose/model-lb.yml" up -d
+# =============================================================================
+services:
+  model-lb:
+    image: nginx:1.27-alpine
+    container_name: model-lb
+    restart: unless-stopped
+    environment:
+      MODEL_GPU1_HOST: ${MODEL_GPU1_HOST:?MODEL_GPU1_HOST is required}
+      MODEL_GPU2_HOST: ${MODEL_GPU2_HOST:?MODEL_GPU2_HOST is required}
+      # Empty enables GPU 2; set to 'down' while only GPU 1 is serving.
+      MODEL_GPU2_STATE: ${MODEL_GPU2_STATE:-}
+      # 템플릿에서 MODEL_ 변수만 치환하고 nginx의 $host 같은 변수는 그대로 둔다.
+      NGINX_ENVSUBST_FILTER: ^MODEL_
+    volumes:
+      - ./infra/model-lb/templates:/etc/nginx/templates:ro
+    ports:
+      - "${MODEL_LB_LLM_PORT:-8110}:8110"
+      - "${MODEL_LB_EMBED_PORT:-8130}:8130"
+      - "${MODEL_LB_RERANK_PORT:-8140}:8140"
+      - "${MODEL_LB_GUARD_PORT:-8150}:8150"
+      - "127.0.0.1:8199:8199"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8199/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

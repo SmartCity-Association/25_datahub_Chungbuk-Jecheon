@@ -1,0 +1,3 @@
+const BASE_APP_TITLE = 'LLM RAG Chatbot'
+const TENANT_NAME = process.env.NEXT_PUBLIC_TENANT_NAME?.trim()
+export const APP_TITLE = TENANT_NAME ? `${TENANT_NAME} ${BASE_APP_TITLE}` : BASE_APP_TITLE

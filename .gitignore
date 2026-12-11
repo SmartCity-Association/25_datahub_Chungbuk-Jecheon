@@ -1,0 +1,33 @@
+# Local environment and credential files
+.env
+.env.*
+!.env.example
+*.local.json
+*secret*.json
+*.pem
+*.key
+
+# Local data, runtime state and generated artifacts
+**/data/
+**/outputs/
+**/volumes/
+**/work/
+/samples/private/
+**/__pycache__/
+**/.venv/
+**/node_modules/
+*.log
+*.dump
+*.backup
+*.sqlite*
+*.zip
+*.tar
+*.tar.*
+*.gz
+*.so
+*.dll
+*.pyd
+*.pt
+*.pth
+*.gguf
+*.safetensors

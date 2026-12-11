@@ -1,0 +1,11 @@
+{
+  "memory_limit_mb": 24576,
+  "memory_fraction": 0.8,
+  "system_reserve_mb": 2048,
+  "poll_seconds": 1,
+  "thread_count": 2,
+  "code_chunk_rows": 250000,
+  "query_memory_mb": 1024,
+  "query_temp_limit_mb": 32768,
+  "parquet_batch_rows": 131072
+}

@@ -1,0 +1,260 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #20364a;
+  --accent: #365d7e;
+  --rule: #d3dce5;
+}
+body {
+  margin: 0;
+  background: #e8edf1;
+  color: #192737;
+  font: 10pt/1.55 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body.population {
+  --accent: #215c91;
+}
+body.commerce {
+  --accent: #346f67;
+}
+.sheet {
+  background: white;
+  margin: 16px auto;
+  padding: 15mm 14mm;
+  width: 210mm;
+  min-height: 287mm;
+  box-shadow: 0 2px 10px #27364620;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 8px;
+  color: #496176;
+  font-size: 9pt;
+}
+.cover-title {
+  margin: 27mm 0 12mm;
+  background: var(--accent);
+  color: white;
+  padding: 11mm 8mm 12mm;
+  border-left: 5px solid #a1bbd1;
+}
+h1 {
+  font-size: 27pt;
+  line-height: 1.28;
+  margin: 5mm 0 2mm;
+}
+.cover-title p {
+  margin: 1mm 0 0;
+  font-size: 12pt;
+}
+h2 {
+  color: var(--ink);
+  font-size: 19pt;
+  line-height: 1.35;
+  margin: 9mm 0 6mm;
+}
+h2 span {
+  color: var(--accent);
+  margin-right: 0.55em;
+  font-size: 14pt;
+}
+h3,
+figcaption {
+  font-size: 11pt;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 4mm 0 2mm;
+}
+small {
+  font-size: 9pt;
+  font-weight: 400;
+}
+p {
+  white-space: pre-line;
+}
+footer {
+  color: #526473;
+  margin-top: 12mm;
+}
+.conditions,
+.metrics {
+  margin: 0;
+}
+.conditions > div {
+  display: grid;
+  grid-template-columns: 32mm 1fr;
+  border-bottom: 1px solid var(--rule);
+  padding: 2.3mm 1mm;
+}
+dt {
+  color: #4a6174;
+}
+dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: pre-line;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2mm;
+  margin: 4mm 0;
+}
+.metrics > div {
+  background: #eef3f7;
+  padding: 3mm;
+  border-top: 2px solid var(--accent);
+}
+.metrics dt {
+  font-size: 9pt;
+}
+.metrics dd {
+  font-size: 13pt;
+  color: var(--ink);
+}
+.toc {
+  list-style: none;
+  padding: 0;
+  margin: 8mm 0;
+}
+.toc li {
+  padding: 4mm 2mm;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14pt;
+}
+.toc b {
+  display: inline-block;
+  color: var(--accent);
+  width: 13mm;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 4mm;
+  font-variant-numeric: tabular-nums;
+  font-size: 9.3pt;
+}
+table.wide {
+  font-size: 8.3pt;
+}
+th,
+td {
+  border-bottom: 1px solid var(--rule);
+  padding: 1.6mm 1.5mm;
+  text-align: left;
+  vertical-align: top;
+  white-space: pre-line;
+}
+th {
+  background: #e8eff5;
+  color: var(--ink);
+}
+tr:nth-child(even) td {
+  background: #f7f9fb;
+}
+figure {
+  border: 1px solid var(--rule);
+  margin: 3mm 0;
+  padding: 2mm 3mm;
+  break-inside: avoid;
+}
+figure figcaption {
+  margin: 1mm 0 2mm;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  max-height: 57mm;
+}
+.chart svg text {
+  font: 10px 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  fill: #344655;
+}
+.map {
+  display: block;
+  max-width: 100%;
+  max-height: 102mm;
+  object-fit: contain;
+  margin: auto;
+}
+.legend {
+  display: flex;
+  gap: 2mm 5mm;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 8.5pt;
+}
+.legend i {
+  display: inline-block;
+  width: 2.8mm;
+  height: 2.8mm;
+  border-radius: 1px;
+  margin-right: 1.5mm;
+}
+.notes {
+  padding-left: 5mm;
+  color: #465769;
+  font-size: 9.5pt;
+}
+.notes li {
+  margin: 1mm 0;
+}
+@page {
+  size: A4 portrait;
+  margin: 13mm 14mm 14mm;
+}
+@media print {
+  body {
+    background: white;
+  }
+  .sheet {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    break-before: page;
+  }
+  .sheet:first-child {
+    break-before: auto;
+  }
+  .metrics > div,
+  tr {
+    break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  h2,
+  h3,
+  figcaption {
+    break-after: avoid;
+  }
+  p,
+  li {
+    orphans: 2;
+    widows: 2;
+  }
+}
+@media screen and (max-width: 820px) {
+  .sheet {
+    width: 100%;
+    min-height: 0;
+    margin: 0 0 12px;
+    padding: 18px;
+  }
+  .cover-title {
+    margin: 24px 0 18px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

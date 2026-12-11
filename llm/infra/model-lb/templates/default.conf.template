@@ -1,0 +1,107 @@
+# GPU 서버 2대의 모델 서버(vLLM)를 하나의 주소로 묶는 로드밸런서.
+# nginx 템플릿에서 MODEL_ 변수만 치환한다. MODEL_GPU2_STATE=down이면 GPU 1만 사용한다.
+#
+# - 백엔드(rag-worker 등)는 기존처럼 WAS의 8110/8130/8140/8150을 부르면 된다.
+# - 한쪽 GPU가 배포로 재시작 중이면 연결 실패/502/503을 받고 다른 쪽으로 재시도한다.
+#   (nginx OSS는 능동 헬스체크가 없어 실패가 난 요청이 한 번 지연될 수 있다.)
+
+# LLM: 요청 길이 편차가 커서 연결이 적은 쪽으로 보낸다.
+upstream model_llm {
+    least_conn;
+    server ${MODEL_GPU1_HOST}:8110 max_fails=2 fail_timeout=10s;
+    server ${MODEL_GPU2_HOST}:8110 max_fails=2 fail_timeout=10s ${MODEL_GPU2_STATE};
+    keepalive 16;
+}
+
+upstream model_embedding {
+    server ${MODEL_GPU1_HOST}:8130 max_fails=2 fail_timeout=10s;
+    server ${MODEL_GPU2_HOST}:8130 max_fails=2 fail_timeout=10s ${MODEL_GPU2_STATE};
+    keepalive 16;
+}
+
+upstream model_reranker {
+    server ${MODEL_GPU1_HOST}:8140 max_fails=2 fail_timeout=10s;
+    server ${MODEL_GPU2_HOST}:8140 max_fails=2 fail_timeout=10s ${MODEL_GPU2_STATE};
+    keepalive 16;
+}
+
+upstream model_guardrail {
+    server ${MODEL_GPU1_HOST}:8150 max_fails=2 fail_timeout=10s;
+    server ${MODEL_GPU2_HOST}:8150 max_fails=2 fail_timeout=10s ${MODEL_GPU2_STATE};
+    keepalive 16;
+}
+
+# LLM 응답은 SSE 스트리밍이므로 버퍼링을 끄고 읽기 시간을 길게 둔다.
+server {
+    listen 8110;
+
+    location / {
+        proxy_pass http://model_llm;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        proxy_next_upstream error timeout http_502 http_503;
+        proxy_next_upstream_tries 2;
+    }
+}
+
+server {
+    listen 8130;
+
+    location / {
+        proxy_pass http://model_embedding;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 120s;
+        proxy_next_upstream error timeout http_502 http_503;
+        proxy_next_upstream_tries 2;
+    }
+}
+
+server {
+    listen 8140;
+
+    location / {
+        proxy_pass http://model_reranker;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 120s;
+        proxy_next_upstream error timeout http_502 http_503;
+        proxy_next_upstream_tries 2;
+    }
+}
+
+server {
+    listen 8150;
+
+    location / {
+        proxy_pass http://model_guardrail;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 60s;
+        proxy_next_upstream error timeout http_502 http_503;
+        proxy_next_upstream_tries 2;
+    }
+}
+
+# LB 자체 상태 확인용 (모델 서버와 무관하게 200).
+server {
+    listen 8199;
+
+    location /health {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+}

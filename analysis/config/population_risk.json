@@ -1,0 +1,45 @@
+{
+  "paths": {
+    "work_root": "../data/work",
+    "intermediate_directory": "../data/analysis/population_risk/intermediate",
+    "mart_directory": "../data/analysis/population_risk/mart",
+    "standardized_directory": "../data/results/population_risk/base",
+    "log_directory": "../data/logs/population_risk",
+    "grid_cache": "../data/analysis/population_risk/grid/gdf_grid.parquet"
+  },
+  "period": {
+    "source_start_year": 2010,
+    "analysis_start_year": 2017,
+    "analysis_end_year": 2025,
+    "infrastructure_start_year": 2000,
+    "infrastructure_end_year": 2026,
+    "creation_year_month": "202610"
+  },
+  "database": {
+    "source_url_env": "ANALYSIS_DB_URL",
+    "result_url_env": "POPULATION_RESULT_DB_URL"
+  },
+  "source_specs": "population_sources.json",
+  "mart_schema": "population_mart_schema.json",
+  "load": {
+    "mode": "replace_period",
+    "batch_size": 500
+  },
+  "input": {
+    "mode": "datahub",
+    "catalog": "datahub_sources.json",
+    "cache_directory": "../data/prepared/population_risk_model",
+    "preprocessor_root": "../preprocessing",
+    "reference_bindings": {},
+    "spatial_bindings": {},
+    "allow_enrichment_api": false,
+    "data_directory": "../data",
+    "bootstrap_manifest": "../data/bootstrap/manifest.json",
+    "reference_root": "../data/reference/preprocessing"
+  },
+  "output": {
+    "llm_enabled": true,
+    "llm_directory": "../data/results/population_risk/llm",
+    "database_enabled": false
+  }
+}

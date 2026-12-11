@@ -1,0 +1,1068 @@
+{
+  "resources": [],
+  "datasets": [
+    {
+      "table": "tn_adstr_age_popltn_stat",
+      "models": [
+        "commercial",
+        "population_risk",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_adstr_age_popltn_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "14"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_adstr_brth_reg_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_adstr_brth_reg_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "18"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_adstr_dong_grid_stat",
+      "models": [
+        "commercial",
+        "jecheon_poi",
+        "population_risk",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_adstr_dong_grid_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {},
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_adstr_dth_del_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_adstr_dth_del_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "17"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_adstr_stdg_dong_map",
+      "models": [
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_adstr_stdg_dong_map/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "32"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_apt_actl_deal_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_apt_actl_deal_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "11"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_biz_emply_stat",
+      "models": [
+        "population_risk",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_biz_emply_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "33"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_brth_rt_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_brth_rt_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "37"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_bus_sttn_info_stat",
+      "models": [
+        "commercial",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_bus_sttn_info_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "06"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_bus_trmnl_info_stat",
+      "models": [
+        "commercial",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_bus_trmnl_info_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "10"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_cadastral_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_cadastral_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "28"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_card_cnsm_grid_stat",
+      "models": [
+        "commercial",
+        "jecheon_poi",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_card_cnsm_grid_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "44"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_cbn_fsc_indep_rt_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_cbn_fsc_indep_rt_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "35"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_childcare_bsc_info_stat",
+      "models": [
+        "population_risk",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_childcare_bsc_info_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "12"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_city_park_stat",
+      "models": [
+        "population_risk",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_city_park_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "02"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false,
+      "null_metadata": [
+        "city_park_stat_sn"
+      ]
+    },
+    {
+      "table": "tn_dong_cmrcldstrct_vtlty_anls_rslt",
+      "models": [
+        "jecheon_poi"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_dong_cmrcldstrct_vtlty_anls_rslt/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {},
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_dong_cmrcldstrct_vtlty_dstb_stats",
+      "models": [
+        "jecheon_poi"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_dong_cmrcldstrct_vtlty_dstb_stats/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {},
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_dong_ksic_potntl_dmd_anls_rslt",
+      "models": [
+        "jecheon_poi"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_dong_ksic_potntl_dmd_anls_rslt/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {},
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_emhsch_lctn_stat",
+      "models": [
+        "population_risk",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_emhsch_lctn_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "30"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_fsc_indep_rt_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_fsc_indep_rt_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "34"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_hh_mbr_cnt_hh_stat",
+      "models": [
+        "commercial",
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_hh_mbr_cnt_hh_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "08"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_hs_prms_stat",
+      "models": [
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_hs_prms_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "20"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_induty_ksic_map_stat",
+      "models": [
+        "commercial",
+        "jecheon_poi",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_induty_ksic_map_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "13"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_inout_popltn_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_inout_popltn_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "36"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_jecheon_cctv_vhcl_inout_stat",
+      "models": [
+        "jecheon_poi"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_jecheon_cctv_vhcl_inout_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "39"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_jecheon_inout_popltn_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_jecheon_inout_popltn_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "41"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_kndrgtn_bsc_info_stat",
+      "models": [
+        "population_risk",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_kndrgtn_bsc_info_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "15"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_lcl_gov_clinics_stat",
+      "models": [
+        "population_risk",
+        "settlement",
+        "commercial"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_lcl_gov_clinics_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "24"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_lcl_gov_cprs_spts_fclt_stat",
+      "models": [
+        "population_risk",
+        "settlement",
+        "commercial"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_lcl_gov_cprs_spts_fclt_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "25"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_lcl_gov_fitness_centers_stat",
+      "models": [
+        "population_risk",
+        "settlement",
+        "commercial"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_lcl_gov_fitness_centers_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "26"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_lcl_gov_hospitals_stat",
+      "null_metadata": [
+        "robiz_date_raw",
+        "robiz_ymd",
+        "robiz_dt"
+      ],
+      "models": [
+        "population_risk",
+        "settlement",
+        "commercial"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_lcl_gov_hospitals_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "22"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_lcl_gov_large_store_stat",
+      "models": [
+        "commercial"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_lcl_gov_large_store_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "21"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_lcl_gov_martial_arts_dojo_stat",
+      "models": [
+        "population_risk",
+        "settlement",
+        "commercial"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_lcl_gov_martial_arts_dojo_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "27"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_lcl_gov_swimming_pools_stat",
+      "models": [
+        "population_risk",
+        "settlement",
+        "commercial"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_lcl_gov_swimming_pools_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "23"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_living_mvmn_od_stat",
+      "models": [
+        "commercial"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_living_mvmn_od_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "43"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_lnd_chrctr_stat",
+      "models": [
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_lnd_chrctr_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "31"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_parking_lctn_stat",
+      "models": [
+        "commercial",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_parking_lctn_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "19"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_poi_area_info",
+      "models": [
+        "jecheon_poi"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_poi_area_info/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "46",
+        "output_table": "poi_geometry"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_prps_od_cb_dtl_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_prps_od_cb_dtl_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "05"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_prps_od_sgg_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_prps_od_sgg_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "04"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_rgst_frgnr_rgn_age_stat",
+      "models": [
+        "commercial",
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_rgst_frgnr_rgn_age_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "03"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_rlroad_sttn_info_stat",
+      "models": [
+        "commercial",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_rlroad_sttn_info_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "29"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_senior_welfare_fclt_stat",
+      "models": [
+        "population_risk",
+        "settlement"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_senior_welfare_fclt_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "40"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_store_zone_stat",
+      "models": [
+        "commercial"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_store_zone_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "07"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_trdit_market_stat",
+      "models": [
+        "commercial"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_trdit_market_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "16"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_trnsport_mns_od_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_trnsport_mns_od_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "09"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_univ_lctn_stat",
+      "models": [
+        "commercial"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_univ_lctn_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "01"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "tn_youth_mvmn_rt_stat",
+      "models": [
+        "population_risk"
+      ],
+      "stage": "preprocessed",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/tn_youth_mvmn_rt_stat/*"
+      ],
+      "columns": {},
+      "types": {},
+      "depends_on": [],
+      "reference_files": [],
+      "transform": {
+        "kind": "verified_etl",
+        "dataset_id": "38"
+      },
+      "allow_empty": false,
+      "reuse_cached_when_source_absent": false
+    },
+    {
+      "table": "living_population_{month}",
+      "models": [
+        "commercial",
+        "settlement",
+        "jecheon_poi"
+      ],
+      "partition": "living_month",
+      "stage": "raw",
+      "delivery": "snapshot",
+      "files": [
+        "../data/incoming/living_population/grid/{month}/*.parquet"
+      ],
+      "encoding": "utf-8-sig",
+      "transform": {
+        "kind": "living_grid"
+      },
+      "required_columns": [
+        "etl_ymd",
+        "grid_id",
+        "admi_cd",
+        "time"
+      ],
+      "reuse_cached_when_source_absent": true
+    }
+  ]
+}

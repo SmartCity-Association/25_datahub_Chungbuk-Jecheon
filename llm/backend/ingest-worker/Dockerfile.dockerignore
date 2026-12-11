@@ -1,0 +1,11 @@
+# The Compose build context is backend/, so ingest-worker/.dockerignore is not
+# applied. Prevent host virtualenvs and optional Node dependencies entering COPY.
+**/.venv/
+**/venv/
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.ruff_cache/
+**/.env
+**/.env.local

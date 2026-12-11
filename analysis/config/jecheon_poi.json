@@ -1,0 +1,52 @@
+{
+  "model": "jecheon_poi",
+  "paths": {
+    "work_root": "../data/work",
+    "cache_directory": "../data/analysis/jecheon_poi/cache",
+    "mart_directory": "../data/analysis/jecheon_poi/mart",
+    "standardized_directory": "../data/results/jecheon_poi/base",
+    "living_directory": "../data/analysis/jecheon_poi/native_pop",
+    "log_directory": "../data/logs/jecheon_poi",
+    "tscore_base": "../data/reference/tscore_base.json"
+  },
+  "period": {
+    "start": "202401",
+    "end": "202512",
+    "target_year_month": "202512",
+    "creation_year_month": "202610",
+    "facility_reference_date": "2026-11-05"
+  },
+  "processing": {
+    "partitioned_private_etl": true,
+    "chunk_size": 500000,
+    "flush_every": 50
+  },
+  "database": {
+    "source_url_env": "ANALYSIS_DB_URL",
+    "result_url_env": "ANALYSIS_RESULT_DB_URL"
+  },
+  "sources": "jecheon_poi_sources.json",
+  "mart_schema": "jecheon_poi_mart_schema.json",
+  "living_population_settings": "living_population.json",
+  "load": {
+    "mode": "replace_snapshot",
+    "batch_size": 500
+  },
+  "input": {
+    "mode": "datahub",
+    "catalog": "datahub_sources.json",
+    "cache_directory": "../data/prepared",
+    "preprocessor_root": "../preprocessing",
+    "reference_bindings": {},
+    "spatial_bindings": {},
+    "allow_enrichment_api": false,
+    "data_directory": "../data",
+    "bootstrap_manifest": "../data/bootstrap/manifest.json",
+    "reference_root": "../data/reference/preprocessing"
+  },
+  "output": {
+    "llm_enabled": true,
+    "llm_directory": "../data/results/jecheon_poi/llm",
+    "database_enabled": false
+  }
+}

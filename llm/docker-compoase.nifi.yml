@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  nifi:
+    image: apache/nifi:${NIFI_VERSION:-2.10.0}
+    container_name: nifi-server
+    restart: always
+    ports:
+      - "${NIFI_HOST_PORT:-8443}:8443"
+    environment:
+      - SINGLE_USER_CREDENTIALS_USERNAME=${NIFI_ADMIN_USER:?Set NIFI_ADMIN_USER}
+      - SINGLE_USER_CREDENTIALS_PASSWORD=${NIFI_ADMIN_PASSWORD:?Set NIFI_ADMIN_PASSWORD}
+      - NIFI_WEB_HTTPS_PORT=8443
+      # 필요시 자바 메모리(JVM) 제한 (서버 B의 리소스가 부족할 경우 주석 해제 후 조절)
+      # - NIFI_JVM_HEAP_INIT=1g
+      # - NIFI_JVM_MAX_HEAP=2g
+    volumes:
+      - nifi-database-repository:/opt/nifi/nifi-current/database_repository
+      - nifi-flowfile-repository:/opt/nifi/nifi-current/flowfile_repository
+      - nifi-content-repository:/opt/nifi/nifi-current/content_repository
+      - nifi-provenance-repository:/opt/nifi/nifi-current/provenance_repository
+      - nifi-state:/opt/nifi/nifi-current/state
+      - nifi-conf:/opt/nifi/nifi-current/conf
+
+volumes:
+  nifi-database-repository:
+  nifi-flowfile-repository:
+  nifi-content-repository:
+  nifi-provenance-repository:
+  nifi-state:
+  nifi-conf:

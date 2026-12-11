@@ -1,0 +1,23 @@
+# Applied only when building backend/rag-worker/Dockerfile
+# (BuildKit: <dockerfile>.dockerignore takes precedence over backend/.dockerignore)
+
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+**/.DS_Store
+**/.idea/
+**/.vscode/
+**/.env
+**/.env.local
+
+# Exclude sibling services the rag-worker image does not need
+admin-api/
+chat-api/
+ingest-worker/

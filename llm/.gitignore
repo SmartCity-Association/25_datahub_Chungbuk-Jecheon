@@ -1,0 +1,135 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+CLAUDE.md
+
+# Node.js
+node_modules/
+.next/
+out/
+.turbo/
+
+# Environment
+.env
+.env.*
+.env.*.local
+!.env.example
+!.env.*.example
+!etc/
+!etc/smartcity/
+!etc/smartcity/**/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Claude Code
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models (large files)
+models/llm/*
+models/embedding/*
+models/reranker/*
+!models/**/.gitkeep
+!models/README.md
+
+# Data volumes
+infra/data/postgres/data/
+infra/data/common/
+infra/data/chungbuk/
+infra/data/jecheon/
+infra/data/qdrant/storage/
+infra/data/redis/data/
+infra/data/rustfs/
+infra/data/langfuse/
+infra/data/observability/
+infra/data/eval/
+infra/data/mlflow/artifacts/
+infra/data/langfuse/
+infra/data/observability/
+infra/data/eval/
+
+# Logs
+*.log
+logs/
+infra/logs/
+
+# Docker
+/infra/offline/
+*.pid
+infra/modelops/deployments.sqlite3*
+infra/modelops/*agent.lock
+infra/modelops/model-deployment.lock
+
+# SSL certificates
+gateway/ssl/*.pem
+gateway/ssl/*.key
+gateway/ssl/*.crt
+
+# Coverage
+htmlcov/
+.coverage
+coverage/
+
+# pytest
+.pytest_cache/
+
+
+ref_docs/
+outputs/
+i-bricks-smartcity.code-workspace
+
+docker-compose.dev-fe.yml
+
+# Repo-local generated reports
+docs/reports/
+
+# Claude 산출물 로컬 보관용 (k-data 와 동일 규칙, 커밋하지 않음)
+/frontend/docs/
+
+# Runtime inputs and exports
+.envrc
+*.env
+*.pem
+*.p12
+*.pfx
+infra/data/qdrant/ch_db/
+infra/modelops/model-versions.local.json
+infra/modelops/model-status.json
+models/guard/*
+!models/guard/.gitkeep
+
+# 데이터베이스 초기화 소스와 빈 저장소 디렉터리
+!/infra/data/
+/infra/data/*
+!/infra/data/postgres/
+!/infra/data/qdrant/
+!/infra/data/redis/
+/infra/data/postgres/*
+!/infra/data/postgres/bootstrap/
+!/infra/data/postgres/init/
+!/infra/data/postgres/manual/
+/infra/data/qdrant/*
+!/infra/data/qdrant/.gitkeep
+/infra/data/redis/*
+!/infra/data/redis/.gitkeep
+
+# 설치 시 별도로 공급하는 프롬프트 본문
+/runtime/prompts/

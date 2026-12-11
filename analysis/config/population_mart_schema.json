@@ -1,0 +1,2015 @@
+{
+  "tables": [
+    {
+      "name": "tn_emd_ppltn_extsh_risk_anls_rslt",
+      "logical": "읍면동인구소멸위험분석결과",
+      "pk": [
+        "crt_ym",
+        "ctpv_nm",
+        "sigun_nm",
+        "emd_nm",
+        "crtr_yr"
+      ],
+      "columns": [
+        {
+          "name": "crt_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "생성연월",
+          "domain": "연월C6",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "생성연월. 마트 생성 연월(YYYYMM). 마트 생성연월. 기준연도와 다른 의미이며 분석 기준연월로 해석하지 않음"
+        },
+        {
+          "name": "ctpv_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시도명",
+          "domain": "명V40",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시도명. 시도명(충청북도). 원천 명칭 보존. 코드 신규 매핑 없음. sg_nm은 청주시 등 시군이며 시군구와 구분"
+        },
+        {
+          "name": "sigun_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군명",
+          "domain": "명V40",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군명. 시군명. 원천 명칭 보존. 코드 신규 매핑 없음. sg_nm은 청주시 등 시군이며 시군구와 구분"
+        },
+        {
+          "name": "emd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "읍면동명",
+          "domain": "명V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동명. 읍면동명(행정동, 2025년 명칭 기준으로 통일). 원천 명칭 보존. 코드 신규 매핑 없음. sg_nm은 청주시 등 시군이며 시군구와 구분"
+        },
+        {
+          "name": "crtr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "logical": "기준연도",
+          "domain": "연도C4",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "기준연도. 기준연도(YYYY, 2017~2025, 각 연도 12월 말 기준). 정수 연도를 4자리 문자열로 일대일 표기. 원천 관측기간을 유지"
+        },
+        {
+          "name": "ppltn_dcrs_idx",
+          "type": "NUMERIC(18,17)",
+          "nullable": false,
+          "logical": "인구감소지수",
+          "domain": "율N18,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "인구감소지수. 인구감소지수(0~1, 행정안전부 8개 지표 가중합, 1에 가까울수록 소멸위험 낮음). 소멸위험점수와 반대 방향인 원천 지수. 재산출하지 않음. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "extsh_risk_scr",
+          "type": "NUMERIC(3,0)",
+          "nullable": false,
+          "logical": "소멸위험점수",
+          "domain": "수N3",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "소멸위험점수. 소멸위험점수(0~100, (1 − 인구감소지수) × 100 정수 반올림, 높을수록 위험)"
+        },
+        {
+          "name": "extsh_risk_grd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "소멸위험등급명",
+          "domain": "명V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "소멸위험등급명. 소멸위험 등급(20점 단위, 구간 하한 포함 : 80점 이상 고위험 / 60점 이상 위험 / 40점 이상 주의 / 20점 이상 보통 / 20점 미만 저위험). 숫자 등급코드가 아니라 원천 한글 등급명이므로 NM으로 종료"
+        },
+        {
+          "name": "risk_lead_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "위험주도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "위험주도비율. 위험 주도 비율(%) = 양(+)의 SHAP 합 / SHAP 절댓값 합 × 100. . 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "risk_defns_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "위험방어비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "위험방어비율. 위험 방어 비율(%) = 음(−)의 SHAP 절댓값 합 / SHAP 절댓값 합 × 100 (주도 비율 + 방어 비율 = 100). . 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "risk_lead_rnk1_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "위험주도1순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험주도1순위요인명. 1위 위험 주도(점수를 높인) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "risk_lead_rnk2_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "logical": "위험주도2순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험주도2순위요인명. 2위 위험 주도(점수를 높인) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "risk_lead_rnk3_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "logical": "위험주도3순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험주도3순위요인명. 3위 위험 주도(점수를 높인) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "risk_defns_rnk1_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "위험방어1순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험방어1순위요인명. 1위 위험 방어(점수를 낮춘) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "risk_defns_rnk2_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "logical": "위험방어2순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험방어2순위요인명. 2위 위험 방어(점수를 낮춘) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "risk_defns_rnk3_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "logical": "위험방어3순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험방어3순위요인명. 3위 위험 방어(점수를 낮춘) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "mdl_algo_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "logical": "모델알고리즘코드",
+          "domain": "코드V20",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "모델알고리즘코드. 기여도 산출에 쓰인 모델(rf=랜덤 포레스트, lr=다중 선형 회귀(요인 표준화 후 Ridge)). 교차검증 검증 R²가 높은 모델 자동 선정. rf=랜덤 포레스트, lr=요인 표준화 후 Ridge 선형 회귀. 원천 구분값 보존"
+        },
+        {
+          "name": "yth_ppltn_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "청소년인구비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "청소년인구비율SHAP기여도점수. [청소년인구비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "youth_ppltn_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "청년인구비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "청년인구비율SHAP기여도점수. [청년인구비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "midage_ppltn_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "중장년인구비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "중장년인구비율SHAP기여도점수. [중장년인구비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "eldrly_ppltn_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "고령인구비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "고령인구비율SHAP기여도점수. [고령인구비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "nature_ppltn_icdc_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "자연인구증감비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "자연인구증감비율SHAP기여도점수. [자연인구증감률] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "scty_ppltn_icdc_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "사회인구증감비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "사회인구증감비율SHAP기여도점수. [사회적인구증감률] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "onepsn_hshd_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "1인가구비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "1인가구비율SHAP기여도점수. [1인가구비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "reg_frgnr_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "등록외국인비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "등록외국인비율SHAP기여도점수. [등록외국인비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "bzent_dnsty_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "사업체밀도SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "사업체밀도SHAP기여도점수. [사업체밀도] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "prctr_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "종사자비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "종사자비율SHAP기여도점수. [종사자비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "apt_dlng_yn_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "아파트거래여부SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "아파트거래여부SHAP기여도점수. [아파트거래여부] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "perarea_apt_trd_prc_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "단위면적당아파트매매가격SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "단위면적당아파트매매가격SHAP기여도점수. [1㎡당아파트매매가격] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "pbtr_utztn_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "대중교통이용비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "대중교통이용비율SHAP기여도점수. [대중교통이용률] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "chldcare_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "보육인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "보육인프라SHAP기여도점수. [보육인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "edu_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "교육인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "교육인프라SHAP기여도점수. [교육인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "mdlcr_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "의료인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "의료인프라SHAP기여도점수. [의료인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "snctz_wlfar_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "노인복지인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "노인복지인프라SHAP기여도점수. [노인복지인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "leis_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "여가인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "여가인프라SHAP기여도점수. [여가인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "cult_sport_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "문화체육인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "문화체육인프라SHAP기여도점수. [문화체육인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "ppltn_reprd_strct_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "인구재생산구조SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "인구재생산구조SHAP기여도점수. [인구 재생산 구조] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "yth_ppltn_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "청소년인구비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "청소년인구비율기여도비율. [청소년인구비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "youth_ppltn_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "청년인구비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "청년인구비율기여도비율. [청년인구비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "midage_ppltn_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "중장년인구비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "중장년인구비율기여도비율. [중장년인구비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "eldrly_ppltn_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "고령인구비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "고령인구비율기여도비율. [고령인구비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "nature_ppltn_icdc_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "자연인구증감비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "자연인구증감비율기여도비율. [자연인구증감률] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "scty_ppltn_icdc_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "사회인구증감비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "사회인구증감비율기여도비율. [사회적인구증감률] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "onepsn_hshd_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "1인가구비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "1인가구비율기여도비율. [1인가구비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "reg_frgnr_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "등록외국인비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "등록외국인비율기여도비율. [등록외국인비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "bzent_dnsty_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "사업체밀도기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "사업체밀도기여도비율. [사업체밀도] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "prctr_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "종사자비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "종사자비율기여도비율. [종사자비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "apt_dlng_yn_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "아파트거래여부기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "아파트거래여부기여도비율. [아파트거래여부] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "perarea_apt_trd_prc_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "단위면적당아파트매매가격기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "단위면적당아파트매매가격기여도비율. [1㎡당아파트매매가격] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "pbtr_utztn_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "대중교통이용비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "대중교통이용비율기여도비율. [대중교통이용률] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "chldcare_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "보육인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "보육인프라기여도비율. [보육인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "edu_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "교육인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "교육인프라기여도비율. [교육인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "mdlcr_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "의료인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "의료인프라기여도비율. [의료인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "snctz_wlfar_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "노인복지인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "노인복지인프라기여도비율. [노인복지인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "leis_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "여가인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "여가인프라기여도비율. [여가인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "cult_sport_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "문화체육인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "문화체육인프라기여도비율. [문화체육인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "ppltn_reprd_strct_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "인구재생산구조기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "인구재생산구조기여도비율. [인구 재생산 구조] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        }
+      ]
+    },
+    {
+      "name": "tn_sigun_ppltn_extsh_risk_anls_rslt",
+      "logical": "시군인구소멸위험분석결과",
+      "pk": [
+        "crt_ym",
+        "ctpv_nm",
+        "sigun_nm",
+        "crtr_yr"
+      ],
+      "columns": [
+        {
+          "name": "crt_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "생성연월",
+          "domain": "연월C6",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "생성연월. 마트 생성 연월(YYYYMM). 마트 생성연월. 기준연도와 다른 의미이며 분석 기준연월로 해석하지 않음"
+        },
+        {
+          "name": "ctpv_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시도명",
+          "domain": "명V40",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시도명. 시도명(충청북도). 원천 명칭 보존. 코드 신규 매핑 없음. sg_nm은 청주시 등 시군이며 시군구와 구분"
+        },
+        {
+          "name": "sigun_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군명",
+          "domain": "명V40",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군명. 시군명. 원천 명칭 보존. 코드 신규 매핑 없음. sg_nm은 청주시 등 시군이며 시군구와 구분"
+        },
+        {
+          "name": "crtr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "logical": "기준연도",
+          "domain": "연도C4",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "기준연도. 기준연도(YYYY, 2017~2025, 각 연도 12월 말 기준). 정수 연도를 4자리 문자열로 일대일 표기. 원천 관측기간을 유지"
+        },
+        {
+          "name": "ppltn_dcrs_idx",
+          "type": "NUMERIC(18,17)",
+          "nullable": false,
+          "logical": "인구감소지수",
+          "domain": "율N18,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "인구감소지수. 인구감소지수(0~1, 행정안전부 8개 지표 가중합, 1에 가까울수록 소멸위험 낮음). 소멸위험점수와 반대 방향인 원천 지수. 재산출하지 않음. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "extsh_risk_scr",
+          "type": "NUMERIC(3,0)",
+          "nullable": false,
+          "logical": "소멸위험점수",
+          "domain": "수N3",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "소멸위험점수. 소멸위험점수(0~100, (1 − 인구감소지수) × 100 정수 반올림, 높을수록 위험)"
+        },
+        {
+          "name": "extsh_risk_grd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "소멸위험등급명",
+          "domain": "명V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "소멸위험등급명. 소멸위험 등급(20점 단위, 구간 하한 포함 : 80점 이상 고위험 / 60점 이상 위험 / 40점 이상 주의 / 20점 이상 보통 / 20점 미만 저위험). 숫자 등급코드가 아니라 원천 한글 등급명이므로 NM으로 종료"
+        },
+        {
+          "name": "risk_lead_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "위험주도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "위험주도비율. 위험 주도 비율(%) = 양(+)의 SHAP 합 / SHAP 절댓값 합 × 100. . 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "risk_defns_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "위험방어비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "위험방어비율. 위험 방어 비율(%) = 음(−)의 SHAP 절댓값 합 / SHAP 절댓값 합 × 100 (주도 비율 + 방어 비율 = 100). . 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "risk_lead_rnk1_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "위험주도1순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험주도1순위요인명. 1위 위험 주도(점수를 높인) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "risk_lead_rnk2_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "위험주도2순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험주도2순위요인명. 2위 위험 주도(점수를 높인) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "risk_lead_rnk3_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "위험주도3순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험주도3순위요인명. 3위 위험 주도(점수를 높인) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "risk_defns_rnk1_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "위험방어1순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험방어1순위요인명. 1위 위험 방어(점수를 낮춘) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "risk_defns_rnk2_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "위험방어2순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험방어2순위요인명. 2위 위험 방어(점수를 낮춘) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "risk_defns_rnk3_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "위험방어3순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험방어3순위요인명. 3위 위험 방어(점수를 낮춘) 요인 한글명 (해당 부호의 요인이 부족하면 NULL). 동일 부호의 요인이 부족한 경우 원천 빈칸은 NULL. 0 또는 빈 문자열로 채우지 않음"
+        },
+        {
+          "name": "mdl_algo_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "logical": "모델알고리즘코드",
+          "domain": "코드V20",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "모델알고리즘코드. 기여도 산출에 쓰인 모델(rf=랜덤 포레스트, lr=다중 선형 회귀(요인 표준화 후 Ridge)). 교차검증 검증 R²가 높은 모델 자동 선정. rf=랜덤 포레스트, lr=요인 표준화 후 Ridge 선형 회귀. 원천 구분값 보존"
+        },
+        {
+          "name": "yth_ppltn_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "청소년인구비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "청소년인구비율SHAP기여도점수. [청소년인구비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "youth_ppltn_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "청년인구비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "청년인구비율SHAP기여도점수. [청년인구비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "midage_ppltn_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "중장년인구비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "중장년인구비율SHAP기여도점수. [중장년인구비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "eldrly_ppltn_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "고령인구비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "고령인구비율SHAP기여도점수. [고령인구비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "nature_ppltn_icdc_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "자연인구증감비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "자연인구증감비율SHAP기여도점수. [자연인구증감률] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "scty_ppltn_icdc_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "사회인구증감비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "사회인구증감비율SHAP기여도점수. [사회적인구증감률] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "onepsn_hshd_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "1인가구비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "1인가구비율SHAP기여도점수. [1인가구비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "reg_frgnr_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "등록외국인비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "등록외국인비율SHAP기여도점수. [등록외국인비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "bzent_dnsty_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "사업체밀도SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "사업체밀도SHAP기여도점수. [사업체밀도] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "prctr_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "종사자비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "종사자비율SHAP기여도점수. [종사자비율] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "perarea_apt_trd_prc_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "단위면적당아파트매매가격SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "단위면적당아파트매매가격SHAP기여도점수. [1㎡당아파트매매가격] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "pbtr_utztn_rt_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "대중교통이용비율SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "대중교통이용비율SHAP기여도점수. [대중교통이용률] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "chldcare_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "보육인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "보육인프라SHAP기여도점수. [보육인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "edu_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "교육인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "교육인프라SHAP기여도점수. [교육인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "mdlcr_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "의료인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "의료인프라SHAP기여도점수. [의료인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "snctz_wlfar_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "노인복지인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "노인복지인프라SHAP기여도점수. [노인복지인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "leis_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "여가인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "여가인프라SHAP기여도점수. [여가인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "cult_sport_infra_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "문화체육인프라SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "문화체육인프라SHAP기여도점수. [문화체육인프라] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "ppltn_reprd_strct_shap_cndg_scr",
+          "type": "NUMERIC(23,19)",
+          "nullable": false,
+          "logical": "인구재생산구조SHAP기여도점수",
+          "domain": "수N23,19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "인구재생산구조SHAP기여도점수. [인구 재생산 구조] SHAP 기여도(소멸위험점수 단위, 점). + 위험 주도 / − 위험 방어. 기준값 + 전 요인 기여도 합 = 모델 예측 점수. 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 4자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "yth_ppltn_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "청소년인구비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "청소년인구비율기여도비율. [청소년인구비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "youth_ppltn_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "청년인구비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "청년인구비율기여도비율. [청년인구비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "midage_ppltn_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "중장년인구비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "중장년인구비율기여도비율. [중장년인구비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "eldrly_ppltn_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "고령인구비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "고령인구비율기여도비율. [고령인구비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "nature_ppltn_icdc_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "자연인구증감비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "자연인구증감비율기여도비율. [자연인구증감률] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "scty_ppltn_icdc_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "사회인구증감비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "사회인구증감비율기여도비율. [사회적인구증감률] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "onepsn_hshd_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "1인가구비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "1인가구비율기여도비율. [1인가구비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "reg_frgnr_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "등록외국인비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "등록외국인비율기여도비율. [등록외국인비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "bzent_dnsty_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "사업체밀도기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "사업체밀도기여도비율. [사업체밀도] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "prctr_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "종사자비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "종사자비율기여도비율. [종사자비율] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "perarea_apt_trd_prc_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "단위면적당아파트매매가격기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "단위면적당아파트매매가격기여도비율. [1㎡당아파트매매가격] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "pbtr_utztn_rt_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "대중교통이용비율기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "대중교통이용비율기여도비율. [대중교통이용률] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "chldcare_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "보육인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "보육인프라기여도비율. [보육인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "edu_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "교육인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "교육인프라기여도비율. [교육인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "mdlcr_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "의료인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "의료인프라기여도비율. [의료인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "snctz_wlfar_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "노인복지인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "노인복지인프라기여도비율. [노인복지인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "leis_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "여가인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "여가인프라기여도비율. [여가인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "cult_sport_infra_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "문화체육인프라기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "문화체육인프라기여도비율. [문화체육인프라] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "ppltn_reprd_strct_cndg_rt",
+          "type": "NUMERIC(20,17)",
+          "nullable": false,
+          "logical": "인구재생산구조기여도비율",
+          "domain": "율N20,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "인구재생산구조기여도비율. [인구 재생산 구조] 기여 비중(%) = |SHAP| / SHAP 절댓값 합 × 100 (행별 합 100). 실제 지표값이 아니라 해당 지표의 SHAP 기여도 또는 기여 비중. 원천 정밀도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        }
+      ]
+    },
+    {
+      "name": "tn_ctpv_ppltn_extsh_risk_smry_stats",
+      "logical": "시도인구소멸위험요약통계",
+      "pk": [
+        "crt_ym",
+        "ctpv_nm",
+        "crtr_yr"
+      ],
+      "columns": [
+        {
+          "name": "crt_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "생성연월",
+          "domain": "연월C6",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "생성연월. 마트 생성 연월(YYYYMM). 마트 생성연월. 기준연도와 다른 의미이며 분석 기준연월로 해석하지 않음"
+        },
+        {
+          "name": "ctpv_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시도명",
+          "domain": "명V40",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시도명. 시도명(충청북도). 원천 명칭 보존. 코드 신규 매핑 없음. sg_nm은 청주시 등 시군이며 시군구와 구분"
+        },
+        {
+          "name": "crtr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "logical": "기준연도",
+          "domain": "연도C4",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "기준연도. 기준연도(YYYY, 2017~2025, 각 연도 12월 말 기준). 정수 연도를 4자리 문자열로 일대일 표기. 원천 관측기간을 유지"
+        },
+        {
+          "name": "sigun_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "시군수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군수. 시군 수"
+        },
+        {
+          "name": "sigun_avg_extsh_risk_scr",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "시군평균소멸위험점수",
+          "domain": "수N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "시군평균소멸위험점수. 11개 시군 소멸위험점수 단순 평균(= 충청북도 전체 점수, 소수 1자리). . 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "sigun_highrisk_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "시군고위험수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군고위험수. 고위험(80점 이상) 시군 수"
+        },
+        {
+          "name": "emd_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "읍면동수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동수. 관내(또는 충북) 읍면동 수"
+        },
+        {
+          "name": "emd_avg_extsh_risk_scr",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "읍면동평균소멸위험점수",
+          "domain": "수N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "읍면동평균소멸위험점수. 153개 읍면동 소멸위험점수 단순 평균(소수 1자리). . 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "emd_highrisk_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "읍면동고위험수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동고위험수. 고위험(80점 이상) 읍면동 수"
+        },
+        {
+          "name": "sigun_avg_extsh_risk_grd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군평균소멸위험등급명",
+          "domain": "명V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군평균소멸위험등급명. 충청북도 전체 점수(시군 평균)의 등급. 숫자 등급코드가 아니라 원천 한글 등급명이므로 NM으로 종료"
+        },
+        {
+          "name": "emd_avg_extsh_risk_grd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "읍면동평균소멸위험등급명",
+          "domain": "명V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동평균소멸위험등급명. 읍면동 평균 점수의 등급. 숫자 등급코드가 아니라 원천 한글 등급명이므로 NM으로 종료"
+        },
+        {
+          "name": "sigun_lowrisk_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "시군저위험수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군저위험수. 저위험 등급 시군 수"
+        },
+        {
+          "name": "emd_lowrisk_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "읍면동저위험수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동저위험수. 저위험 등급 읍면동 수"
+        },
+        {
+          "name": "sigun_modrt_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "시군보통수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군보통수. 보통 등급 시군 수"
+        },
+        {
+          "name": "emd_modrt_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "읍면동보통수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동보통수. 보통 등급 읍면동 수"
+        },
+        {
+          "name": "sigun_cutn_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "시군주의수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군주의수. 주의 등급 시군 수"
+        },
+        {
+          "name": "emd_cutn_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "읍면동주의수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동주의수. 주의 등급 읍면동 수"
+        },
+        {
+          "name": "sigun_risk_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "시군위험수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군위험수. 위험 등급 시군 수"
+        },
+        {
+          "name": "emd_risk_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "읍면동위험수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동위험수. 위험 등급 읍면동 수"
+        }
+      ]
+    },
+    {
+      "name": "tn_sigun_emd_ppltn_extsh_risk_stats",
+      "logical": "시군읍면동인구소멸위험통계",
+      "pk": [
+        "crt_ym",
+        "crtr_yr",
+        "sigun_nm"
+      ],
+      "columns": [
+        {
+          "name": "crt_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "생성연월",
+          "domain": "연월C6",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "생성연월. 마트 생성 연월(YYYYMM). 마트 생성연월. 기준연도와 다른 의미이며 분석 기준연월로 해석하지 않음"
+        },
+        {
+          "name": "crtr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "logical": "기준연도",
+          "domain": "연도C4",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "기준연도. 기준연도(YYYY, 2017~2025, 각 연도 12월 말 기준). 정수 연도를 4자리 문자열로 일대일 표기. 원천 관측기간을 유지"
+        },
+        {
+          "name": "sigun_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군명",
+          "domain": "명V40",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군명. 시군명. 원천 명칭 보존. 코드 신규 매핑 없음. sg_nm은 청주시 등 시군이며 시군구와 구분"
+        },
+        {
+          "name": "emd_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "읍면동수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동수. 관내(또는 충북) 읍면동 수"
+        },
+        {
+          "name": "emd_avg_extsh_risk_scr",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "읍면동평균소멸위험점수",
+          "domain": "수N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "읍면동평균소멸위험점수. 관내 읍면동 소멸위험점수 단순 평균(소수 1자리). . 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "emd_highrisk_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "읍면동고위험수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동고위험수. 관내 고위험(80점 이상) 읍면동 수"
+        },
+        {
+          "name": "sigun_extsh_risk_scr",
+          "type": "NUMERIC(3,0)",
+          "nullable": false,
+          "logical": "시군소멸위험점수",
+          "domain": "수N3",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군소멸위험점수. 시군 단위로 산출한 소멸위험점수(관내 읍면동 평균과 다를 수 있음)"
+        },
+        {
+          "name": "sigun_extsh_risk_grd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군소멸위험등급명",
+          "domain": "명V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군소멸위험등급명. 시군 단위 소멸위험 등급. 숫자 등급코드가 아니라 원천 한글 등급명이므로 NM으로 종료"
+        },
+        {
+          "name": "emd_avg_extsh_risk_grd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "읍면동평균소멸위험등급명",
+          "domain": "명V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동평균소멸위험등급명. 읍면동 평균 점수의 등급. 숫자 등급코드가 아니라 원천 한글 등급명이므로 NM으로 종료"
+        }
+      ]
+    },
+    {
+      "name": "tn_sigun_ppltn_extsh_risk_lead_rnk1_fctr_dstb",
+      "logical": "시군인구소멸위험주도1순위요인분포",
+      "pk": [
+        "crt_ym",
+        "crtr_yr",
+        "risk_lead_rnk1_fctr_nm"
+      ],
+      "columns": [
+        {
+          "name": "crt_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "생성연월",
+          "domain": "연월C6",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "생성연월. 마트 생성 연월(YYYYMM). 마트 생성연월. 기준연도와 다른 의미이며 분석 기준연월로 해석하지 않음"
+        },
+        {
+          "name": "crtr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "logical": "기준연도",
+          "domain": "연도C4",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "기준연도. 기준연도(YYYY, 2017~2025, 각 연도 12월 말 기준). 정수 연도를 4자리 문자열로 일대일 표기. 원천 관측기간을 유지"
+        },
+        {
+          "name": "risk_lead_rnk1_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "위험주도1순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위험주도1순위요인명. 시군 위험 주도 1위 요인 한글명"
+        },
+        {
+          "name": "sigun_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "시군수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군수. 시군 수"
+        },
+        {
+          "name": "sigun_list_cn",
+          "type": "VARCHAR(1000)",
+          "nullable": false,
+          "logical": "시군목록내용",
+          "domain": "내용V1000",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군목록내용. 해당 요인이 1위인 시군 목록(“ · ” 구분). 원천 구분자 · 및 시군명 순서를 그대로 유지"
+        }
+      ]
+    },
+    {
+      "name": "tn_emd_ppltn_extsh_risk_clstr_anls_rslt",
+      "logical": "읍면동인구소멸위험군집분석결과",
+      "pk": [
+        "crt_ym",
+        "crtr_yr",
+        "sigun_nm",
+        "emd_nm"
+      ],
+      "columns": [
+        {
+          "name": "crt_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "생성연월",
+          "domain": "연월C6",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "생성연월. 마트 생성 연월(YYYYMM). 마트 생성연월. 기준연도와 다른 의미이며 분석 기준연월로 해석하지 않음"
+        },
+        {
+          "name": "crtr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "logical": "기준연도",
+          "domain": "연도C4",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "기준연도. 기준연도(YYYY, 2017~2025, 각 연도 12월 말 기준). 정수 연도를 4자리 문자열로 일대일 표기. 원천 관측기간을 유지"
+        },
+        {
+          "name": "sigun_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군명",
+          "domain": "명V40",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군명. 시군명. 원천 명칭 보존. 코드 신규 매핑 없음. sg_nm은 청주시 등 시군이며 시군구와 구분"
+        },
+        {
+          "name": "emd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "읍면동명",
+          "domain": "명V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동명. 읍면동명(행정동, 2025년 명칭 기준으로 통일). 원천 명칭 보존. 코드 신규 매핑 없음. sg_nm은 청주시 등 시군이며 시군구와 구분"
+        },
+        {
+          "name": "extsh_risk_scr",
+          "type": "NUMERIC(3,0)",
+          "nullable": false,
+          "logical": "소멸위험점수",
+          "domain": "수N3",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "소멸위험점수. 소멸위험점수(0~100, (1 − 인구감소지수) × 100 정수 반올림, 높을수록 위험)"
+        },
+        {
+          "name": "clstr_type_nm",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "logical": "군집유형명",
+          "domain": "명V200",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집유형명. 읍면동 군집 페르소나 명칭(군집 평균 기준 위험 주도 1위·방어 1위 요인 조합, 같은 연도 명칭 중복 시 2위 요인·등급 추가). 군집 페르소나의 원천 명칭. 군집 번호를 새로 부여하지 않음"
+        },
+        {
+          "name": "clstr_avg_extsh_risk_scr",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집평균소멸위험점수",
+          "domain": "수N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집평균소멸위험점수. 소속 군집의 평균 소멸위험점수(소수 1자리). . 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk1_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험주도1순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험주도1순위요인명. 1위 위험 주도 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk1_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험주도1순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도1순위요인기여도점수. 1위 위험 주도 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk1_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험주도1순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도1순위요인기여도비율. 1위 위험 주도 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk2_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험주도2순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험주도2순위요인명. 2위 위험 주도 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk2_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험주도2순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도2순위요인기여도점수. 2위 위험 주도 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk2_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험주도2순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도2순위요인기여도비율. 2위 위험 주도 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk3_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험주도3순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험주도3순위요인명. 3위 위험 주도 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk3_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험주도3순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도3순위요인기여도점수. 3위 위험 주도 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk3_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험주도3순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도3순위요인기여도비율. 3위 위험 주도 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk1_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험방어1순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험방어1순위요인명. 1위 위험 방어 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk1_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험방어1순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어1순위요인기여도점수. 1위 위험 방어 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk1_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험방어1순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어1순위요인기여도비율. 1위 위험 방어 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk2_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험방어2순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험방어2순위요인명. 2위 위험 방어 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk2_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험방어2순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어2순위요인기여도점수. 2위 위험 방어 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk2_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험방어2순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어2순위요인기여도비율. 2위 위험 방어 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk3_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험방어3순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험방어3순위요인명. 3위 위험 방어 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk3_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험방어3순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어3순위요인기여도점수. 3위 위험 방어 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk3_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험방어3순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어3순위요인기여도비율. 3위 위험 방어 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        }
+      ]
+    },
+    {
+      "name": "tn_sigun_ppltn_extsh_risk_clstr_anls_rslt",
+      "logical": "시군인구소멸위험군집분석결과",
+      "pk": [
+        "crt_ym",
+        "crtr_yr",
+        "sigun_nm"
+      ],
+      "columns": [
+        {
+          "name": "crt_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "생성연월",
+          "domain": "연월C6",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "생성연월. 마트 생성 연월(YYYYMM). 마트 생성연월. 기준연도와 다른 의미이며 분석 기준연월로 해석하지 않음"
+        },
+        {
+          "name": "crtr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "logical": "기준연도",
+          "domain": "연도C4",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "기준연도. 기준연도(YYYY, 2017~2025, 각 연도 12월 말 기준). 정수 연도를 4자리 문자열로 일대일 표기. 원천 관측기간을 유지"
+        },
+        {
+          "name": "sigun_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군명",
+          "domain": "명V40",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군명. 시군명. 원천 명칭 보존. 코드 신규 매핑 없음. sg_nm은 청주시 등 시군이며 시군구와 구분"
+        },
+        {
+          "name": "extsh_risk_scr",
+          "type": "NUMERIC(3,0)",
+          "nullable": false,
+          "logical": "소멸위험점수",
+          "domain": "수N3",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "소멸위험점수. 소멸위험점수(0~100, (1 − 인구감소지수) × 100 정수 반올림, 높을수록 위험)"
+        },
+        {
+          "name": "clstr_type_nm",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "logical": "군집유형명",
+          "domain": "명V200",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집유형명. 시군 군집 페르소나 명칭(군집 평균 기준 위험 주도 1위·방어 1위 요인 조합, 같은 연도 명칭 중복 시 2위 요인·등급 추가). 군집 페르소나의 원천 명칭. 군집 번호를 새로 부여하지 않음"
+        },
+        {
+          "name": "clstr_avg_extsh_risk_scr",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집평균소멸위험점수",
+          "domain": "수N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집평균소멸위험점수. 소속 군집의 평균 소멸위험점수(소수 1자리). . 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk1_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험주도1순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험주도1순위요인명. 1위 위험 주도 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk1_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험주도1순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도1순위요인기여도점수. 1위 위험 주도 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk1_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험주도1순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도1순위요인기여도비율. 1위 위험 주도 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk2_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험주도2순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험주도2순위요인명. 2위 위험 주도 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk2_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험주도2순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도2순위요인기여도점수. 2위 위험 주도 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk2_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험주도2순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도2순위요인기여도비율. 2위 위험 주도 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk3_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험주도3순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험주도3순위요인명. 3위 위험 주도 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk3_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험주도3순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도3순위요인기여도점수. 3위 위험 주도 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_lead_rnk3_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험주도3순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험주도3순위요인기여도비율. 3위 위험 주도 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk1_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험방어1순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험방어1순위요인명. 1위 위험 방어 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk1_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험방어1순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어1순위요인기여도점수. 1위 위험 방어 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk1_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험방어1순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어1순위요인기여도비율. 1위 위험 방어 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk2_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험방어2순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험방어2순위요인명. 2위 위험 방어 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk2_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험방어2순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어2순위요인기여도점수. 2위 위험 방어 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk2_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험방어2순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어2순위요인기여도비율. 2위 위험 방어 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk3_fctr_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "군집위험방어3순위요인명",
+          "domain": "명V100",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "군집위험방어3순위요인명. 3위 위험 방어 요인 요인 한글명(해당 없으면 “-”). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk3_fctr_cndg_scr",
+          "type": "NUMERIC(22,17)",
+          "nullable": false,
+          "logical": "군집위험방어3순위요인기여도점수",
+          "domain": "수N22,17",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어3순위요인기여도점수. 3위 위험 방어 요인 해당 지역의 SHAP 기여도(점, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 2자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        },
+        {
+          "name": "clstr_risk_defns_rnk3_fctr_cndg_rt",
+          "type": "NUMERIC(18,15)",
+          "nullable": false,
+          "logical": "군집위험방어3순위요인기여도비율",
+          "domain": "율N18,15",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "군집위험방어3순위요인기여도비율. 3위 위험 방어 요인 해당 지역의 기여 비중(%, 해당 없으면 0). 군집 평균 상위 5개 후보 중 지역 SHAP 부호가 같고 비중이 큰 순. 군집 평균 후보 중 해당 지역에서 선택한 상위 요인. 이름 - 및 0은 해당 없음 표기로 보존. 매우 작은 기여도의 반올림 0도 보존. 원천 표시/산출 정밀도 소수 1자리와 별개로 XLSX 저장값의 부동소수 잔여자리까지 보존"
+        }
+      ]
+    }
+  ]
+}

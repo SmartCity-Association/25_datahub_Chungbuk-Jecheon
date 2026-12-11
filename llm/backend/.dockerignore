@@ -1,0 +1,16 @@
+# Host virtual environments must not overwrite the Linux environments built by uv.
+**/.venv
+**/venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/node_modules
+**/.cache
+# Runtime configuration is supplied on the WAS, never copied into release images.
+**/.env
+**/.env.*
+**/*.log
+.git
+.DS_Store

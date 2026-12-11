@@ -1,0 +1,28 @@
+{
+  "model": "elderly_welfare",
+  "paths": {
+    "work_root": "../data/work/elderly_welfare",
+    "cache_directory": "../data/analysis/elderly_welfare/cache",
+    "mart_directory": "../data/analysis/elderly_welfare/mart",
+    "standardized_directory": "../data/results/elderly_welfare/base",
+    "log_directory": "../data/logs/elderly_welfare"
+  },
+  "period": {"start": "202401", "end": "202512", "target_year_month": "202512"},
+  "inputs": {
+    "prepared_cache_directory": "../data/bootstrap/elderly_welfare/cache",
+    "annual_living": "../data/bootstrap/elderly_welfare/dm_grid_year.parquet",
+    "raw_living_directory": null,
+    "shared_population": "../data/analysis/population_risk/intermediate",
+    "shared_settlement": "../data/analysis/settlement/cache",
+    "shared_grid": "../data/analysis/population_risk/grid",
+    "rebuild_spatial": false,
+    "land_aggregate": null,
+    "administrative_mapping": null
+  },
+  "processing": {"chunk_rows": 500000},
+  "input": {"mode": "local", "preprocessor_root": "../preprocessing"},
+  "database": {"result_url_env": "ANALYSIS_RESULT_DB_URL"},
+  "mart_schema": "elderly_welfare_mart_schema.json",
+  "output": {"format": "csv", "database_enabled": false, "llm_enabled": false},
+  "load": {"mode": "replace_period", "schema": "public", "batch_size": 2000}
+}

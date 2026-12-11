@@ -1,0 +1,298 @@
+# Observability stack — host ports default to 11xxx (avoids Langfuse 10xxx/13xxx & classic :9090).
+#   11000  Grafana UI
+#   11011  Loki (host; avoid 11001 if already in use locally)
+#   11090  Prometheus
+#   11110  node_exporter (host metrics; maps Docker VM on Desktop)
+#   11121  redis_exporter
+#   11182  cadvisor (container metrics; limited on macOS Docker Desktop)
+#   11940  NVIDIA DCGM exporter (GPU profile only)
+#   11234  Alloy UI/health (optional local debugging)
+#   11417  OTLP gRPC
+#   11418  OTLP HTTP
+#   11889  OTel Collector Prometheus self-metrics
+#   11313  OTel Collector health_check
+#
+# Prometheus joins both tenant networks so every scrape target carries a tenant label.
+# If one tenant stack is stopped, that tenant's targets show down; this is expected
+# during partial local runs.
+
+x-o11y-logging: &o11y-logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "3"
+
+name: sc-o11y
+
+services:
+  grafana:
+    image: grafana/grafana:12.0.4
+    user: "0:0"
+    restart: unless-stopped
+    logging: *o11y-logging
+    ports:
+      - "${GRAFANA_PORT:-11000}:3000"
+    environment:
+      TZ: Asia/Seoul
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD}
+      GF_SERVER_ROOT_URL: ${GRAFANA_ROOT_URL:-http://localhost:11000}
+    volumes:
+      - ./infra/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/observability/grafana/dashboards:/etc/grafana/dashboards:ro
+      - ${O11Y_DATA_ROOT:-./infra/data/observability}/grafana:/var/lib/grafana:z
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -fsS http://127.0.0.1:3000/api/health >/dev/null || exit 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks:
+      - common-net
+
+  loki:
+    image: grafana/loki:latest
+    restart: unless-stopped
+    user: "0:0"
+    logging: *o11y-logging
+    environment:
+      TZ: Asia/Seoul
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "${LOKI_PORT:-11011}:3100"
+    volumes:
+      - ./infra/observability/loki/loki-config.yml:/etc/loki/local-config.yaml:ro
+      - ${O11Y_DATA_ROOT:-./infra/data/observability}/loki:/loki:z
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    networks:
+      - common-net
+
+  alloy:
+    image: grafana/alloy:latest
+    restart: unless-stopped
+    user: "0:0"
+    logging: *o11y-logging
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    ports:
+      - "${ALLOY_PORT:-11234}:12345"
+    environment:
+      TZ: Asia/Seoul
+      HOST_JOURNAL_INSTANCE: ${HOST_JOURNAL_INSTANCE:-llm-host}
+    volumes:
+      - ./infra/observability/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - ${O11Y_DATA_ROOT:-./infra/data/observability}/alloy:/var/lib/alloy:z
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # Host root is read-only. Alloy uses it only to read the persistent
+      # systemd journal under /host/var/log/journal.
+      - /:/host:ro
+    depends_on:
+      - loki
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    networks:
+      - common-net
+
+  prometheus:
+    image: prom/prometheus:latest
+    user: "0:0"
+    restart: unless-stopped
+    logging: *o11y-logging
+    environment:
+      TZ: Asia/Seoul
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=${PROMETHEUS_RETENTION_TIME:-90d}
+      - --storage.tsdb.retention.size=${PROMETHEUS_RETENTION_SIZE:-10GB}
+      - --web.enable-lifecycle
+    ports:
+      - "${PROMETHEUS_PORT:-11090}:9090"
+    volumes:
+      - ${PROMETHEUS_CONFIG_FILE:-./infra/observability/prometheus/prometheus.yml}:/etc/prometheus/prometheus.yml:ro
+      - ./infra/observability/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./infra/observability/prometheus/rules:/etc/prometheus/rules:ro
+      - ${O11Y_DATA_ROOT:-./infra/data/observability}/prometheus:/prometheus:z
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    networks:
+      - common-net
+      - chungbuk-net
+      - jecheon-net
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:v0.28.0
+    restart: unless-stopped
+    logging: *o11y-logging
+    environment:
+      TZ: Asia/Seoul
+    command:
+      - --config.file=/etc/blackbox_exporter/config.yml
+    volumes:
+      - ./infra/observability/blackbox/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+    networks:
+      - chungbuk-net
+      - jecheon-net
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    restart: unless-stopped
+    logging: *o11y-logging
+    environment:
+      TZ: Asia/Seoul
+    command: ["--config=/etc/otelcol/config.yaml"]
+    ports:
+      - "${OTEL_GRPC_PORT:-11417}:4317"
+      - "${OTEL_HTTP_PORT:-11418}:4318"
+      - "${OTEL_METRICS_PORT:-11889}:8889"
+      - "${OTEL_HEALTH_PORT:-11313}:13133"
+    volumes:
+      - ./infra/observability/otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
+    depends_on:
+      - loki
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks:
+      - common-net
+
+  # ── Prometheus scrape helpers (same Docker network as app + infra) ─────
+  # Passwords must match each tenant app-infra stack. Keep credentials separate
+  # from REDIS_ADDR so URL-reserved characters in a password remain valid.
+
+  redis-exporter-chungbuk:
+    image: oliver006/redis_exporter:latest
+    restart: unless-stopped
+    logging: *o11y-logging
+    environment:
+      TZ: Asia/Seoul
+      REDIS_ADDR: redis://sc-chungbuk-app-infra-redis-1:6379
+      REDIS_PASSWORD: ${CHUNGBUK_REDIS_PASSWORD:-${REDIS_PASSWORD:?Set REDIS_PASSWORD}}
+    ports:
+      - "${REDIS_EXPORTER_PORT:-11121}:9121"
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+    networks:
+      - chungbuk-net
+
+  redis-exporter-jecheon:
+    image: oliver006/redis_exporter:latest
+    restart: unless-stopped
+    logging: *o11y-logging
+    environment:
+      TZ: Asia/Seoul
+      REDIS_ADDR: redis://sc-jecheon-app-infra-redis-1:6379
+      REDIS_PASSWORD: ${JECHEON_REDIS_PASSWORD:-${REDIS_PASSWORD:?Set REDIS_PASSWORD}}
+    ports:
+      - "${JECHEON_REDIS_EXPORTER_PORT:-11122}:9121"
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+    networks:
+      - jecheon-net
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    restart: unless-stopped
+    logging: *o11y-logging
+    environment:
+      TZ: Asia/Seoul
+    command:
+      - "--path.rootfs=/host"
+      - "--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|host|run)($$|/)"
+    ports:
+      - "${NODE_EXPORTER_PORT:-11110}:9100"
+    volumes:
+      - /:/host:ro
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+    networks:
+      - common-net
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.47.2
+    restart: unless-stopped
+    logging: *o11y-logging
+    environment:
+      TZ: Asia/Seoul
+    privileged: true
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=30s
+      - --max_housekeeping_interval=60s
+    ports:
+      - "${CADVISOR_PORT:-11182}:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks:
+      - common-net
+
+  dcgm-exporter:
+    image: nvcr.io/nvidia/k8s/dcgm-exporter:4.5.3-4.8.2-distroless
+    profiles: ["gpu"]
+    restart: unless-stopped
+    logging: *o11y-logging
+    environment:
+      TZ: Asia/Seoul
+    command:
+      - -f
+      - /etc/dcgm-exporter/default-counters.csv
+    gpus: all
+    cap_add:
+      - SYS_ADMIN
+    ports:
+      - "${DCGM_EXPORTER_PORT:-11940}:9400"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks:
+      - common-net
+
+networks:
+  common-net:
+    external: true
+    name: ${COMMON_NETWORK_NAME:-sc-common-net}
+  chungbuk-net:
+    external: true
+    name: ${CHUNGBUK_NETWORK_NAME:-sc-chungbuk-net}
+  jecheon-net:
+    external: true
+    name: ${JECHEON_NETWORK_NAME:-sc-jecheon-net}

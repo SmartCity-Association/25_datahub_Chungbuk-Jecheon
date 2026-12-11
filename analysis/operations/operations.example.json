@@ -1,0 +1,110 @@
+{
+  "timezone": "Asia/Seoul",
+  "poll_seconds": 15,
+  "dependency_retry_seconds": 300,
+  "catch_up_minutes": 180,
+  "receive": {
+    "mode": "existing",
+    "catalog": null
+  },
+  "enrichment_api": {
+    "enabled": false,
+    "timeout_seconds": 8
+  },
+  "api_sync": {
+    "catalog": "api_endpoints.json",
+    "collection_namespace": null,
+    "day": null,
+    "time": null,
+    "sources": [
+      "03",
+      "04",
+      "05",
+      "08",
+      "10",
+      "11",
+      "13",
+      "17",
+      "18",
+      "20",
+      "28",
+      "29",
+      "32",
+      "33",
+      "34",
+      "35",
+      "37",
+      "38",
+      "40",
+      "41"
+    ],
+    "broker_staged_sources": [
+      "25",
+      "26",
+      "27",
+      "30",
+      "36",
+      "39"
+    ],
+    "staged_sources": [
+      "07",
+      "09",
+      "14",
+      "31",
+      "31_yeongdong",
+      "31_eumseong",
+      "31_jecheon",
+      "31_goesan",
+      "31_okcheon",
+      "31_jincheon",
+      "31_boeun",
+      "31_danyang",
+      "31_sangdang",
+      "31_cheongwon",
+      "31_heungdeok",
+      "31_seowon",
+      "31_jeungpyeong",
+      "42",
+      "43",
+      "44"
+    ]
+  },
+  "jobs": {
+    "commercial": {
+      "day": null,
+      "time": null,
+      "tscore_base": null
+    },
+    "settlement": {
+      "day": null,
+      "time": null
+    },
+    "population_risk": {
+      "day": null,
+      "time": null
+    },
+    "jecheon_poi": {
+      "day": null,
+      "time": null
+    },
+    "elderly_welfare": {
+      "day": null,
+      "time": null
+    }
+  },
+  "database": {
+    "enabled": false,
+    "development_baseline_applied": false,
+    "create_missing_tables": false,
+    "connection_file": null,
+    "backend": "postgresql",
+    "host": "postgres.example.invalid",
+    "port": 5432,
+    "database": "analysis_mart",
+    "user": "analysis_writer",
+    "password": null,
+    "schema": "public",
+    "sslmode": "require",
+    "ca_file": null
+  }
+}

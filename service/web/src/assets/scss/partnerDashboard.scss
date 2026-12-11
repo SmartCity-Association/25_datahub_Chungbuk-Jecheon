@@ -1,0 +1,31 @@
+// Shared tokens from the partner's population v4 and commerce v11 screens.
+@mixin chrome {
+	--dash-bg: #07121f;
+	--dash-panel: #0c1c2e;
+	--dash-panel-alt: #0f2337;
+	--dash-line: #1b3550;
+	--dash-text: #e7eef6;
+	--dash-muted: #8ea6bf;
+	--dash-cyan: #38c4f0;
+	--dash-blue: #1b7bd0;
+	--active: #38c4f0;
+	--font_main: #e7eef6;
+	--font_sub: #8ea6bf;
+	background: var(--dash-bg);
+	color: var(--dash-text);
+	.dashboard-nav { background: transparent; border-bottom-color: var(--dash-line); }
+	.dashboard-heading { padding: 14px 24px; background: transparent; border-bottom-color: var(--dash-line); box-shadow: none; }
+	.dashboard-brand { padding-left: 0; }
+	.dashboard-brand::before { display: none; }
+	.dashboard-brand h1 { padding-left: 0; font-size: var(--dash-font-title); font-weight: 600; }
+	.dashboard-brand p { padding-left: 14px; color: var(--dash-muted); }
+	.dashboard-content { padding: 12px 24px 24px; }
+	.dashboard-links > a { color: var(--dash-muted); }
+	.dashboard-links > a.router-link-active { color: var(--dash-cyan); border-bottom-color: var(--dash-cyan); }
+	.assistant-context-button { border: 1px solid #2a6b98; background: #0d2b46; color: #bfe6ff; border-radius: 7px; padding: 7px 12px; }
+	@media (max-width: 900px) {
+		.dashboard-heading { padding: 15px 16px; }
+		.dashboard-content { padding: 14px 12px; }
+		.dashboard-brand h1 { font-size: 22px; }
+	}
+}

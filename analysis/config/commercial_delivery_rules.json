@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "reference_files": {
+    "tb_cbsm_dong_dist.csv": "9c67a697d8d471c659a0552801a976b131e493fd6565930be4a791d6bd0d2556",
+    "tb_cbsm_demand_industry.csv": "93cf11f83198578d9a5b3142f988d9206af202cf48a1af52147a9b0964a9ba2b"
+  },
+  "origin_labels": {
+    "11": "서울특별시",
+    "26": "부산광역시",
+    "27": "대구광역시",
+    "28": "인천광역시",
+    "29": "광주광역시",
+    "30": "대전광역시",
+    "31": "울산광역시",
+    "36": "세종특별자치시",
+    "41": "경기도",
+    "43130": "충주시",
+    "43150": "제천시",
+    "43720": "보은군",
+    "43730": "옥천군",
+    "43740": "영동군",
+    "43745": "증평군",
+    "43750": "진천군",
+    "43760": "괴산군",
+    "43770": "음성군",
+    "43800": "단양군",
+    "44": "충청남도",
+    "45": "전북특별자치도",
+    "46": "전라남도",
+    "47": "경상북도",
+    "48": "경상남도",
+    "50": "제주특별자치도",
+    "51": "강원특별자치도",
+    "52": "전북특별자치도",
+    "FRGN": "외국인",
+    "43110": "청주시"
+  },
+  "zero_fill_domains": {
+    "card_gender": [
+      {
+        "dim_cd": "ETC",
+        "dim_nm": "법인·외국인",
+        "sort_no": "1"
+      },
+      {
+        "dim_cd": "F",
+        "dim_nm": "여성",
+        "sort_no": "2"
+      },
+      {
+        "dim_cd": "M",
+        "dim_nm": "남성",
+        "sort_no": "3"
+      }
+    ],
+    "card_age": [
+      {
+        "dim_cd": "10대",
+        "dim_nm": "10대",
+        "sort_no": "1"
+      },
+      {
+        "dim_cd": "20대",
+        "dim_nm": "20대",
+        "sort_no": "2"
+      },
+      {
+        "dim_cd": "30대",
+        "dim_nm": "30대",
+        "sort_no": "3"
+      },
+      {
+        "dim_cd": "40대",
+        "dim_nm": "40대",
+        "sort_no": "4"
+      },
+      {
+        "dim_cd": "50대",
+        "dim_nm": "50대",
+        "sort_no": "5"
+      },
+      {
+        "dim_cd": "60대",
+        "dim_nm": "60대",
+        "sort_no": "6"
+      },
+      {
+        "dim_cd": "70세 이상",
+        "dim_nm": "70세 이상",
+        "sort_no": "7"
+      },
+      {
+        "dim_cd": "ETC",
+        "dim_nm": "법인·외국인",
+        "sort_no": "8"
+      }
+    ],
+    "card_wkday": [
+      {
+        "dim_cd": "월",
+        "dim_nm": "월",
+        "sort_no": "1"
+      },
+      {
+        "dim_cd": "화",
+        "dim_nm": "화",
+        "sort_no": "2"
+      },
+      {
+        "dim_cd": "수",
+        "dim_nm": "수",
+        "sort_no": "3"
+      },
+      {
+        "dim_cd": "목",
+        "dim_nm": "목",
+        "sort_no": "4"
+      },
+      {
+        "dim_cd": "금",
+        "dim_nm": "금",
+        "sort_no": "5"
+      },
+      {
+        "dim_cd": "토",
+        "dim_nm": "토",
+        "sort_no": "6"
+      },
+      {
+        "dim_cd": "일",
+        "dim_nm": "일",
+        "sort_no": "7"
+      }
+    ],
+    "mv_purpose": [
+      {
+        "dim_cd": "귀가",
+        "dim_nm": "귀가",
+        "sort_no": "1"
+      },
+      {
+        "dim_cd": "관광",
+        "dim_nm": "관광",
+        "sort_no": "1"
+      },
+      {
+        "dim_cd": "기타",
+        "dim_nm": "기타",
+        "sort_no": "2"
+      },
+      {
+        "dim_cd": "등교",
+        "dim_nm": "등교",
+        "sort_no": "3"
+      },
+      {
+        "dim_cd": "출근",
+        "dim_nm": "출근",
+        "sort_no": "4"
+      },
+      {
+        "dim_cd": "병원",
+        "dim_nm": "병원",
+        "sort_no": "4"
+      },
+      {
+        "dim_cd": "쇼핑",
+        "dim_nm": "쇼핑",
+        "sort_no": "4"
+      }
+    ],
+    "store_oper_bin": [
+      {
+        "dim_cd": "1",
+        "dim_nm": "1년 미만",
+        "sort_no": "1"
+      },
+      {
+        "dim_cd": "2",
+        "dim_nm": "1~3년",
+        "sort_no": "2"
+      },
+      {
+        "dim_cd": "3",
+        "dim_nm": "3~5년",
+        "sort_no": "3"
+      },
+      {
+        "dim_cd": "4",
+        "dim_nm": "5~10년",
+        "sort_no": "4"
+      },
+      {
+        "dim_cd": "5",
+        "dim_nm": "10년 이상",
+        "sort_no": "5"
+      }
+    ],
+    "pop_age_m": [
+      {
+        "dim_cd": "10대 미만",
+        "dim_nm": "10대 미만",
+        "sort_no": "1"
+      },
+      {
+        "dim_cd": "10대",
+        "dim_nm": "10대",
+        "sort_no": "2"
+      },
+      {
+        "dim_cd": "20대",
+        "dim_nm": "20대",
+        "sort_no": "3"
+      },
+      {
+        "dim_cd": "30대",
+        "dim_nm": "30대",
+        "sort_no": "4"
+      },
+      {
+        "dim_cd": "40대",
+        "dim_nm": "40대",
+        "sort_no": "5"
+      },
+      {
+        "dim_cd": "50대",
+        "dim_nm": "50대",
+        "sort_no": "6"
+      },
+      {
+        "dim_cd": "60대",
+        "dim_nm": "60대",
+        "sort_no": "7"
+      },
+      {
+        "dim_cd": "70세 이상",
+        "dim_nm": "70세 이상",
+        "sort_no": "8"
+      }
+    ],
+    "pop_age_f": [
+      {
+        "dim_cd": "10대 미만",
+        "dim_nm": "10대 미만",
+        "sort_no": "1"
+      },
+      {
+        "dim_cd": "10대",
+        "dim_nm": "10대",
+        "sort_no": "2"
+      },
+      {
+        "dim_cd": "20대",
+        "dim_nm": "20대",
+        "sort_no": "3"
+      },
+      {
+        "dim_cd": "30대",
+        "dim_nm": "30대",
+        "sort_no": "4"
+      },
+      {
+        "dim_cd": "40대",
+        "dim_nm": "40대",
+        "sort_no": "5"
+      },
+      {
+        "dim_cd": "50대",
+        "dim_nm": "50대",
+        "sort_no": "6"
+      },
+      {
+        "dim_cd": "60대",
+        "dim_nm": "60대",
+        "sort_no": "7"
+      },
+      {
+        "dim_cd": "70세 이상",
+        "dim_nm": "70세 이상",
+        "sort_no": "8"
+      }
+    ],
+    "fac_cnt": [
+      {
+        "dim_cd": "market",
+        "dim_nm": "전통시장",
+        "sort_no": "1"
+      },
+      {
+        "dim_cd": "mall",
+        "dim_nm": "대규모점포",
+        "sort_no": "2"
+      },
+      {
+        "dim_cd": "univ",
+        "dim_nm": "대학",
+        "sort_no": "3"
+      },
+      {
+        "dim_cd": "hospital",
+        "dim_nm": "병원",
+        "sort_no": "4"
+      },
+      {
+        "dim_cd": "clinic",
+        "dim_nm": "의원",
+        "sort_no": "5"
+      },
+      {
+        "dim_cd": "pharmacy",
+        "dim_nm": "약국",
+        "sort_no": "6"
+      },
+      {
+        "dim_cd": "bus",
+        "dim_nm": "버스정류장",
+        "sort_no": "7"
+      },
+      {
+        "dim_cd": "rail",
+        "dim_nm": "철도역",
+        "sort_no": "8"
+      },
+      {
+        "dim_cd": "terminal",
+        "dim_nm": "터미널",
+        "sort_no": "9"
+      },
+      {
+        "dim_cd": "parking",
+        "dim_nm": "주차장",
+        "sort_no": "10"
+      },
+      {
+        "dim_cd": "culture",
+        "dim_nm": "공연문화",
+        "sort_no": "11"
+      },
+      {
+        "dim_cd": "sports",
+        "dim_nm": "체육시설",
+        "sort_no": "12"
+      }
+    ]
+  },
+  "industry_codes": [
+    "472",
+    "475",
+    "478",
+    "551",
+    "561",
+    "562",
+    "752",
+    "856",
+    "911",
+    "912",
+    "961",
+    "969",
+    "901",
+    "591"
+  ]
+}

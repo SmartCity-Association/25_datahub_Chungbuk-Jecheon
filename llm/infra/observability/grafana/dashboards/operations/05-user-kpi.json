@@ -1,0 +1,483 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {"type": "grafana", "uid": "-- Grafana --"},
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "Tenant별 사용자 KPI: 최근 1일, 30일, Prometheus 보관 기간 90일의 방문자, 내부 질문, 외부 RAG 직접 호출 수와 게이트웨이 접근 로그의 호출 IP를 표시합니다.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 0},
+      "id": 100,
+      "panels": [],
+      "title": "하루 기준 (최근 24시간)",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "최근 24시간 동안 발급된 익명 사용자 ID 수입니다. 동일 사용자가 토큰을 재발급하면 중복 집계될 수 있습니다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"fixedColor": "blue", "mode": "fixed"},
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "blue", "value": null}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 5, "w": 8, "x": 0, "y": 1},
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "editorMode": "code",
+          "expr": "sum(increase(chat_api_user_access_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",role=\"anonymous\"}[1d])) or vector(0)",
+          "instant": true,
+          "legendFormat": "방문자",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "방문자",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "최근 24시간 동안 POST /messages/{conversation_id}로 접수된 내부 질문 수입니다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"fixedColor": "green", "mode": "fixed"},
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 5, "w": 8, "x": 8, "y": 1},
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "editorMode": "code",
+          "expr": "sum(increase(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",method=\"POST\",route=\"POST /messages/{conversation_id}\"}[1d])) or vector(0)",
+          "instant": true,
+          "legendFormat": "내부 질문",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "내부 질문",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "최근 24시간 동안 직접 호출된 POST /rag/query 요청 수입니다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"fixedColor": "yellow", "mode": "fixed"},
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "yellow", "value": null}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 5, "w": 8, "x": 16, "y": 1},
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "editorMode": "code",
+          "expr": "sum(increase(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",method=\"POST\",route=\"POST /rag/query\"}[1d])) or vector(0)",
+          "instant": true,
+          "legendFormat": "외부 RAG 호출",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "외부 RAG 호출",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 6},
+      "id": 101,
+      "panels": [],
+      "title": "한 달 기준 (최근 30일)",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "최근 30일 동안 발급된 익명 사용자 ID 수입니다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"fixedColor": "blue", "mode": "fixed"},
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "blue", "value": null}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 5, "w": 8, "x": 0, "y": 7},
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "editorMode": "code",
+          "expr": "sum(increase(chat_api_user_access_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",role=\"anonymous\"}[30d])) or vector(0)",
+          "instant": true,
+          "legendFormat": "방문자",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "방문자",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "최근 30일 동안 접수된 내부 질문 수입니다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"fixedColor": "green", "mode": "fixed"},
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 5, "w": 8, "x": 8, "y": 7},
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "editorMode": "code",
+          "expr": "sum(increase(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",method=\"POST\",route=\"POST /messages/{conversation_id}\"}[30d])) or vector(0)",
+          "instant": true,
+          "legendFormat": "내부 질문",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "내부 질문",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "최근 30일 동안 직접 호출된 POST /rag/query 요청 수입니다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"fixedColor": "yellow", "mode": "fixed"},
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "yellow", "value": null}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 5, "w": 8, "x": 16, "y": 7},
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "editorMode": "code",
+          "expr": "sum(increase(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",method=\"POST\",route=\"POST /rag/query\"}[30d])) or vector(0)",
+          "instant": true,
+          "legendFormat": "외부 RAG 호출",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "외부 RAG 호출",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 12},
+      "id": 102,
+      "panels": [],
+      "title": "전체 기준 (Prometheus 보관 기간 90일)",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "Prometheus의 현재 90일 보관 범위에서 발급된 익명 사용자 ID 수입니다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"fixedColor": "blue", "mode": "fixed"},
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "blue", "value": null}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 5, "w": 8, "x": 0, "y": 13},
+      "id": 7,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "editorMode": "code",
+          "expr": "sum(increase(chat_api_user_access_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",role=\"anonymous\"}[90d])) or vector(0)",
+          "instant": true,
+          "legendFormat": "방문자",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "방문자",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "Prometheus의 현재 90일 보관 범위에 기록된 내부 질문 수입니다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"fixedColor": "green", "mode": "fixed"},
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 5, "w": 8, "x": 8, "y": 13},
+      "id": 8,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "editorMode": "code",
+          "expr": "sum(increase(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",method=\"POST\",route=\"POST /messages/{conversation_id}\"}[90d])) or vector(0)",
+          "instant": true,
+          "legendFormat": "내부 질문",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "내부 질문",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "Prometheus의 현재 90일 보관 범위에 기록된 직접 POST /rag/query 호출 수입니다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"fixedColor": "yellow", "mode": "fixed"},
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "yellow", "value": null}]},
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 5, "w": 8, "x": 16, "y": 13},
+      "id": 9,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "editorMode": "code",
+          "expr": "sum(increase(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",method=\"POST\",route=\"POST /rag/query\"}[90d])) or vector(0)",
+          "instant": true,
+          "legendFormat": "외부 RAG 호출",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "외부 RAG 호출",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 18},
+      "id": 103,
+      "panels": [],
+      "title": "외부 RAG 호출 IP",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "loki", "uid": "loki"},
+      "description": "선택한 시간 범위에서 게이트웨이를 통해 POST /api/rag/query를 직접 호출한 원격 IP와 HTTP 상태를 표시합니다. 프록시/LB 환경에서는 실제 IP 설정이 필요할 수 있습니다.",
+      "gridPos": {"h": 10, "w": 24, "x": 0, "y": 19},
+      "id": 10,
+      "options": {
+        "dedupStrategy": "none",
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
+        "showCommonLabels": false,
+        "showLabels": false,
+        "showTime": true,
+        "sortOrder": "Descending",
+        "wrapLogMessage": false
+      },
+      "pluginVersion": "12.3.2",
+      "targets": [
+        {
+          "datasource": {"type": "loki", "uid": "loki"},
+          "direction": "backward",
+          "editorMode": "code",
+          "expr": "{job=\"docker\", compose_project=~\"$log_project\", service_name=\"gateway\"} | pattern `<ip> - <_> [<_>] \"<method> <path> <_>\" <status> <_>` | method=\"POST\" | path=~`/api/(chat/)?rag/query` | line_format `IP={{.ip}} status={{.status}}`",
+          "queryType": "range",
+          "refId": "A"
+        }
+      ],
+      "title": "호출 시각 / IP / 상태",
+      "type": "logs"
+    },
+    {
+      "gridPos": {"h": 4, "w": 24, "x": 0, "y": 29},
+      "id": 11,
+      "options": {
+        "code": {"language": "plaintext", "showLineNumbers": false, "showMiniMap": false},
+        "content": "### 집계 기준\n\n- **방문자**: 익명 사용자 ID 발급 횟수이며 동일 사용자의 재발급은 중복될 수 있습니다.\n- **하루 / 한 달**: 최근 24시간 / 최근 30일 이동 구간입니다.\n- **전체**: 현재 Prometheus 보관 기간인 90일 범위입니다. 서비스 시작 이후 영구 누적이 필요하면 별도 일별 집계 저장소가 필요합니다.\n- **외부 RAG IP**: IP를 Prometheus 라벨로 올리지 않고 게이트웨이 접근 로그를 Loki에서 조회합니다.",
+        "mode": "markdown"
+      },
+      "pluginVersion": "12.3.2",
+      "title": "KPI 정의",
+      "type": "text"
+    }
+  ],
+  "refresh": "1m",
+  "schemaVersion": 38,
+  "tags": ["smartcity", "operations", "user-kpi", "tenant"],
+  "templating": {
+    "list": [
+      {
+        "current": {"selected": true, "text": "충북", "value": "chungbuk-do"},
+        "includeAll": false,
+        "label": "Tenant",
+        "multi": false,
+        "name": "tenant",
+        "options": [{"selected": true, "text": "충북", "value": "chungbuk-do"}],
+        "query": "충북 : chungbuk-do",
+        "type": "custom"
+      },
+      {
+        "current": {"selected": true, "text": "sc-chungbuk-app", "value": "sc-chungbuk-app"},
+        "hide": 2,
+        "includeAll": false,
+        "label": "로그 프로젝트",
+        "multi": false,
+        "name": "log_project",
+        "options": [{"selected": true, "text": "sc-chungbuk-app", "value": "sc-chungbuk-app"}],
+        "query": "sc-chungbuk-app",
+        "type": "custom"
+      }
+    ]
+  },
+  "time": {"from": "now-24h", "to": "now"},
+  "timepicker": {},
+  "timezone": "Asia/Seoul",
+  "title": "사용자 KPI",
+  "uid": "smartcity-user-kpi",
+  "version": 1,
+  "weekStart": "monday"
+}

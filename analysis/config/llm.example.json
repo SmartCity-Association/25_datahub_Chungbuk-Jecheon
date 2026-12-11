@@ -1,0 +1,11 @@
+{
+  "llm_contracts": "llm_contracts.json",
+  "output": {
+    "llm_enabled": true,
+    "llm_directory": "../../실행결과/commercial/llm",
+    "database_enabled": false
+  },
+  "llm": {
+    "load_mode": "replace_snapshot"
+  }
+}

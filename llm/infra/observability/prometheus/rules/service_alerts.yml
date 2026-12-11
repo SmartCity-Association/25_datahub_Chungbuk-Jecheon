@@ -1,0 +1,23 @@
+groups:
+  - name: chat_api_sse
+    rules:
+      - alert: ChatAPISSETimeouts
+        expr: |
+          sum(rate(chat_api_sse_stream_ends_total{job=~"chat-api-.*",reason="timeout"}[15m])) > 0.1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "chat-api SSE streams timing out ({{ $value }} / s)"
+
+      - alert: ChatAPISSEClientDisconnectRate
+        expr: |
+          sum(rate(chat_api_sse_stream_ends_total{job=~"chat-api-.*",reason="client_disconnect"}[15m]))
+          /
+          clamp_min(sum(rate(chat_api_sse_stream_ends_total{job=~"chat-api-.*"}[15m])), 0.001)
+          > 0.5
+        for: 30m
+        labels:
+          severity: info
+        annotations:
+          summary: "Majority of SSE streams ending in client disconnect"

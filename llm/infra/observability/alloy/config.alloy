@@ -1,0 +1,133 @@
+// Docker stdout/stderr and Linux systemd-journal collection for the SmartCity
+// RAG host.
+//
+// Cardinality policy:
+// - Labels: env, service_name, container, compose_project, level.
+// - Keep user_id, request_id, run_id, session_id, task_id inside the JSON log
+//   body. Do not promote them to Loki labels.
+
+discovery.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+}
+
+discovery.relabel "containers" {
+  targets = discovery.docker.containers.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
+    regex         = "sc-.*"
+    action        = "keep"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
+    regex         = "sc-o11y"
+    action        = "drop"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "service_name"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_project"]
+    target_label  = "compose_project"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/(.*)"
+    target_label  = "container"
+    replacement   = "$1"
+  }
+
+  rule {
+    target_label = "env"
+    replacement  = "local"
+  }
+}
+
+loki.source.docker "containers" {
+  host             = "unix:///var/run/docker.sock"
+  targets          = discovery.relabel.containers.output
+  labels           = { "job" = "docker" }
+  refresh_interval = "10s"
+  forward_to       = [loki.process.container_logs.receiver]
+}
+
+loki.process "container_logs" {
+  forward_to = [loki.write.default.receiver]
+
+  // Loki retains seven days. Drop older Docker backlog before it can poison
+  // an entire write batch after Alloy is restarted with stale positions.
+  stage.drop {
+    older_than          = "167h"
+    drop_counter_reason = "older_than_loki_retention"
+  }
+
+  stage.json {
+    expressions = {
+      level = "level",
+      event = "event",
+    }
+    drop_malformed = false
+  }
+
+  stage.labels {
+    values = {
+      level = "level",
+    }
+  }
+}
+
+// Preserve a small, stable label set from the host journal. Alloy removes
+// internal __journal_* labels unless they are explicitly relabeled.
+loki.relabel "host_journal" {
+  forward_to = []
+
+  rule {
+    source_labels = ["__journal__systemd_unit"]
+    target_label  = "unit"
+  }
+
+  rule {
+    source_labels = ["__journal_syslog_identifier"]
+    target_label  = "syslog_identifier"
+  }
+
+  rule {
+    source_labels = ["__journal__transport"]
+    target_label  = "transport"
+  }
+
+  rule {
+    source_labels = ["__journal_priority"]
+    target_label  = "priority"
+  }
+
+  rule {
+    source_labels = ["__journal_priority_keyword"]
+    target_label  = "level"
+  }
+}
+
+// The host stores its persistent journal under /var/log/journal. Docker mounts
+// the host root at /host read-only, so these are kernel, driver, filesystem,
+// and system-service logs rather than container stdout/stderr.
+loki.source.journal "host" {
+  path    = "/host/var/log/journal"
+  max_age = "24h"
+  labels = {
+    job      = "systemd-journal",
+    instance = sys.env("HOST_JOURNAL_INSTANCE"),
+  }
+  relabel_rules = loki.relabel.host_journal.rules
+  forward_to    = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

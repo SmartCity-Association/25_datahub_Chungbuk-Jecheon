@@ -1,0 +1,61 @@
+{
+  "25": {
+    "selector": "SportsComplex",
+    "context": "sports-complex-context"
+  },
+  "26": {
+    "selector": "FitnessGym",
+    "context": "fitness-gym-context"
+  },
+  "27": {
+    "selector": "SportsDojo",
+    "context": "sports-dojo-context"
+  },
+  "30": {
+    "selector": "SchoolLocation",
+    "context": "school-location-context",
+    "query": {
+      "sidoEduOfficeName": "충청북도교육청"
+    }
+  },
+  "36": {
+    "selector": "INH1B26001A022",
+    "context": "kosis-context",
+    "query": {
+      "itmId": "T20"
+    },
+    "districts": [
+      "43110",
+      "43130",
+      "43150",
+      "43720",
+      "43730",
+      "43740",
+      "43745",
+      "43750",
+      "43760",
+      "43770",
+      "43800"
+    ]
+  },
+  "39": {
+    "selector": "DT1PL1502",
+    "context": "kosis-context",
+    "query": {
+      "c2": "000"
+    },
+    "districts": [
+      "33020",
+      "33030",
+      "33040",
+      "33520",
+      "33530",
+      "33540",
+      "33550",
+      "33560",
+      "33570",
+      "33580",
+      "33590"
+    ]
+  }
+}

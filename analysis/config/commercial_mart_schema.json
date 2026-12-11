@@ -1,0 +1,1064 @@
+{
+  "tables": [
+    {
+      "name": "tn_dong_cmrcldstrct_vtlty_anls_rslt",
+      "logical": "행정동상권활력분석결과",
+      "pk": [
+        "mois_dong_cd",
+        "crtr_ym"
+      ],
+      "columns": [
+        {
+          "name": "mois_dong_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "logical": "행정안전부행정동코드",
+          "domain": "코드C10",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "행정안전부행정동코드. 원천 10자리 행정안전부행정동코드. 8자리로 절단하거나 법정동코드로 재매핑하지 않음."
+        },
+        {
+          "name": "crtr_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "기준연월",
+          "domain": "연월C6",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "기준연월. 분석 결과의 기준연월. 현재 원천은 202512"
+        },
+        {
+          "name": "sigun_cd",
+          "type": "VARCHAR(5)",
+          "nullable": false,
+          "logical": "시군코드",
+          "domain": "코드C5",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "시군코드. 원천 sgg_cd는 구 단위가 아닌 시군 범위. 청주시 4개 구는 43110"
+        },
+        {
+          "name": "sigun_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군명",
+          "domain": "명V40",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "시군명. 예: 청주시, 제천시"
+        },
+        {
+          "name": "sgg_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군구명",
+          "domain": "명V40",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "시군구명. 현행 DB처럼 시군을 포함한 시군구명. 예: 청주시 흥덕구 / 제천시"
+        },
+        {
+          "name": "dong_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "행정동명",
+          "domain": "명V40",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "행정동명. 원천 행정동명. 맞춤법/문장부호를 임의 변경하지 않음"
+        },
+        {
+          "name": "attract_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "집객점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "집객점수. 원천 attract_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "oper_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "운영점수",
+          "domain": "수N7,2",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "운영점수. 원천 operate_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "stbl_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "안정점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "안정점수. 원천 stable_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "env_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "환경점수",
+          "domain": "수N7,2",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "환경점수. 원천 env_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "spce_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "공간점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "공간점수. 원천 space_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "attract_stay_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "집객체류점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "집객체류점수. 원천 attract_stay_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "attract_dnsty_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "집객밀도점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "집객밀도점수. 원천 attract_density_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "oper_cnsm_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "운영소비점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "운영소비점수. 원천 operate_spend_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "oper_prdctv_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "운영생산성점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "운영생산성점수. 원천 operate_prod_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "stbl_stup_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "안정창업점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "안정창업점수. 원천 stable_startup_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "stbl_srvl_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "안정생존점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "안정생존점수. 원천 stable_survival_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "env_infra_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "환경기반시설점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "환경기반시설점수. 원천 env_infra_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "env_mix_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "환경혼합점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "환경혼합점수. 원천 env_mix_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "spce_pbtr_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "공간대중교통점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "공간대중교통점수. 원천 space_transit_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "spce_car_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "공간자동차점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "공간자동차점수. 원천 space_car_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "ppltn_sect_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "인구부문점수",
+          "domain": "수N7,2",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "인구부문점수. 원천 dom_pop_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "ecnm_sect_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "경제부문점수",
+          "domain": "수N7,2",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "경제부문점수. 원천 dom_econ_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "infra_sect_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "기반시설부문점수",
+          "domain": "수N7,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "기반시설부문점수. 원천 dom_infra_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "land_sect_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "토지부문점수",
+          "domain": "수N7,2",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "토지부문점수. 원천 dom_land_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "cmrcldstrct_vtlty_snths_idx",
+          "type": "NUMERIC(6,2)",
+          "nullable": true,
+          "logical": "상권활력종합지수",
+          "domain": "율N6,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "상권활력종합지수. 원천 commercial_score T점수(평균 50), 소수 2자리 보존. 0~100 일괄 제한 및 재표준화 없음."
+        },
+        {
+          "name": "lifecycle_nm",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "logical": "생애주기명",
+          "domain": "명V20",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "생애주기명. 활성/성장/안정/전환 원본 분류명 유지"
+        },
+        {
+          "name": "persona_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "페르소나명",
+          "domain": "명V40",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "페르소나명. P1~P6 코드와 한글 명칭이 결합된 원본 문자열 전체 유지. 별도 컬럼 분리 없음"
+        },
+        {
+          "name": "avg_potntl_dmd_idx",
+          "type": "NUMERIC(6,2)",
+          "nullable": true,
+          "logical": "평균잠재수요지수",
+          "domain": "율N6,2",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "평균잠재수요지수. 원천 avg_demand_idx의 소수 2자리 값을 보존. 개별 업종 지수를 다시 평균내지 않음"
+        },
+        {
+          "name": "crtr_stsf_yn",
+          "type": "CHAR(1)",
+          "nullable": false,
+          "logical": "기준충족여부",
+          "domain": "여부C1",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "기준충족여부. 통계적 신뢰구간이 아니라 원천의 점포 30개 이상 기준 충족 여부"
+        },
+        {
+          "name": "sbpt_rnk1_idct_cd",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "logical": "감점1순위지표코드",
+          "domain": "코드V20",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "기관도메인 등록 필요",
+          "description": "감점1순위지표코드. 원천 지표 코드 attract/operate/stable/env/space 및 빈값 유지. 순위 재산정 없음"
+        },
+        {
+          "name": "sbpt_rnk2_idct_cd",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "logical": "감점2순위지표코드",
+          "domain": "코드V20",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "기관도메인 등록 필요",
+          "description": "감점2순위지표코드. 원천 지표 코드 attract/operate/stable/env/space 및 빈값 유지. 순위 재산정 없음"
+        },
+        {
+          "name": "strpt_rnk1_idct_cd",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "logical": "강점1순위지표코드",
+          "domain": "코드V20",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "기관도메인 등록 필요",
+          "description": "강점1순위지표코드. 원천 지표 코드 attract/operate/stable/env/space 및 빈값 유지. 순위 재산정 없음"
+        },
+        {
+          "name": "idct_jgmt_rsn",
+          "type": "VARCHAR(1000)",
+          "nullable": false,
+          "logical": "지표판정사유",
+          "domain": "내용V1000",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "지표판정사유. 원천 주요 감점요인/강점 설명 문장 전체 유지"
+        },
+        {
+          "name": "ppltn_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "인구수",
+          "domain": "수N10",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "인구수. 원천의 주민등록 인구수. 범위는 원천 집계 기준을 따름"
+        },
+        {
+          "name": "age60ge_ppltn_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "60세이상인구수",
+          "domain": "수N10",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "60세이상인구수. 원천 60세 이상 인구수. 연령 범위 재구성 없음"
+        },
+        {
+          "name": "hh_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "세대수",
+          "domain": "수N10",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "세대수. 원천 세대 수. 가구 수로 의미를 변경하지 않음"
+        },
+        {
+          "name": "onepsn_hh_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "1인세대수",
+          "domain": "수N10",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "1인세대수. 원천 1인 세대 수. 가구 수로 의미를 변경하지 않음"
+        },
+        {
+          "name": "reg_frgnr_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "등록외국인수",
+          "domain": "수N10",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "등록외국인수. 원천 등록외국인 수"
+        },
+        {
+          "name": "crtr_sals_stor_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "기준영업점포수",
+          "domain": "수N10",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "기준영업점포수. 기준일 영업 점포 수"
+        },
+        {
+          "name": "bscs_sals_stor_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "기초영업점포수",
+          "domain": "수N10",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "기초영업점포수. 기초일(기준일-365일) 영업 점포 수"
+        },
+        {
+          "name": "opbiz_stor_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "개업점포수",
+          "domain": "수N10",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "개업점포수. 원천 최근 1년 개업 점포 수"
+        },
+        {
+          "name": "clsbiz_stor_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "폐업점포수",
+          "domain": "수N10",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "폐업점포수. 원천 최근 1년 폐업 점포 수"
+        },
+        {
+          "name": "crcd_use_amt",
+          "type": "NUMERIC(15,0)",
+          "nullable": true,
+          "logical": "신용카드사용금액",
+          "domain": "금액N15",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "신용카드사용금액. 원천 분석기간 전체 카드 매출 합계(원). 기준월 한 달 매출로 재해석하지 않음"
+        },
+        {
+          "name": "otsd_sigun_crcd_use_amt",
+          "type": "NUMERIC(15,0)",
+          "nullable": true,
+          "logical": "외부시군신용카드사용금액",
+          "domain": "금액N15",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "외부시군신용카드사용금액. 타 시군 주소 고객의 원천 카드 매출 합계(원)"
+        },
+        {
+          "name": "wknd_crcd_use_amt",
+          "type": "NUMERIC(15,0)",
+          "nullable": true,
+          "logical": "주말신용카드사용금액",
+          "domain": "금액N15",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "주말신용카드사용금액. 원천 토/일 카드 매출 합계(원)"
+        },
+        {
+          "name": "crcd_tot_mcnt",
+          "type": "NUMERIC(3,0)",
+          "nullable": true,
+          "logical": "신용카드집계개월수",
+          "domain": "수N3",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "신용카드집계개월수. 카드 집계 개월 수. 현재 24개월이며 재집계하지 않음"
+        },
+        {
+          "name": "avg_dlylvng_ppltn_cnt",
+          "type": "NUMERIC(10,3)",
+          "nullable": true,
+          "logical": "평균생활인구수",
+          "domain": "수N10,3",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "평균생활인구수. 시간대 평균을 사용한 원천 생활인구. 원천 소수 1자리를 보존하며 정수 인구수로 반올림하지 않음"
+        },
+        {
+          "name": "wkdy_avg_dlylvng_ppltn_cnt",
+          "type": "NUMERIC(10,3)",
+          "nullable": true,
+          "logical": "평일평균생활인구수",
+          "domain": "수N10,3",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "평일평균생활인구수. 시간대 평균을 사용한 원천 생활인구. 원천 소수 1자리를 보존하며 정수 인구수로 반올림하지 않음"
+        },
+        {
+          "name": "wknd_avg_dlylvng_ppltn_cnt",
+          "type": "NUMERIC(10,3)",
+          "nullable": true,
+          "logical": "주말평균생활인구수",
+          "domain": "수N10,3",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "주말평균생활인구수. 시간대 평균을 사용한 원천 생활인구. 원천 소수 1자리를 보존하며 정수 인구수로 반올림하지 않음"
+        },
+        {
+          "name": "anls_mdl_ver_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "분석모델버전명",
+          "domain": "명V40",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "분석모델버전명. 산출 분석 모델/버전의 원천 표기 SFR-004 v4.0 전체 유지"
+        },
+        {
+          "name": "idx_crtr_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "logical": "지수기준코드",
+          "domain": "코드V20",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "기관도메인 등록 필요",
+          "description": "지수기준코드. 원천 지수 산출 기준 식별값 krihs2025. 정의 전문이나 산식으로 확대 해석하지 않음"
+        },
+        {
+          "name": "stndrz_mthd_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "logical": "표준화방법코드",
+          "domain": "코드V20",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "기관도메인 등록 필요",
+          "description": "표준화방법코드. 원천 tscore 방법값 유지. 점수를 새로 표준화하지 않음"
+        },
+        {
+          "name": "wgvl_aplcn_mthd_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "logical": "가중치적용방법코드",
+          "domain": "코드V20",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "기관도메인 등록 필요",
+          "description": "가중치적용방법코드. 원천 가중치 적용 방법 식별값 domain 유지"
+        },
+        {
+          "name": "calc_crtr_ymd",
+          "type": "CHAR(8)",
+          "nullable": false,
+          "logical": "산출기준일자",
+          "domain": "연월일C8",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "산출기준일자. 원천 산출기준일자. 값은 유지하고 저장 표현만 YYYYMMDD로 정리"
+        },
+        {
+          "name": "sgg_cd",
+          "type": "VARCHAR(5)",
+          "nullable": false,
+          "logical": "시군구코드",
+          "domain": "코드C5",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "시군구코드. 행정동코드 앞 5자리. 원본 시군코드를 유지한 채 현행 DB의 실제 시군구 단위를 별도 구분"
+        }
+      ],
+      "rows": 153,
+      "null_counts": {
+        "sbpt_rnk1_idct_cd": 22,
+        "sbpt_rnk2_idct_cd": 56,
+        "strpt_rnk1_idct_cd": 19
+      },
+      "periods": {
+        "crtr_ym": [
+          "202512"
+        ]
+      }
+    },
+    {
+      "name": "tn_dong_cmrcldstrct_vtlty_dstb_stats",
+      "logical": "행정동상권활력분포통계",
+      "pk": [
+        "mois_dong_cd",
+        "crtr_ym",
+        "dstb_type_cd",
+        "dstb_artcl_cd"
+      ],
+      "columns": [
+        {
+          "name": "mois_dong_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "logical": "행정안전부행정동코드",
+          "domain": "코드C10",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "행정안전부행정동코드. 원천 10자리 행정안전부행정동코드. 8자리로 절단하거나 법정동코드로 재매핑하지 않음."
+        },
+        {
+          "name": "crtr_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "기준연월",
+          "domain": "연월C6",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "기준연월. 분석 결과의 기준연월. 현재 원천은 202512"
+        },
+        {
+          "name": "dstb_type_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "logical": "분포유형코드",
+          "domain": "코드V20",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "기관도메인 등록 필요",
+          "description": "분포유형코드. 19종 원천 분포 유형 코드를 그대로 보존. 새 단위를 일괄 부여하지 않음"
+        },
+        {
+          "name": "dstb_artcl_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "logical": "분포항목코드",
+          "domain": "코드V20",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "기관도메인 등록 필요",
+          "description": "분포항목코드. 월/요일/시간/연령/지역/업종 등 혼합형 식별값. 숫자 코드로 일괄 변환하지 않음"
+        },
+        {
+          "name": "sigun_cd",
+          "type": "VARCHAR(5)",
+          "nullable": false,
+          "logical": "시군코드",
+          "domain": "코드C5",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "시군코드. 원천 sgg_cd는 구 단위가 아닌 시군 범위. 청주시 4개 구는 43110"
+        },
+        {
+          "name": "artcl_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "항목명",
+          "domain": "명V100",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "항목명. 분포 항목명. 고객 주소 시군 특수값 x는 원천 표기를 유지하며 외국인 등으로 임의 치환하지 않음."
+        },
+        {
+          "name": "indct_seq",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "표시순서",
+          "domain": "순서N10",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "표시순서. 원천 표시 순서. 순위를 새로 계산하지 않음"
+        },
+        {
+          "name": "dstb_nvl",
+          "type": "NUMERIC(22,6)",
+          "nullable": true,
+          "logical": "분포수치",
+          "domain": "수N22,6",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "분포수치. 분포 유형별 금액/인구/점포/시설 수치. 원천 소수 2자리 보존. 다른 유형과 혼합 합산 금지"
+        }
+      ],
+      "rows": 76554,
+      "null_counts": {},
+      "periods": {
+        "crtr_ym": [
+          "202512"
+        ]
+      }
+    },
+    {
+      "name": "tn_dong_ksic_potntl_dmd_anls_rslt",
+      "logical": "행정동한국표준산업분류잠재수요분석결과",
+      "pk": [
+        "mois_dong_cd",
+        "crtr_ym",
+        "ksic_sclsf_cd"
+      ],
+      "columns": [
+        {
+          "name": "mois_dong_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "logical": "행정안전부행정동코드",
+          "domain": "코드C10",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "행정안전부행정동코드. 원천 10자리 행정안전부행정동코드. 8자리로 절단하거나 법정동코드로 재매핑하지 않음."
+        },
+        {
+          "name": "crtr_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "기준연월",
+          "domain": "연월C6",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "기준연월. 분석 결과의 기준연월. 현재 원천은 202512"
+        },
+        {
+          "name": "ksic_sclsf_cd",
+          "type": "VARCHAR(3)",
+          "nullable": false,
+          "logical": "한국표준산업분류소분류코드",
+          "domain": "코드C3",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "한국표준산업분류소분류코드. 원천 KSIC 분류코드. 신규 차수 컬럼 추가 없음"
+        },
+        {
+          "name": "sigun_cd",
+          "type": "VARCHAR(5)",
+          "nullable": false,
+          "logical": "시군코드",
+          "domain": "코드C5",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "시군코드. 원천 sgg_cd는 구 단위가 아닌 시군 범위. 청주시 4개 구는 43110"
+        },
+        {
+          "name": "ksic_lclsf_cd",
+          "type": "VARCHAR(1)",
+          "nullable": false,
+          "logical": "한국표준산업분류대분류코드",
+          "domain": "코드C1",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "한국표준산업분류대분류코드. 원천 KSIC 분류코드. 신규 차수 컬럼 추가 없음"
+        },
+        {
+          "name": "ksic_lclsf_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "한국표준산업분류대분류명",
+          "domain": "명V100",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "한국표준산업분류대분류명. 원천 분류명 전체 유지. 괄호에 들어간 코드 범위를 임의 삭제하지 않음"
+        },
+        {
+          "name": "ksic_mclsf_cd",
+          "type": "VARCHAR(2)",
+          "nullable": false,
+          "logical": "한국표준산업분류중분류코드",
+          "domain": "코드C2",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "한국표준산업분류중분류코드. 원천 KSIC 분류코드. 신규 차수 컬럼 추가 없음"
+        },
+        {
+          "name": "ksic_mclsf_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "한국표준산업분류중분류명",
+          "domain": "명V100",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "한국표준산업분류중분류명. 원천 분류명 전체 유지. 괄호에 들어간 코드 범위를 임의 삭제하지 않음"
+        },
+        {
+          "name": "ksic_sclsf_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "logical": "한국표준산업분류소분류명",
+          "domain": "명V100",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "한국표준산업분류소분류명. 원천 분류명 전체 유지. 괄호에 들어간 코드 범위를 임의 삭제하지 않음"
+        },
+        {
+          "name": "crcd_use_amt",
+          "type": "NUMERIC(15,0)",
+          "nullable": true,
+          "logical": "신용카드사용금액",
+          "domain": "금액N15",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "신용카드사용금액. 원천 업종별 카드 사용금액(원)"
+        },
+        {
+          "name": "crcd_use_nocs",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "신용카드사용건수",
+          "domain": "수N10",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "신용카드사용건수. 원천 카드 결제 건수. 금액으로부터 재계산하지 않음"
+        },
+        {
+          "name": "crcd_use_amt_flctn_cfc",
+          "type": "NUMERIC(19,18)",
+          "nullable": true,
+          "logical": "신용카드사용금액변동계수",
+          "domain": "율N19,18",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "기관도메인 등록 필요",
+          "description": "신용카드사용금액변동계수. 원천 월별 매출 변동계수의 소수 18자리 보존"
+        },
+        {
+          "name": "sply_stor_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "공급점포수",
+          "domain": "수N10",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "공급점포수. 원천 동일 업종 기준일 영업 점포 수. 12.0 같은 표기를 정수값 12로 변환"
+        },
+        {
+          "name": "dmdoppty_yn",
+          "type": "VARCHAR(1)",
+          "nullable": false,
+          "logical": "수요기회여부",
+          "domain": "여부C1",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "수요기회여부. 원천 기회업종 여부. 임계값/상하위 구분 재계산 없이 결과 보존"
+        },
+        {
+          "name": "potntl_dmd_idx",
+          "type": "NUMERIC(25,22)",
+          "nullable": true,
+          "logical": "잠재수요지수",
+          "domain": "율N25,22",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "기관도메인 등록 필요",
+          "description": "잠재수요지수. 원천 잠재수요 추정지수. 미래 수요 예측값으로 재해석하지 않음"
+        }
+      ],
+      "rows": 4131,
+      "null_counts": {},
+      "periods": {
+        "crtr_ym": [
+          "202512"
+        ]
+      }
+    },
+    {
+      "name": "tn_cmrcldstrct_anls_fclt_pstn_info",
+      "logical": "상권분석시설위치정보",
+      "pk": [
+        "fclt_id",
+        "crtr_ym"
+      ],
+      "columns": [
+        {
+          "name": "fclt_id",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시설아이디",
+          "domain": "명V40",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "시설아이디. 원천 유형_순번 ID 문자열 유지. ID 재발급/해시 생성 없음"
+        },
+        {
+          "name": "crtr_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "기준연월",
+          "domain": "연월C6",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "기준연월. 분석 결과의 기준연월. 현재 원천은 202512"
+        },
+        {
+          "name": "fclt_type_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "logical": "시설유형코드",
+          "domain": "코드V20",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "기관도메인 등록 필요",
+          "description": "시설유형코드. 원천 12종 영문 시설 유형코드 유지"
+        },
+        {
+          "name": "fclt_type_nm",
+          "type": "VARCHAR(300)",
+          "nullable": false,
+          "logical": "시설유형명",
+          "domain": "명V300",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "시설유형명. 원천 시설 유형명 전체 유지"
+        },
+        {
+          "name": "fclt_group_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시설그룹명",
+          "domain": "명V40",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "시설그룹명. 원천 지도 레이어 그룹명 전체 유지"
+        },
+        {
+          "name": "fclt_nm",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "logical": "시설명",
+          "domain": "명V256",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "시설명. 원천 시설명 전체 유지"
+        },
+        {
+          "name": "fclt_knd_nm",
+          "type": "VARCHAR(300)",
+          "nullable": true,
+          "logical": "시설종류명",
+          "domain": "명V300",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "시설종류명. 원천 종별 문자열 유지. 미제공 행은 NULL로 두고 시설유형명으로 채우지 않음"
+        },
+        {
+          "name": "mois_dong_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "logical": "행정안전부행정동코드",
+          "domain": "코드C10",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "행정안전부행정동코드. 원천 10자리 행정안전부행정동코드. 8자리로 절단하거나 법정동코드로 재매핑하지 않음."
+        },
+        {
+          "name": "sigun_cd",
+          "type": "VARCHAR(5)",
+          "nullable": false,
+          "logical": "시군코드",
+          "domain": "코드C5",
+          "term_status": "기관용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "시군코드. 원천 sgg_cd는 구 단위가 아닌 시군 범위. 청주시 4개 구는 43110"
+        },
+        {
+          "name": "lot",
+          "type": "NUMERIC(13,10)",
+          "nullable": true,
+          "logical": "경도",
+          "domain": "경도N13,10",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "경도. WGS84 경도. 원천 소수 6자리 보존"
+        },
+        {
+          "name": "lat",
+          "type": "NUMERIC(12,10)",
+          "nullable": true,
+          "logical": "위도",
+          "domain": "위도N12,10",
+          "term_status": "공통용어 직접 적용",
+          "domain_status": "공통도메인 재사용",
+          "description": "위도. WGS84 위도. 원천 소수 6자리 보존"
+        },
+        {
+          "name": "coord_vld_yn",
+          "type": "VARCHAR(1)",
+          "nullable": false,
+          "logical": "좌표유효여부",
+          "domain": "여부C1",
+          "term_status": "기관단어·용어 등록 필요",
+          "domain_status": "공통도메인 재사용",
+          "description": "좌표유효여부. 원천 충북 격자 범위 내 좌표 유효 판정 결과. 좌표를 다시 공간조인하거나 플래그를 재산출하지 않음"
+        }
+      ],
+      "rows": 14461,
+      "null_counts": {
+        "fclt_knd_nm": 12429
+      },
+      "periods": {
+        "crtr_ym": [
+          "202512"
+        ]
+      }
+    },
+    {
+      "name": "tn_dong_ksic_stor_stats",
+      "logical": "행정동 한국표준산업분류별 점포 통계",
+      "pk": [
+        "mois_dong_cd",
+        "crtr_ym",
+        "ksic_sclsf_cd",
+        "stats_type_cd",
+        "stats_artcl_cd"
+      ],
+      "columns": [
+        {
+          "name": "mois_dong_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "description": "원천 10자리 행정동코드 유지."
+        },
+        {
+          "name": "crtr_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "description": "분석 결과 기준연월(YYYYMM)."
+        },
+        {
+          "name": "ksic_sclsf_cd",
+          "type": "VARCHAR(3)",
+          "nullable": false,
+          "description": "잠재수요 결과와 동일한 14개 업종 코드."
+        },
+        {
+          "name": "stats_type_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "description": "ind_stat, ind_open_year, ind_close_year, ind_oper_bin."
+        },
+        {
+          "name": "stats_artcl_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "description": "통계유형에 따른 점포 요약 항목·연도·영업기간 구간."
+        },
+        {
+          "name": "sigun_cd",
+          "type": "VARCHAR(5)",
+          "nullable": false,
+          "description": "청주시 4개 구는 43110으로 통합한 시군 범위."
+        },
+        {
+          "name": "ksic_sclsf_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "description": "원천 업종명 전체 유지."
+        },
+        {
+          "name": "artcl_nm",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "description": "통계 항목명. 원천 표기 유지."
+        },
+        {
+          "name": "indct_seq",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "description": "통계유형 내 표시 순서."
+        },
+        {
+          "name": "stor_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "description": "해당 통계유형·항목의 점포 수. 0값 포함."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+-- 원천 테이블·컬럼은 현행 개발 DB 참고 임시안. 협력사 명세 수령 후 이 파일에서 확정.
+SELECT
+  mng_no,
+  bplc_nm,
+  ctpv_nm,
+  sgg_nm,
+  emd_nm,
+  mois_dong_cd,
+  sals_stts_nm,
+  bzstat_se_nm,
+  lcpmt_ymd,
+  clsbiz_ymd,
+  lot,
+  lat
+FROM (
+  SELECT
+    industry_name AS tpbiz_nm,
+    industry_keyword AS tpbiz_eng_kywd,
+    mng_no,
+    opn_atmy_grp_cd,
+    bplc_nm,
+    bzstat_se_nm,
+    sals_stts_cd,
+    sals_stts_nm,
+    dtl_sals_stts_cd,
+    dtl_sals_stts_nm,
+    dat_updt_se,
+    lctn_area,
+    lctn_zip,
+    lotno_addr AS lctn_lotno_addr,
+    road_nm_addr AS lctn_road_nm_addr,
+    road_nm_zip,
+    telno,
+    adstr_dong_cd AS mois_dong_cd,
+    ctpv_nm,
+    sgg_nm,
+    emd_nm,
+    stdg_dong_cd AS stdg_cd,
+    lcpmt_date_raw,
+    lcpmt_ymd,
+    lcpmt_dt AS trsf_lcpmt_ymd,
+    lcpmt_rtrcn_date_raw,
+    lcpmt_rtrcn_ymd,
+    lcpmt_rtrcn_dt AS trsf_lcpmt_rtrcn_ymd,
+    clsbiz_date_raw,
+    clsbiz_ymd,
+    clsbiz_dt AS trsf_clsbiz_ymd,
+    tcbiz_bgng_date_raw,
+    tcbiz_bgng_ymd,
+    tcbiz_bgng_dt AS trsf_tcbiz_bgng_ymd,
+    tcbiz_end_date_raw,
+    tcbiz_end_ymd,
+    tcbiz_end_dt AS trsf_tcbiz_end_ymd,
+    robiz_date_raw,
+    robiz_ymd,
+    robiz_dt AS trsf_robiz_ymd,
+    dat_updt_pnt_raw,
+    dat_updt_ts,
+    last_mdfcn_pnt_raw,
+    last_mdfcn_ts AS last_mdfcn_dt,
+    crd_info_x AS lot,
+    crd_info_y AS lat,
+    stor_se_nm,
+    reg_dt
+  FROM tn_lcl_gov_large_store_stat
+) AS tn_lcl_gov_large_store_stat
+WHERE
+  (
+    ctpv_nm LIKE '%충청북도%' OR ctpv_nm LIKE '%충북%'
+  )
+  AND NOT sals_stts_nm IN ('제외/삭제/전출', '취소/말소/만료/정지/중지');

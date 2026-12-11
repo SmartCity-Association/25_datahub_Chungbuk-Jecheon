@@ -1,0 +1,162 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [
+    {"asDropdown": false, "includeVars": true, "keepTime": true, "tags": [], "targetBlank": false, "title": "Tenant 운영 현황", "type": "link", "url": "/d/smartcity-tenant-ops/tenant-operations"},
+    {"asDropdown": false, "includeVars": true, "keepTime": true, "tags": [], "targetBlank": false, "title": "모델 서빙", "type": "link", "url": "/d/smartcity-model-serving/model-serving-and-hardware"},
+    {"asDropdown": false, "includeVars": true, "keepTime": true, "tags": [], "targetBlank": false, "title": "애플리케이션 로그", "type": "link", "url": "/d/smartcity-app-logs/application-logs"}
+  ],
+  "panels": [
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "mappings": [{"options": {"0": {"color": "red", "text": "수집 실패"}, "1": {"color": "green", "text": "수집 정상"}}, "type": "value"}], "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]}}, "overrides": []},
+      "gridPos": {"h": 6, "w": 5, "x": 0, "y": 0},
+      "id": 1,
+      "options": {"colorMode": "background", "graphMode": "none", "justifyMode": "auto", "orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "name"},
+      "targets": [{"expr": "min(up{job=~\"(chat-api|redis|qdrant)-.*\",tenant=~\"$tenant\"})", "instant": true, "legendFormat": "활성 Tenant 수집 상태", "refId": "A"}],
+      "title": "활성 Tenant 매트릭 수집 상태",
+      "description": "Prometheus 매트릭 수집 성공 여부다. 기능 정상 여부는 응답시간과 오류 패널을 함께 확인한다.",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "fixed", "fixedColor": "blue"}, "decimals": 0, "unit": "short"}, "overrides": []},
+      "gridPos": {"h": 6, "w": 4, "x": 5, "y": 0},
+      "id": 2,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [{"expr": "sum(increase(chat_api_user_access_total{job=~\"chat-api-.*\",role=\"anonymous\",tenant=~\"$tenant\"}[$__range])) or vector(0)", "instant": true, "refId": "A"}],
+      "title": "방문자",
+      "description": "로그인 사용자 수가 아니라 조회 기간에 발급된 익명 사용자 ID/토큰 수다.",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "fixed", "fixedColor": "blue"}, "decimals": 0, "unit": "short"}, "overrides": []},
+      "gridPos": {"h": 6, "w": 5, "x": 9, "y": 0},
+      "id": 3,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [{"expr": "sum(increase(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",method=\"POST\",route=\"POST /messages/{conversation_id}\"}[$__range])) or vector(0)", "instant": true, "refId": "A"}],
+      "title": "내부 요청 완료",
+      "description": "POST messages 처리기가 완료되어 HTTP 응답 카운터에 기록된 건수다. 질문 접수 시점이나 최종 답변 성공 건수는 아니다.",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "decimals": 2, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 3}, {"color": "red", "value": 10}]}, "unit": "s"}, "overrides": []},
+      "gridPos": {"h": 6, "w": 5, "x": 14, "y": 0},
+      "id": 4,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(chat_api_http_request_duration_seconds_bucket{job=~\"chat-api-.*\",tenant=~\"$tenant\",method=\"POST\",route=\"POST /messages/{conversation_id}\"}[$__rate_interval])))", "instant": true, "refId": "A"}],
+      "title": "내부 요청 응답시간 p95",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "decimals": 2, "max": 1, "min": 0, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 0.01}, {"color": "red", "value": 0.05}]}, "unit": "percentunit"}, "overrides": []},
+      "gridPos": {"h": 6, "w": 5, "x": 19, "y": 0},
+      "id": 5,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [{"expr": "(sum(rate(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",status=~\"5..\"}[$__rate_interval])) / clamp_min(sum(rate(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\"}[$__rate_interval])), 1e-9)) or (0 * (max(up{job=~\"chat-api-.*\",tenant=~\"$tenant\"}) == 1))", "instant": true, "refId": "A"}],
+      "title": "HTTP 5xx 오류율",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "Prometheus가 현재 평가한 Firing, Pending, Error, No Data Alert를 중요도 순으로 표시한다. 외부 이메일이나 메신저 알림은 전송하지 않는다.",
+      "gridPos": {"h": 8, "w": 16, "x": 0, "y": 6},
+      "id": 11,
+      "options": {
+        "alertInstanceLabelFilter": "",
+        "alertName": "",
+        "dashboardAlerts": false,
+        "folder": "",
+        "groupBy": [],
+        "groupMode": "default",
+        "maxItems": 20,
+        "sortOrder": 1,
+        "stateFilter": {"error": true, "firing": true, "noData": true, "normal": false, "pending": true, "recovering": false},
+        "viewMode": "list"
+      },
+      "title": "현재 발생 중인 Alert",
+      "type": "alertlist"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "최근 5분 동안 내부 채팅 또는 외부 RAG SSE 스트림의 전체 처리시간이 60초를 초과한 건수다. p95가 아닌 개별 느린 요청을 집계한다.",
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "decimals": 0, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 1}]}, "unit": "short"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 8, "x": 16, "y": 6},
+      "id": 12,
+      "options": {"colorMode": "background", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [{"expr": "(sum(increase(chat_api_sse_stream_duration_seconds_count{job=~\"chat-api-.*\",tenant=~\"$tenant\",route=~\"POST /messages/.+|POST /rag/query(/stream)?\"}[5m])) - sum(increase(chat_api_sse_stream_duration_seconds_bucket{job=~\"chat-api-.*\",tenant=~\"$tenant\",route=~\"POST /messages/.+|POST /rag/query(/stream)?\",le=~\"60(\\\\.0)?\"}[5m]))) or vector(0)", "instant": true, "legendFormat": "60초 초과", "refId": "A"}],
+      "title": "최근 5분 60초 초과 답변",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "palette-classic"}, "custom": {"drawStyle": "line", "fillOpacity": 8, "lineInterpolation": "smooth", "lineWidth": 2, "pointSize": 5, "showPoints": "never", "spanNulls": true}, "unit": "reqps"}, "overrides": []},
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 14},
+      "id": 6,
+      "options": {"legend": {"calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [{"expr": "sum by (route) (rate(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\"}[$__rate_interval]))", "legendFormat": "{{route}}", "refId": "A"}],
+      "title": "경로별 요청 처리량",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "palette-classic"}, "custom": {"drawStyle": "line", "fillOpacity": 8, "lineInterpolation": "smooth", "lineWidth": 2, "pointSize": 5, "showPoints": "never", "spanNulls": true}, "unit": "reqps"}, "overrides": []},
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 14},
+      "id": 7,
+      "options": {"legend": {"calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [
+        {"expr": "sum(rate(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",method=\"POST\",route=\"POST /messages/{conversation_id}\"}[$__rate_interval]))", "legendFormat": "내부 질문", "refId": "A"},
+        {"expr": "sum(rate(chat_api_http_requests_total{job=~\"chat-api-.*\",tenant=~\"$tenant\",method=\"POST\",route=~\"POST /rag/query(/stream)?\"}[$__rate_interval]))", "legendFormat": "외부 RAG", "refId": "B"}
+      ],
+      "title": "내부/외부 요청 처리량",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "palette-classic"}, "custom": {"drawStyle": "line", "fillOpacity": 8, "lineInterpolation": "smooth", "lineWidth": 2, "pointSize": 5, "showPoints": "never", "spanNulls": true}, "unit": "s"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 8, "x": 0, "y": 23},
+      "id": 8,
+      "options": {"legend": {"calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(chat_api_http_request_duration_seconds_bucket{job=~\"chat-api-.*\",tenant=~\"$tenant\",method=\"POST\",route=~\"POST /rag/query(/stream)?\"}[$__rate_interval])))", "legendFormat": "외부 p95", "refId": "A"}],
+      "title": "외부 RAG 응답시간 p95",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "mappings": [{"options": {"0": {"color": "red", "text": "수집 실패"}, "1": {"color": "green", "text": "정상"}}, "type": "value"}], "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "green", "value": 1}]}}, "overrides": []},
+      "gridPos": {"h": 8, "w": 8, "x": 8, "y": 23},
+      "id": 9,
+      "options": {"colorMode": "background", "graphMode": "none", "justifyMode": "auto", "orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "name"},
+      "targets": [
+        {"expr": "up{job=\"vllm-llm\"}", "instant": true, "legendFormat": "LLM", "refId": "A"},
+        {"expr": "up{job=\"vllm-embedding\"}", "instant": true, "legendFormat": "Embedding", "refId": "B"},
+        {"expr": "up{job=\"vllm-reranker\"}", "instant": true, "legendFormat": "Reranker", "refId": "C"}
+      ],
+      "title": "모델 매트릭 수집 상태",
+      "description": "외부 모델 호스트를 실행하지 않는 로컬 검증에서는 수집 실패가 예상된다.",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "grafana", "uid": "-- Grafana --"},
+      "gridPos": {"h": 8, "w": 8, "x": 16, "y": 23},
+      "id": 10,
+      "options": {"code": {"language": "plaintext", "showLineNumbers": false, "showMiniMap": false}, "content": "### 확인 기준\n\n- **방문자**: 익명 사용자 ID/토큰 발급 수\n- **내부 요청 완료**: 정확한 `POST /messages/{conversation_id}` 처리기 완료 수\n- **수집 정상**: 매트릭 수집 성공만 의미하며 기능 정상 상태를 보장하지 않음\n- **제천**: 경고 집계에 포함하기 전에 Tenant 운영 상태 설정 필요\n- **GPU / LangGraph 토큰**: 매트릭이 준비되기 전까지 숨김", "mode": "markdown"},
+      "title": "KPI 및 운영 상태 기준",
+      "type": "text"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "tags": ["smartcity", "operations", "overview"],
+  "templating": {"list": [{"current": {"selected": true, "text": "충북", "value": "chungbuk-do"}, "includeAll": false, "label": "활성 Tenant", "multi": false, "name": "tenant", "options": [{"selected": true, "text": "충북", "value": "chungbuk-do"}], "query": "충북 : chungbuk-do", "type": "custom"}]},
+  "time": {"from": "now-1h", "to": "now"},
+  "timezone": "browser",
+  "title": "전체 운영 현황",
+  "uid": "smartcity-global-ops",
+  "version": 1
+}

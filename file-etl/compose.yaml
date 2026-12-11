@@ -1,0 +1,63 @@
+name: file-etl
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    entrypoint: ["/bin/bash", "/opt/file-etl/start-postgres.sh"]
+    command: ["postgres"]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smartcity}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      ETL_DB_USER: ${ETL_DB_USER:-etl_writer}
+      ETL_DB_PASSWORD: ${ETL_DB_PASSWORD:?Set ETL_DB_PASSWORD in .env}
+      ANALYSIS_DB_USER: ${ANALYSIS_DB_USER:-analysis_writer}
+      ANALYSIS_DB_PASSWORD: ${ANALYSIS_DB_PASSWORD:?Set ANALYSIS_DB_PASSWORD in .env}
+      PORTAL_DB_USER: ${PORTAL_DB_USER:-portal_reader}
+      PORTAL_DB_PASSWORD: ${PORTAL_DB_PASSWORD:?Set PORTAL_DB_PASSWORD in .env}
+    ports:
+      - "${DB_BIND:-127.0.0.1}:${DB_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../db/init/start-postgres.sh:/opt/file-etl/start-postgres.sh:ro
+      - ../db/init/20-initialize.sql:/docker-entrypoint-initdb.d/20-initialize.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "${POSTGRES_USER:-postgres}", "-d", "${POSTGRES_DB:-smartcity}"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    restart: unless-stopped
+  backend:
+    platform: linux/amd64
+    build: ./backend
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smartcity}
+      ETL_DB_USER: ${ETL_DB_USER:-etl_writer}
+      ETL_DB_PASSWORD: ${ETL_DB_PASSWORD:?Set ETL_DB_PASSWORD in .env}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      UPLOAD_DIR: /app/storage/uploads
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+    volumes:
+      - upload_data:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 12
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  postgres_data:
+  upload_data:

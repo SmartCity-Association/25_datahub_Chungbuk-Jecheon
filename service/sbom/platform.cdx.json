@@ -1,0 +1,134 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:c1229c28-381e-49c5-8515-051fcc1a5904",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "datahub-portal"
+    }
+  },
+  "components": [
+    {
+      "type": "container",
+      "name": "eclipse-temurin",
+      "version": "21-jre",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/_/eclipse-temurin"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "maven",
+      "version": "3.9-eclipse-temurin-21",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/_/maven"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "nginx",
+      "version": "stable-alpine",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/_/nginx"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "node",
+      "version": "22-alpine",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/_/node"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "node",
+      "version": "22-bookworm-slim",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/_/node"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fonts-nanum",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://packages.debian.org/bookworm/fonts-nanum"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "name": "chungbuk_dong.geojson",
+      "version": "2025.10.01",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "631d4106658f2550d934498e4532026f3ac160d1134c7fb1adf0e2760caaeaa6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/vuski/admdongkor/tree/078ef4ac13b8bfeb215d2eabace49f4fdea71d5e/ver20251001"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "name": "chungbuk_sigun.geojson",
+      "version": "2025.10.01",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d3e39afd301b5371c9e0ca933f6f5da403d1a08c295c2726a3e2b6517bad6548"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "CC-BY-4.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/vuski/admdongkor/tree/078ef4ac13b8bfeb215d2eabace49f4fdea71d5e/ver20251001"
+        }
+      ]
+    }
+  ]
+}

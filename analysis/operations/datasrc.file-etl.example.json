@@ -1,0 +1,32 @@
+{
+  "connection": {
+    "host": "db",
+    "port": 5432,
+    "database": "smartcity",
+    "user": "analysis_writer",
+    "schema": "datasrc",
+    "sslmode": "disable",
+    "ca_file": null
+  },
+  "datasets": {
+    "tn_adstr_age_popltn_stat": {
+      "relation": "v_analysis_resident_age",
+      "columns": {
+        "adstr_dong_cd": "adstr_dong_cd",
+        "sg_cd": "sg_cd",
+        "sg_nm": "sg_nm",
+        "sgg_cd": "sgg_cd",
+        "sgg_nm": "sgg_nm",
+        "ctpv_nm": "ctpv_nm",
+        "emd_nm": "emd_nm",
+        "stdr_yr": "stdr_yr",
+        "stdr_mm": "stdr_mm",
+        "gndr": "gndr",
+        "age_no": "age_no",
+        "popltn_cnt": "popltn_cnt",
+        "reg_dt": "reg_dt"
+      },
+      "order_by": ["adstr_dong_cd", "stdr_yr", "stdr_mm", "gndr", "age_no"]
+    }
+  }
+}

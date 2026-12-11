@@ -1,0 +1,43 @@
+{
+  "model": "elderly_welfare",
+  "paths": {
+    "work_root": "/results/work",
+    "cache_directory": "/results/cache",
+    "mart_directory": "/results/mart",
+    "standardized_directory": "/results/base",
+    "log_directory": "/results/logs"
+  },
+  "period": {
+    "start": "202401",
+    "end": "202512",
+    "target_year_month": "202512"
+  },
+  "inputs": {
+    "prepared_cache_directory": "inputs/seed",
+    "annual_living": "inputs/annual_living.parquet",
+    "raw_living_directory": null,
+    "shared_population": "inputs/shared_population.parquet",
+    "shared_settlement": "inputs/shared_settlement.parquet",
+    "rebuild_spatial": false
+  },
+  "processing": {
+    "chunk_rows": 5000
+  },
+  "input": {
+    "mode": "local"
+  },
+  "database": {
+    "result_url_env": "ANALYSIS_RESULT_DB_URL"
+  },
+  "mart_schema": "/app/config/elderly_welfare_mart_schema.json",
+  "output": {
+    "format": "csv",
+    "database_enabled": false,
+    "llm_enabled": false
+  },
+  "load": {
+    "mode": "replace_period",
+    "schema": "datamart",
+    "batch_size": 1000
+  }
+}

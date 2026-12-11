@@ -1,0 +1,127 @@
+{
+  "extends": "/app/config/api_collection.json",
+  "providers": {
+    "broker": {
+      "url": "https://broker.example.invalid/entities",
+      "context_base": "https://context.example.invalid",
+      "connect_timeout": 10,
+      "read_timeout": 90,
+      "ca_file": null,
+      "allow_http": false
+    },
+    "file_etl": {
+      "url": "https://file-etl.example.invalid/entities",
+      "connect_timeout": 10,
+      "read_timeout": 90,
+      "ca_file": null,
+      "allow_http": false
+    }
+  },
+  "datasets": {
+    "03": {
+      "selector": "SET_DATASET_03"
+    },
+    "04": {
+      "selector": "SET_DATASET_04"
+    },
+    "05": {
+      "selector": "SET_DATASET_05"
+    },
+    "06": {
+      "selector": "SET_DATASET_06"
+    },
+    "07": {
+      "selector": "SET_DATASET_07"
+    },
+    "08": {
+      "selector": "SET_DATASET_08"
+    },
+    "09": {
+      "selector": "SET_DATASET_09"
+    },
+    "10": {
+      "selector": "SET_DATASET_10"
+    },
+    "13": {
+      "selector": "SET_DATASET_13"
+    },
+    "14": {
+      "selector": "SET_DATASET_14"
+    },
+    "17": {
+      "selector": "SET_DATASET_17"
+    },
+    "18": {
+      "selector": "SET_DATASET_18"
+    },
+    "28": {
+      "selector": "SET_DATASET_28"
+    },
+    "29": {
+      "selector": "SET_DATASET_29"
+    },
+    "30": {
+      "selector": "SET_DATASET_30"
+    },
+    "31": {
+      "selector": "SET_DATASET_31"
+    },
+    "31_yeongdong": {
+      "selector": "SET_DATASET_31_YEONGDONG"
+    },
+    "31_eumseong": {
+      "selector": "SET_DATASET_31_EUMSEONG"
+    },
+    "31_jecheon": {
+      "selector": "SET_DATASET_31_JECHEON"
+    },
+    "31_goesan": {
+      "selector": "SET_DATASET_31_GOESAN"
+    },
+    "31_okcheon": {
+      "selector": "SET_DATASET_31_OKCHEON"
+    },
+    "31_jincheon": {
+      "selector": "SET_DATASET_31_JINCHEON"
+    },
+    "31_boeun": {
+      "selector": "SET_DATASET_31_BOEUN"
+    },
+    "31_danyang": {
+      "selector": "SET_DATASET_31_DANYANG"
+    },
+    "31_sangdang": {
+      "selector": "SET_DATASET_31_SANGDANG"
+    },
+    "31_cheongwon": {
+      "selector": "SET_DATASET_31_CHEONGWON"
+    },
+    "31_heungdeok": {
+      "selector": "SET_DATASET_31_HEUNGDEOK"
+    },
+    "31_seowon": {
+      "selector": "SET_DATASET_31_SEOWON"
+    },
+    "31_jeungpyeong": {
+      "selector": "SET_DATASET_31_JEUNGPYEONG"
+    },
+    "32": {
+      "selector": "SET_DATASET_32"
+    },
+    "40": {
+      "selector": "SET_DATASET_40"
+    },
+    "41": {
+      "selector": "SET_DATASET_41"
+    },
+    "42": {
+      "selector": "SET_DATASET_42"
+    },
+    "43": {
+      "selector": "SET_DATASET_43"
+    },
+    "44": {
+      "selector": "SET_DATASET_44"
+    }
+  }
+}

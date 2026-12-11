@@ -1,0 +1,11 @@
+services:
+  server:
+    environment:
+      DATAMART_JDBC_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-smartcity}?currentSchema=datamart
+    networks:
+      - default
+      - etl
+networks:
+  etl:
+    external: true
+    name: ${FILE_ETL_NETWORK:-file-etl_default}

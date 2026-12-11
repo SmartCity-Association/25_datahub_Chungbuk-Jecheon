@@ -1,0 +1,10 @@
+{
+  "backend": "postgresql",
+  "host": "postgres.example.invalid",
+  "port": 5432,
+  "database": "smartcity_demo",
+  "user": "datamart_writer",
+  "schema": "datamart",
+  "sslmode": "require",
+  "ca_file": null
+}

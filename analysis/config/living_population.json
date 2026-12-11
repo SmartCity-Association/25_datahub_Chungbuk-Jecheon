@@ -1,0 +1,25 @@
+{
+  "input": {
+    "directory": "../data/bootstrap/living_population/commercial",
+    "formats": [
+      "parquet"
+    ],
+    "recursive": true,
+    "encoding": "utf-8-sig",
+    "representation": "adm_aggregate"
+  },
+  "output": {
+    "directory": "../data/analysis/commercial/native_pop",
+    "existing": "error",
+    "compression": "snappy"
+  },
+  "period": {
+    "start": "202401",
+    "end": "202512",
+    "allow_partial": false
+  },
+  "processing": {
+    "chunk_size": 500000,
+    "flush_every": 50
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "versions": [
+    {
+      "model_kind": "llm",
+      "registered_model_name": "llm-model",
+      "artifact_path": "${MODEL_ROOT}/llm/gemma-4-31B-it",
+      "quantization": "FP16",
+      "model_family": "gemma",
+      "model_name": "gemma-4-31B-it"
+    },
+    {
+      "model_kind": "llm",
+      "registered_model_name": "llm-model",
+      "artifact_path": "${MODEL_ROOT}/llm/gemma-4-31B-it-AWQ-4bit",
+      "quantization": "AWQ-4bit",
+      "model_family": "gemma",
+      "model_name": "gemma-4-31B-it-AWQ-4bit"
+    },
+    {
+      "model_kind": "llm",
+      "registered_model_name": "llm-model",
+      "artifact_path": "${MODEL_ROOT}/llm/gemma-4-31B-it-FP8-dynamic",
+      "quantization": "FP8",
+      "model_family": "gemma",
+      "model_name": "gemma-4-31B-it-FP8-dynamic"
+    }
+  ]
+}

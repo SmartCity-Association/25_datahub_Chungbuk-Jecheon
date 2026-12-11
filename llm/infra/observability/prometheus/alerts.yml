@@ -1,0 +1,177 @@
+groups:
+  - name: availability
+    rules:
+      - alert: PrometheusTargetDown
+        expr: up{job!~"prometheus|loki|alloy|otel-collector|blackbox-exporter|node-exporter|cadvisor|dcgm-exporter"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Scrape target down (job={{ $labels.job }} instance={{ $labels.instance }})"
+
+      - alert: CollectorTargetDown
+        expr: up{job=~"prometheus|loki|alloy|otel-collector|blackbox-exporter|node-exporter|cadvisor|dcgm-exporter"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          scope: system
+        annotations:
+          summary: "System collector down (job={{ $labels.job }} instance={{ $labels.instance }})"
+
+  - name: chat_api_http
+    rules:
+      - alert: ChatAPIHighLatencyP95
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (
+              rate(chat_api_http_request_duration_seconds_bucket{
+                job=~"chat-api-.*",
+                route!~".*\\/messages\\/.*|.*\\/rag\\/query.*"
+              }[5m])
+            )
+          ) > 30
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "chat-api request p95 latency high ({{ $value }}s)"
+
+      - alert: ChatAPITTFTP95High
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (
+              rate(chat_api_sse_ttft_seconds_bucket{job=~"chat-api-.*"}[5m])
+            )
+          ) > 15
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "chat-api SSE TTFT p95 high ({{ $value }}s)"
+
+      - alert: ChatAPIElevated5xxRate
+        expr: |
+          (
+            sum(rate(chat_api_http_requests_total{job=~"chat-api-.*",status=~"5.."}[5m]))
+            /
+            sum(rate(chat_api_http_requests_total{job=~"chat-api-.*"}[5m]))
+          ) > 0.05
+          and
+          sum(rate(chat_api_http_requests_total{job=~"chat-api-.*"}[5m])) > 0.2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "chat-api 5xx rate above 5%"
+
+      - alert: ChatAPIAnonymousAccessStopped
+        expr: |
+          (sum(increase(chat_api_user_access_total{job=~"chat-api-.*",role="anonymous"}[6h])) or vector(0)) == 0
+          and
+          (sum(increase(chat_api_http_requests_total{job=~"chat-api-.*",route="POST /auth/anonymous",status=~"2.."}[6h])) or vector(0)) == 0
+        for: 30m
+        labels:
+          severity: info
+        annotations:
+          summary: "No anonymous user access has been recorded for 6h"
+
+      - alert: ChatAPIAnonymousAccessSpike
+        expr: |
+          sum(rate(chat_api_user_access_total{job=~"chat-api-.*",role="anonymous"}[5m])) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Anonymous user access issuance is unusually high"
+
+  - name: celery_flower_optional
+    rules:
+      - alert: CeleryWorkerDown
+        expr: up{job=~"celery-flower-.*"} == 1 and flower_worker_online == 0
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Celery Flower reports no online workers"
+
+      - alert: CeleryTaskFailureRate
+        expr: |
+          up{job=~"celery-flower-.*"} == 1
+          and
+          (
+            rate(flower_events_total{type="task-failed"}[5m])
+            /
+            clamp_min(rate(flower_events_total{type="task-succeeded"}[5m]), 0.001)
+          ) > 0.1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Celery task failures elevated vs successes"
+
+      - alert: CeleryQueueBacklog
+        expr: up{job=~"celery-flower-.*"} == 1 and flower_broker_queued > 100
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Celery broker queue backlog high"
+
+  # Redis (redis_exporter). Fires only when maxmemory is configured (>0), so dev
+  # instances without a cap stay quiet.
+
+  - name: redis_exporter
+    rules:
+      - alert: RedisNearConfiguredMaxMemory
+        expr: |
+          up{job=~"redis-.*"} == 1
+          and redis_config_maxmemory > 0
+          and (redis_memory_used_bytes / redis_config_maxmemory) > 0.92
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Redis using >92% of configured maxmemory ( approaching OOM / evictions )"
+
+  # Host metrics (node_exporter). Fires only when the classic root mount is exported.
+
+  - name: host_node_exporter
+    rules:
+      - alert: NodeDiskSpaceLow
+        expr: |
+          node_filesystem_avail_bytes{
+            job="node-exporter",
+            fstype!~"tmpfs|fuse.lxcfs|squashfs",
+            mountpoint="/"
+          }
+            / node_filesystem_size_bytes{job="node-exporter", mountpoint="/"} < 0.10
+        for: 10m
+        labels:
+          severity: warning
+          scope: system
+        annotations:
+          summary: "Root filesystem <10% free (node_exporter mountpoint=/)"
+
+      - alert: ObservabilityDataDiskSpaceLow
+        expr: |
+          up{job="node-exporter"} == 1
+          and node_filesystem_avail_bytes{fstype!~"tmpfs|fuse.lxcfs|squashfs", mountpoint="/"}
+            / node_filesystem_size_bytes{mountpoint="/"} < 0.12
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Observability data disk space is low; check Loki/Prometheus retention and infra/data/observability growth"
+
+      - alert: NodeMemoryPressure
+        expr: |
+          up{job="node-exporter"} == 1
+          and (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) < 0.10
+        for: 10m
+        labels:
+          severity: warning
+          scope: system
+        annotations:
+          summary: "Host MemAvailable <10% of total"

@@ -1,0 +1,26 @@
+export enum SpeechRecognitionStatus {
+  IDLE = 'IDLE',
+  LISTENING = 'LISTENING',
+  PROCESSING = 'PROCESSING',
+  COMPLETED = 'COMPLETED',
+  ERROR = 'ERROR',
+  UNSUPPORTED = 'UNSUPPORTED',
+}
+
+export enum SpeechRecognitionActionType {
+  START = 'START',
+  RECOGNITION_STARTED = 'RECOGNITION_STARTED',
+  INTERIM_RESULT = 'INTERIM_RESULT',
+  SPEECH_END = 'SPEECH_END',
+  END = 'END',
+  FINAL_RESULT = 'FINAL_RESULT',
+  ERROR = 'ERROR',
+  RESET = 'RESET',
+}
+
+export enum MicPermissionState {
+  GRANTED = 'GRANTED',
+  PROMPT = 'PROMPT',
+  DENIED = 'DENIED',
+  UNSUPPORTED = 'UNSUPPORTED',
+}

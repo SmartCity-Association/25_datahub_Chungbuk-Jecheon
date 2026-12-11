@@ -1,0 +1,30 @@
+{
+  "commercial_grid_mapping_01": {
+    "file": "../sql/jecheon_poi/sources/commercial_grid_mapping_01.sql"
+  },
+  "commercial_grid_mapping_02": {
+    "file": "../sql/jecheon_poi/sources/commercial_grid_mapping_02.sql"
+  },
+  "commercial_poi_analysis_01": {
+    "file": "../sql/jecheon_poi/sources/commercial_poi_analysis_01.sql"
+  },
+  "card_raw": {
+    "file": "../sql/jecheon_poi/sources/card_raw.sql",
+    "required_month_column": "std_ymd"
+  },
+  "poi_areas": {
+    "file": "../sql/jecheon_poi/sources/poi_areas.sql"
+  },
+  "native_grid_points": {
+    "file": "../sql/jecheon_poi/sources/native_grid_points.sql"
+  },
+  "master_tn_dong_cmrcldstrct_vtlty_anls_rslt": {
+    "file": "../sql/jecheon_poi/sources/master_tn_dong_cmrcldstrct_vtlty_anls_rslt.sql"
+  },
+  "master_tn_dong_cmrcldstrct_vtlty_dstb_stats": {
+    "file": "../sql/jecheon_poi/sources/master_tn_dong_cmrcldstrct_vtlty_dstb_stats.sql"
+  },
+  "master_tn_dong_ksic_potntl_dmd_anls_rslt": {
+    "file": "../sql/jecheon_poi/sources/master_tn_dong_ksic_potntl_dmd_anls_rslt.sql"
+  }
+}

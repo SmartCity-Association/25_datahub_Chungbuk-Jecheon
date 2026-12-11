@@ -1,0 +1,61 @@
+[project]
+name = "ingest-worker"
+version = "0.1.0"
+description = "Ingest Worker — Celery tasks for document parsing, chunking, embedding, indexing"
+requires-python = ">=3.11"
+dependencies = [
+    "celery[redis]>=5.4.0",
+    "redis[hiredis]>=5.2.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "sqlalchemy>=2.0.36",
+    "psycopg2-binary>=2.9.9",
+    "httpx>=0.28.0",
+    "openai>=1.0.0",
+    "qdrant-client>=1.12.0",
+    "langfuse==4.6.1",
+    "structlog>=24.4.0",
+    "fastembed>=0.4.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    # PDF는 Docling으로 파싱하고, 실패하면 Kordoc으로 다시 시도한다.
+    # 아래 패키지와 pdf_parser.py의 관련 import·추출 경로는 비활성 상태다.
+    # "pymupdf>=1.24.0",
+    # "pymupdf4llm>=1.28.0",
+    # PDF parsing backend (layout + table structure models; OCR kept off, see pdf_parser.py)
+    # 전이 의존성으로 opencv-python(GUI 빌드)을 끌고 오는데, 이건 X11/Qt5 공유
+    # 라이브러리(libxcb, libGL 등)가 있어야 import된다 — Dockerfile에서 apt로 설치함.
+    "docling>=2.0.0",
+    # Object Storage (RustFS / S3-compatible)
+    "boto3>=1.35.0",
+    # CSV encoding detection (NL2SQL dataset ingest)
+    "charset-normalizer>=3.4.0",
+    # XLSX -> CSV conversion (NL2SQL dataset ingest)
+    "openpyxl>=3.1.0",
+    "llm-rag-common",
+]
+
+[project.optional-dependencies]
+# Retained for isolated legacy adapter development; not installed by the PDF worker.
+# Installing this extra does not enable non-PDF ingest dispatch.
+legacy-tabular = [
+    "openpyxl>=3.1.0",
+    "xlrd>=2.0.1",
+]
+
+[tool.uv.sources]
+llm-rag-common = { path = "../common", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

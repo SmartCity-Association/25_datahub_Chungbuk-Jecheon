@@ -1,0 +1,58 @@
+-- 원천 테이블·컬럼은 현행 개발 DB 참고 임시안. 협력사 명세 수령 후 이 파일에서 확정.
+SELECT
+  *
+FROM (
+  SELECT
+    prkplce_no AS pklt_mng_no,
+    adstr_dong_cd AS mois_dong_cd,
+    ctpv_nm,
+    sgg_nm,
+    emd_nm,
+    stdg_dong_cd AS stdg_cd,
+    prkplce_nm AS pklt_nm,
+    prkplce_se_nm AS pklt_se_nm,
+    prkplce_type_nm AS pklt_type_nm,
+    road_nm_addr AS lctn_road_nm_addr,
+    lotno_addr AS lctn_lotno_addr,
+    prkcmprt_cnt,
+    feeding_se_cd AS grdzone_se_cd,
+    enforce_se_nm,
+    oper_day_nm AS oper_dow_nm,
+    weekday_oper_open_hhmm_raw AS wkdy_oper_open_hhmm_raw,
+    weekday_oper_open_tm AS wkdy_oper_bgng_tm,
+    weekday_oper_close_hhmm_raw AS wkdy_oper_end_hhmm_raw,
+    weekday_oper_close_tm AS wkdy_oper_end_tm,
+    sat_oper_open_hhmm_raw,
+    sat_oper_open_tm AS sat_oper_bgng_tm,
+    sat_oper_close_hhmm_raw AS sat_oper_end_hhmm_raw,
+    sat_oper_close_tm AS sat_oper_end_tm,
+    holiday_oper_open_hhmm_raw AS lhldy_oper_open_hhmm_raw,
+    holiday_oper_open_tm AS lhldy_oper_bgng_tm,
+    holiday_oper_close_hhmm_raw AS lhldy_oper_end_hhmm_raw,
+    holiday_oper_close_tm AS lhldy_oper_end_tm,
+    parking_chrge_info_nm AS crg_info_nm,
+    basic_time_mn AS prk_bsc_minute_nvl,
+    basic_charge_amt AS prk_bsc_crg,
+    add_unit_time_mn AS add_unit_minute_nvl,
+    add_unit_charge_amt AS add_unit_crg,
+    day_cmmtkt_adj_time_raw,
+    day_cmmtkt_adj_time_val AS day_cmmtkt_adj_time_nvl,
+    day_cmmtkt_amt,
+    month_cmmtkt_amt AS mm_cmmtkt_amt,
+    metpay_mthd_cn AS stlm_mthd_cn,
+    spcmnt_cn AS spclt_mttr_cn,
+    mng_inst_nm,
+    telno,
+    lat,
+    lon AS lot,
+    pwdbs_ppk_zone_yn AS pwdbs_exus_prk_zone_hld_yn,
+    ref_date_raw AS crtr_date_raw,
+    ref_ymd AS crtr_ymd,
+    ref_dt AS trsf_crtr_ymd,
+    instt_cd AS pvsn_inst_cd,
+    instt_nm AS pvsn_inst_nm,
+    reg_dt
+  FROM tn_parking_lctn_stat
+) AS tn_parking_lctn_stat
+WHERE
+  mois_dong_cd LIKE '43%';

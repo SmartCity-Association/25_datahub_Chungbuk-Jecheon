@@ -1,0 +1,13 @@
+*
+!package.json
+!package-lock.json
+!index.mjs
+!identity.mjs
+!source-observer.mjs
+!screen-document.mjs
+!api-error.mjs
+!region.mjs
+!report-route.mjs
+!report-charts.mjs
+!dashboard-report.mjs
+!dashboard-report.css

@@ -1,0 +1,7 @@
+File ETL
+Copyright 2026 디토닉
+
+디토닉이 배포하는 소스코드의 이용 조건은 동봉된 Apache License 2.0(LICENSE)에 따른다.
+설치 시 가져오는 외부 구성요소의 버전과 출처는 SBOM과 해당 프로젝트의 배포물에서 확인할 수 있다.
+
+웹 번들 의존성의 배포 고지는 frontend/public/third-party-notices.txt에 수록했다. 설치한 사이트에서는 /third-party-notices.txt로 열 수 있다.

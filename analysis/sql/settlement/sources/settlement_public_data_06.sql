@@ -1,0 +1,45 @@
+-- 원천 테이블·컬럼은 현행 개발 DB 참고 임시안. 협력사 명세 수령 후 이 파일에서 확정.
+SELECT
+  stdg_cd,
+  ldar,
+  usg_rgn_nm_1,
+  land_utztn_sttn_nm
+FROM (
+  SELECT
+    sgg_cd,
+    sgg_nm,
+    fig_id,
+    pnu,
+    stdg_dong_cd AS stdg_cd,
+    stdg_dong_nm AS stdg_nm,
+    ldgr_se_cd,
+    ldgr_se_nm,
+    lotno,
+    lotno_lndcgr_sign AS lotno_ldcg_sgn,
+    stdr_yr AS crtr_yr,
+    stdr_mm AS crtr_mm,
+    lndcgr_cd AS ldcg_cd,
+    lndcgr_nm AS ldcg_nm,
+    lnd_area AS ldar,
+    use_rgn_cd_1 AS usg_rgn_cd_1,
+    use_rgn_nm_1 AS usg_rgn_nm_1,
+    use_rgn_cd_2 AS usg_rgn_cd_2,
+    use_rgn_nm_2 AS usg_rgn_nm_2,
+    lnd_use_stts_cd AS land_utztn_sttn_cd,
+    lnd_use_stts_nm AS land_utztn_sttn_nm,
+    tpgrph_hght_cd,
+    tpgrph_hght_nm,
+    tpgrph_frm_cd,
+    tpgrph_frm_nm,
+    road_side_cd,
+    road_side_nm,
+    pblnd_prc AS sou_pblnt_prc,
+    data_stdr_pnt_raw AS data_crtr_pnt_raw,
+    data_stdr_dt AS data_crtr_dt,
+    lon AS lot,
+    lat,
+    geom_5186,
+    geom_4326,
+    reg_dt
+  FROM tn_lnd_chrctr_stat
+) AS tn_lnd_chrctr_stat;

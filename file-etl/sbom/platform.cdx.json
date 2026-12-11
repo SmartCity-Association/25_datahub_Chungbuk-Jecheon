@@ -1,0 +1,58 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:bde95e8e-d03a-48e4-8dda-8e2479ee522c",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "file-etl"
+    }
+  },
+  "components": [
+    {
+      "type": "container",
+      "name": "nginx",
+      "version": "1.27-alpine",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/_/nginx"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "node",
+      "version": "22-alpine",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/_/node"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "postgis/postgis",
+      "version": "16-3.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/r/postgis/postgis"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "name": "python",
+      "version": "3.13-slim",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://hub.docker.com/_/python"
+        }
+      ]
+    }
+  ]
+}

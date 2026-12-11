@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# Public reference data bundled by the dashboards.
+!/public/data/
+/public/data/*
+!/public/data/land-metric-descriptions.json
+!/src/assets/data/
+/src/assets/data/*
+!/src/assets/data/land-statistics/
+/src/assets/data/land-statistics/*
+!/src/assets/data/land-statistics/catalog.json

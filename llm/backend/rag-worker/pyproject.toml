@@ -1,0 +1,65 @@
+[project]
+name = "rag-worker"
+version = "0.1.0"
+description = "RAG Worker — Celery tasks for query processing, retrieval, and generation"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "celery[redis]>=5.4.0",
+    "redis[hiredis]>=5.2.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "sqlalchemy>=2.0.36",
+    "psycopg2-binary>=2.9.9",
+    "sqlglot>=27.0.0,<28.0.0",
+    "httpx>=0.28.0",
+    "qdrant-client>=1.18.0",
+    # Plan 014: BM25 sparse embeddings for hybrid retrieval. CPU-only
+    # ONNX runtime; model weights are downloaded lazily on first use.
+    # Pinned below 0.5 so the transitive `onnxruntime` stays on a
+    # release that publishes macOS x86_64 wheels (Intel Mac devs).
+    "fastembed>=0.4.0,<0.5.0",
+    "structlog>=24.4.0",
+    # LangGraph / LangChain
+    "langgraph>=0.2.0",
+    "langchain>=0.3.0",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langfuse==4.6.1",
+    # Plan 012: shared common library (structured logging, error types).
+    "llm-rag-common",
+]
+
+[tool.uv.sources]
+llm-rag-common = { path = "../common", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "fakeredis>=2.26.0",
+    "ruff>=0.8.0",
+    # Plan 019 (B-4): worker now persists assistant rows directly to
+    # Postgres. The PT1~10 test suite spins up a real Postgres 16
+    # container and exercises the worker's INSERT/idempotency
+    # invariants end-to-end. The schema is built from the worker's
+    # own ``Base.metadata.create_all`` (a strict subset of chat-api's
+    # tables) so the test suite stays self-contained — running
+    # chat-api's Alembic migrations would require pulling in
+    # asyncpg + sse-starlette + the rest of chat-api's dependency
+    # surface. Schema parity is enforced separately by
+    # ``tests/test_schema_drift.py``.
+    "testcontainers[postgres]>=4.0",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "requires_docker: tests that need Docker/testcontainers-backed Postgres",
+]

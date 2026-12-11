@@ -1,0 +1,5428 @@
+{
+  "statistics": [
+    {
+      "id": "map-001",
+      "key": "map-001",
+      "sourceId": 1,
+      "family": "statistics",
+      "label": "총 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-002",
+      "key": "map-002",
+      "sourceId": 2,
+      "family": "statistics",
+      "label": "총 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-003",
+      "key": "map-003",
+      "sourceId": 3,
+      "family": "statistics",
+      "label": "총 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-004",
+      "key": "map-004",
+      "sourceId": 4,
+      "family": "statistics",
+      "label": "유소년 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-005",
+      "key": "map-005",
+      "sourceId": 5,
+      "family": "statistics",
+      "label": "유소년 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-006",
+      "key": "map-006",
+      "sourceId": 6,
+      "family": "statistics",
+      "label": "유소년 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-007",
+      "key": "map-007",
+      "sourceId": 7,
+      "family": "statistics",
+      "label": "생산가능 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-008",
+      "key": "map-008",
+      "sourceId": 8,
+      "family": "statistics",
+      "label": "생산가능 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-009",
+      "key": "map-009",
+      "sourceId": 9,
+      "family": "statistics",
+      "label": "생산가능 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-010",
+      "key": "map-010",
+      "sourceId": 10,
+      "family": "statistics",
+      "label": "고령 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-011",
+      "key": "map-011",
+      "sourceId": 11,
+      "family": "statistics",
+      "label": "고령 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-012",
+      "key": "map-012",
+      "sourceId": 12,
+      "family": "statistics",
+      "label": "고령 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-013",
+      "key": "map-013",
+      "sourceId": 13,
+      "family": "statistics",
+      "label": "유아 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-014",
+      "key": "map-014",
+      "sourceId": 14,
+      "family": "statistics",
+      "label": "유아 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-015",
+      "key": "map-015",
+      "sourceId": 15,
+      "family": "statistics",
+      "label": "유아 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-016",
+      "key": "map-016",
+      "sourceId": 16,
+      "family": "statistics",
+      "label": "초등학생 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-017",
+      "key": "map-017",
+      "sourceId": 17,
+      "family": "statistics",
+      "label": "초등학생 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-018",
+      "key": "map-018",
+      "sourceId": 18,
+      "family": "statistics",
+      "label": "초등학생 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-019",
+      "key": "map-019",
+      "sourceId": 19,
+      "family": "statistics",
+      "label": "중학생 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-020",
+      "key": "map-020",
+      "sourceId": 20,
+      "family": "statistics",
+      "label": "중학생 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-021",
+      "key": "map-021",
+      "sourceId": 21,
+      "family": "statistics",
+      "label": "중학생 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-022",
+      "key": "map-022",
+      "sourceId": 22,
+      "family": "statistics",
+      "label": "고등학생 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-023",
+      "key": "map-023",
+      "sourceId": 23,
+      "family": "statistics",
+      "label": "고등학생 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-024",
+      "key": "map-024",
+      "sourceId": 24,
+      "family": "statistics",
+      "label": "고등학생 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-025",
+      "key": "map-025",
+      "sourceId": 25,
+      "family": "statistics",
+      "label": "20대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-026",
+      "key": "map-026",
+      "sourceId": 26,
+      "family": "statistics",
+      "label": "20대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-027",
+      "key": "map-027",
+      "sourceId": 27,
+      "family": "statistics",
+      "label": "20대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-028",
+      "key": "map-028",
+      "sourceId": 28,
+      "family": "statistics",
+      "label": "30대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-029",
+      "key": "map-029",
+      "sourceId": 29,
+      "family": "statistics",
+      "label": "30대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-030",
+      "key": "map-030",
+      "sourceId": 30,
+      "family": "statistics",
+      "label": "30대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-031",
+      "key": "map-031",
+      "sourceId": 31,
+      "family": "statistics",
+      "label": "40대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-032",
+      "key": "map-032",
+      "sourceId": 32,
+      "family": "statistics",
+      "label": "40대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-033",
+      "key": "map-033",
+      "sourceId": 33,
+      "family": "statistics",
+      "label": "40대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-034",
+      "key": "map-034",
+      "sourceId": 34,
+      "family": "statistics",
+      "label": "50대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-035",
+      "key": "map-035",
+      "sourceId": 35,
+      "family": "statistics",
+      "label": "50대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-036",
+      "key": "map-036",
+      "sourceId": 36,
+      "family": "statistics",
+      "label": "50대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-037",
+      "key": "map-037",
+      "sourceId": 37,
+      "family": "statistics",
+      "label": "60대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-038",
+      "key": "map-038",
+      "sourceId": 38,
+      "family": "statistics",
+      "label": "60대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-039",
+      "key": "map-039",
+      "sourceId": 39,
+      "family": "statistics",
+      "label": "60대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-040",
+      "key": "map-040",
+      "sourceId": 40,
+      "family": "statistics",
+      "label": "70대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-041",
+      "key": "map-041",
+      "sourceId": 41,
+      "family": "statistics",
+      "label": "70대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-042",
+      "key": "map-042",
+      "sourceId": 42,
+      "family": "statistics",
+      "label": "70대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-043",
+      "key": "map-043",
+      "sourceId": 43,
+      "family": "statistics",
+      "label": "80대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-044",
+      "key": "map-044",
+      "sourceId": 44,
+      "family": "statistics",
+      "label": "80대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-045",
+      "key": "map-045",
+      "sourceId": 45,
+      "family": "statistics",
+      "label": "80대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-046",
+      "key": "map-046",
+      "sourceId": 46,
+      "family": "statistics",
+      "label": "90대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-047",
+      "key": "map-047",
+      "sourceId": 47,
+      "family": "statistics",
+      "label": "90대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-048",
+      "key": "map-048",
+      "sourceId": 48,
+      "family": "statistics",
+      "label": "90대 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-049",
+      "key": "map-049",
+      "sourceId": 49,
+      "family": "statistics",
+      "label": "100세이상 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "전체",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-050",
+      "key": "map-050",
+      "sourceId": 50,
+      "family": "statistics",
+      "label": "100세이상 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "남자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-051",
+      "key": "map-051",
+      "sourceId": 51,
+      "family": "statistics",
+      "label": "100세이상 인구 수",
+      "category": "인구",
+      "group": "인구정보",
+      "item": "여자",
+      "unit": "명",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-052",
+      "key": "map-052",
+      "sourceId": 52,
+      "family": "statistics",
+      "label": "건축물 수",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-053",
+      "key": "map-053",
+      "sourceId": 53,
+      "family": "statistics",
+      "label": "사용승인일 평균",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "년",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-054",
+      "key": "map-054",
+      "sourceId": 54,
+      "family": "statistics",
+      "label": "시기별 건축물 수(9년 이하)",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-055",
+      "key": "map-055",
+      "sourceId": 55,
+      "family": "statistics",
+      "label": "시기별 건축물 수(10년 이상 14년 이하)",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-056",
+      "key": "map-056",
+      "sourceId": 56,
+      "family": "statistics",
+      "label": "시기별 건축물 수(15년 이상 19년 이하)",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-057",
+      "key": "map-057",
+      "sourceId": 57,
+      "family": "statistics",
+      "label": "시기별 건축물 수(20년 이상 24년 이하)",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-058",
+      "key": "map-058",
+      "sourceId": 58,
+      "family": "statistics",
+      "label": "시기별 건축물 수(25년 이상 29년 이하)",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-059",
+      "key": "map-059",
+      "sourceId": 59,
+      "family": "statistics",
+      "label": "시기별 건축물 수(30년 이상 34년 이하)",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-060",
+      "key": "map-060",
+      "sourceId": 60,
+      "family": "statistics",
+      "label": "시기별 건축물 수(35년 이상)",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-061",
+      "key": "map-061",
+      "sourceId": 61,
+      "family": "statistics",
+      "label": "주거용건물 용도별 건축물 수(단독)",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-062",
+      "key": "map-062",
+      "sourceId": 62,
+      "family": "statistics",
+      "label": "주거용건물 용도별 건축물 수(공동)",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-063",
+      "key": "map-063",
+      "sourceId": 63,
+      "family": "statistics",
+      "label": "구조코드",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "코드",
+      "aggregation": "최대수",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-064",
+      "key": "map-064",
+      "sourceId": 64,
+      "family": "statistics",
+      "label": "구조유형별 건축물 수(철근콘크리트구조)",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-065",
+      "key": "map-065",
+      "sourceId": 65,
+      "family": "statistics",
+      "label": "구조유형별 건축물 수(일반목구조)",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "동",
+      "aggregation": "합계",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-066",
+      "key": "map-066",
+      "sourceId": 66,
+      "family": "statistics",
+      "label": "연면적 평균",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "㎡",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-067",
+      "key": "map-067",
+      "sourceId": 67,
+      "family": "statistics",
+      "label": "대지면적 평균",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "㎡",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-068",
+      "key": "map-068",
+      "sourceId": 68,
+      "family": "statistics",
+      "label": "건축면적 평균",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "㎡",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-069",
+      "key": "map-069",
+      "sourceId": 69,
+      "family": "statistics",
+      "label": "건폐율 평균",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "%",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-070",
+      "key": "map-070",
+      "sourceId": 70,
+      "family": "statistics",
+      "label": "용적율 평균",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "%",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-071",
+      "key": "map-071",
+      "sourceId": 71,
+      "family": "statistics",
+      "label": "지상층수 평균",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "층",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-072",
+      "key": "map-072",
+      "sourceId": 72,
+      "family": "statistics",
+      "label": "지하층수 평균",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "층",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-073",
+      "key": "map-073",
+      "sourceId": 73,
+      "family": "statistics",
+      "label": "높이 평균",
+      "category": "건물",
+      "group": "건축물대장",
+      "item": "-",
+      "unit": "m",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-074",
+      "key": "map-074",
+      "sourceId": 74,
+      "family": "statistics",
+      "label": "평균공시지가",
+      "category": "토지",
+      "group": "개별공시지가",
+      "item": "-",
+      "unit": "원/㎡",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-075",
+      "key": "map-075",
+      "sourceId": 75,
+      "family": "statistics",
+      "label": "개별주택가격 평균",
+      "category": "토지",
+      "group": "개별주택가격",
+      "item": "-",
+      "unit": "원/㎡",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    },
+    {
+      "id": "map-076",
+      "key": "map-076",
+      "sourceId": 76,
+      "family": "statistics",
+      "label": "주거용도면적 평균",
+      "category": "토지",
+      "group": "개별주택가격",
+      "item": "-",
+      "unit": "㎡",
+      "aggregation": "평균",
+      "spatial": {
+        "grids": [
+          1000,
+          500
+        ],
+        "collectionGrid": 1000,
+        "administrative": [
+          "sigungu",
+          "town"
+        ],
+        "boundaryType": "legal"
+      }
+    }
+  ],
+  "indicators": [
+    {
+      "id": "indicator-001",
+      "key": "indicator-001",
+      "sourceId": 1,
+      "family": "indicators",
+      "label": "단위면적당 인구",
+      "category": "인구",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명/0.25㎢",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-002",
+      "key": "indicator-002",
+      "sourceId": 2,
+      "family": "indicators",
+      "label": "인구과소지역",
+      "category": "인구",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "(분류값)",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-003",
+      "key": "indicator-003",
+      "sourceId": 3,
+      "family": "indicators",
+      "label": "인구과소지역 비율",
+      "category": "인구",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-004",
+      "key": "indicator-004",
+      "sourceId": 4,
+      "family": "indicators",
+      "label": "3년 연속 인구감소지역",
+      "category": "인구",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "(분류값)",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-005",
+      "key": "indicator-005",
+      "sourceId": 5,
+      "family": "indicators",
+      "label": "3년 연속 인구감소지역 비율",
+      "category": "인구",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-006",
+      "key": "indicator-006",
+      "sourceId": 6,
+      "family": "indicators",
+      "label": "영아 수",
+      "category": "인구",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-007",
+      "key": "indicator-007",
+      "sourceId": 7,
+      "family": "indicators",
+      "label": "영아 비율",
+      "category": "인구",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-008",
+      "key": "indicator-008",
+      "sourceId": 8,
+      "family": "indicators",
+      "label": "고령인구비율",
+      "category": "인구",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-009",
+      "key": "indicator-009",
+      "sourceId": 9,
+      "family": "indicators",
+      "label": "유소년인구비율",
+      "category": "인구",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-010",
+      "key": "indicator-010",
+      "sourceId": 10,
+      "family": "indicators",
+      "label": "부양비",
+      "category": "인구",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-011",
+      "key": "indicator-011",
+      "sourceId": 11,
+      "family": "indicators",
+      "label": "노령화지수",
+      "category": "인구",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-012",
+      "key": "indicator-012",
+      "sourceId": 12,
+      "family": "indicators",
+      "label": "어린이집(보육시설) 수",
+      "category": "사회",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-013",
+      "key": "indicator-013",
+      "sourceId": 13,
+      "family": "indicators",
+      "label": "어린이집 접근성",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-014",
+      "key": "indicator-014",
+      "sourceId": 14,
+      "family": "indicators",
+      "label": "어린이집 서비스권역 내 영유아인구수",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-015",
+      "key": "indicator-015",
+      "sourceId": 15,
+      "family": "indicators",
+      "label": "어린이집 서비스권역 내 영유아인구비율",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-016",
+      "key": "indicator-016",
+      "sourceId": 16,
+      "family": "indicators",
+      "label": "유치원 수",
+      "category": "사회",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-017",
+      "key": "indicator-017",
+      "sourceId": 17,
+      "family": "indicators",
+      "label": "유치원 접근성",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-018",
+      "key": "indicator-018",
+      "sourceId": 18,
+      "family": "indicators",
+      "label": "유치원 서비스권역 내 영유아인구수",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-019",
+      "key": "indicator-019",
+      "sourceId": 19,
+      "family": "indicators",
+      "label": "유치원 서비스권역 내 영유아인구비율",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-020",
+      "key": "indicator-020",
+      "sourceId": 20,
+      "family": "indicators",
+      "label": "영유아 교육돌봄시설(어린이집+유치원) 수",
+      "category": "사회",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-021",
+      "key": "indicator-021",
+      "sourceId": 21,
+      "family": "indicators",
+      "label": "영유아 교육돌봄시설 접근성",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-022",
+      "key": "indicator-022",
+      "sourceId": 22,
+      "family": "indicators",
+      "label": "영유아 교육돌봄시설 서비스권역 내 영유아인구수",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-023",
+      "key": "indicator-023",
+      "sourceId": 23,
+      "family": "indicators",
+      "label": "영유아 교육돌봄시설 서비스권역 내 영유아인구비율",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-024",
+      "key": "indicator-024",
+      "sourceId": 24,
+      "family": "indicators",
+      "label": "초등학교 수",
+      "category": "사회",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-025",
+      "key": "indicator-025",
+      "sourceId": 25,
+      "family": "indicators",
+      "label": "초등학교 접근성",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-026",
+      "key": "indicator-026",
+      "sourceId": 26,
+      "family": "indicators",
+      "label": "초등학교 서비스권역 내 초등학령인구수",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-027",
+      "key": "indicator-027",
+      "sourceId": 27,
+      "family": "indicators",
+      "label": "초등학교 서비스권역 내 초등학령인구비율",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-028",
+      "key": "indicator-028",
+      "sourceId": 28,
+      "family": "indicators",
+      "label": "온종일 돌봄센터 수",
+      "category": "사회",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-029",
+      "key": "indicator-029",
+      "sourceId": 29,
+      "family": "indicators",
+      "label": "온종일 돌봄센터 접근성",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-030",
+      "key": "indicator-030",
+      "sourceId": 30,
+      "family": "indicators",
+      "label": "온종일 돌봄센터 서비스권역 내 초등학령인구수",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-031",
+      "key": "indicator-031",
+      "sourceId": 31,
+      "family": "indicators",
+      "label": "온종일 돌봄센터 서비스권역 내 초등학령인구비율",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-032",
+      "key": "indicator-032",
+      "sourceId": 32,
+      "family": "indicators",
+      "label": "종합사회복지관 수",
+      "category": "사회",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-033",
+      "key": "indicator-033",
+      "sourceId": 33,
+      "family": "indicators",
+      "label": "종합사회복지관 접근성",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-034",
+      "key": "indicator-034",
+      "sourceId": 34,
+      "family": "indicators",
+      "label": "종합사회복지관 서비스권역 내 인구수",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-035",
+      "key": "indicator-035",
+      "sourceId": 35,
+      "family": "indicators",
+      "label": "종합사회복지관 서비스권역 내 인구비율",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-036",
+      "key": "indicator-036",
+      "sourceId": 36,
+      "family": "indicators",
+      "label": "노인복지관 수",
+      "category": "사회",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-037",
+      "key": "indicator-037",
+      "sourceId": 37,
+      "family": "indicators",
+      "label": "노인복지관 접근성",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-038",
+      "key": "indicator-038",
+      "sourceId": 38,
+      "family": "indicators",
+      "label": "노인복지관 서비스권역 내 고령인구수",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-039",
+      "key": "indicator-039",
+      "sourceId": 39,
+      "family": "indicators",
+      "label": "노인복지관 서비스권역 내 고령인구비율",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-040",
+      "key": "indicator-040",
+      "sourceId": 40,
+      "family": "indicators",
+      "label": "경로당 수",
+      "category": "사회",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-041",
+      "key": "indicator-041",
+      "sourceId": 41,
+      "family": "indicators",
+      "label": "경로당 접근성",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-042",
+      "key": "indicator-042",
+      "sourceId": 42,
+      "family": "indicators",
+      "label": "경로당 서비스권역 내 고령인구수",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-043",
+      "key": "indicator-043",
+      "sourceId": 43,
+      "family": "indicators",
+      "label": "경로당 서비스권역 내 고령인구비율",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-044",
+      "key": "indicator-044",
+      "sourceId": 44,
+      "family": "indicators",
+      "label": "노인교실 수",
+      "category": "사회",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-045",
+      "key": "indicator-045",
+      "sourceId": 45,
+      "family": "indicators",
+      "label": "노인교실 접근성",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-046",
+      "key": "indicator-046",
+      "sourceId": 46,
+      "family": "indicators",
+      "label": "노인교실 서비스권역 내 고령인구수",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-047",
+      "key": "indicator-047",
+      "sourceId": 47,
+      "family": "indicators",
+      "label": "노인교실 서비스권역 내 고령인구비율",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-048",
+      "key": "indicator-048",
+      "sourceId": 48,
+      "family": "indicators",
+      "label": "노인여가복지시설 수",
+      "category": "사회",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-049",
+      "key": "indicator-049",
+      "sourceId": 49,
+      "family": "indicators",
+      "label": "노인여가복지시설 접근성",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-050",
+      "key": "indicator-050",
+      "sourceId": 50,
+      "family": "indicators",
+      "label": "노인여가복지시설 서비스권역 내 고령인구수",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-051",
+      "key": "indicator-051",
+      "sourceId": 51,
+      "family": "indicators",
+      "label": "노인여가복지시설 서비스권역 내 고령인구비율",
+      "category": "사회",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-052",
+      "key": "indicator-052",
+      "sourceId": 52,
+      "family": "indicators",
+      "label": "공공체육시설 수",
+      "category": "문화",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-053",
+      "key": "indicator-053",
+      "sourceId": 53,
+      "family": "indicators",
+      "label": "공공체육시설 접근성",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-054",
+      "key": "indicator-054",
+      "sourceId": 54,
+      "family": "indicators",
+      "label": "공공체육시설 서비스권역 내 인구수",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-055",
+      "key": "indicator-055",
+      "sourceId": 55,
+      "family": "indicators",
+      "label": "공공체육시설 서비스권역 내 인구비율",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-056",
+      "key": "indicator-056",
+      "sourceId": 56,
+      "family": "indicators",
+      "label": "도서관 수",
+      "category": "문화",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-057",
+      "key": "indicator-057",
+      "sourceId": 57,
+      "family": "indicators",
+      "label": "도서관 접근성",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-058",
+      "key": "indicator-058",
+      "sourceId": 58,
+      "family": "indicators",
+      "label": "도서관 서비스권역 내 인구수",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-059",
+      "key": "indicator-059",
+      "sourceId": 59,
+      "family": "indicators",
+      "label": "도서관 서비스권역 내 인구비율",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-060",
+      "key": "indicator-060",
+      "sourceId": 60,
+      "family": "indicators",
+      "label": "국공립도서관 수",
+      "category": "문화",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-061",
+      "key": "indicator-061",
+      "sourceId": 61,
+      "family": "indicators",
+      "label": "국공립도서관 접근성",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-062",
+      "key": "indicator-062",
+      "sourceId": 62,
+      "family": "indicators",
+      "label": "국공립도서관 서비스권역 내 인구수",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-063",
+      "key": "indicator-063",
+      "sourceId": 63,
+      "family": "indicators",
+      "label": "국공립도서관 서비스권역 내 인구비율",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-064",
+      "key": "indicator-064",
+      "sourceId": 64,
+      "family": "indicators",
+      "label": "작은도서관 수",
+      "category": "문화",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-065",
+      "key": "indicator-065",
+      "sourceId": 65,
+      "family": "indicators",
+      "label": "작은도서관 접근성",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-066",
+      "key": "indicator-066",
+      "sourceId": 66,
+      "family": "indicators",
+      "label": "작은도서관 서비스권역 내 인구수",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-067",
+      "key": "indicator-067",
+      "sourceId": 67,
+      "family": "indicators",
+      "label": "작은도서관 서비스권역 내 인구비율",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-068",
+      "key": "indicator-068",
+      "sourceId": 68,
+      "family": "indicators",
+      "label": "공연문화시설 수",
+      "category": "문화",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-069",
+      "key": "indicator-069",
+      "sourceId": 69,
+      "family": "indicators",
+      "label": "공연문화시설 접근성",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-070",
+      "key": "indicator-070",
+      "sourceId": 70,
+      "family": "indicators",
+      "label": "공연문화시설 서비스권역 내 인구수",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-071",
+      "key": "indicator-071",
+      "sourceId": 71,
+      "family": "indicators",
+      "label": "공연문화시설 서비스권역 내 인구비율",
+      "category": "문화",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-072",
+      "key": "indicator-072",
+      "sourceId": 72,
+      "family": "indicators",
+      "label": "공공주차장 수",
+      "category": "교통",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-073",
+      "key": "indicator-073",
+      "sourceId": 73,
+      "family": "indicators",
+      "label": "공공주차장 접근성",
+      "category": "교통",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-074",
+      "key": "indicator-074",
+      "sourceId": 74,
+      "family": "indicators",
+      "label": "공공주차장 서비스권역 내 인구수",
+      "category": "교통",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-075",
+      "key": "indicator-075",
+      "sourceId": 75,
+      "family": "indicators",
+      "label": "공공주차장 서비스권역 내 인구비율",
+      "category": "교통",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-076",
+      "key": "indicator-076",
+      "sourceId": 76,
+      "family": "indicators",
+      "label": "IC 접근성",
+      "category": "교통",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-077",
+      "key": "indicator-077",
+      "sourceId": 77,
+      "family": "indicators",
+      "label": "고속도로IC 접근성",
+      "category": "교통",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-078",
+      "key": "indicator-078",
+      "sourceId": 78,
+      "family": "indicators",
+      "label": "고속·고속화철도 접근성",
+      "category": "교통",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-079",
+      "key": "indicator-079",
+      "sourceId": 79,
+      "family": "indicators",
+      "label": "생활권공원 수",
+      "category": "환경",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-080",
+      "key": "indicator-080",
+      "sourceId": 80,
+      "family": "indicators",
+      "label": "생활권공원 접근성",
+      "category": "환경",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-081",
+      "key": "indicator-081",
+      "sourceId": 81,
+      "family": "indicators",
+      "label": "생활권공원 서비스권역 내 인구수",
+      "category": "환경",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-082",
+      "key": "indicator-082",
+      "sourceId": 82,
+      "family": "indicators",
+      "label": "생활권공원 서비스권역 내 인구비율",
+      "category": "환경",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-083",
+      "key": "indicator-083",
+      "sourceId": 83,
+      "family": "indicators",
+      "label": "주제공원 수",
+      "category": "환경",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-084",
+      "key": "indicator-084",
+      "sourceId": 84,
+      "family": "indicators",
+      "label": "주제공원 접근성",
+      "category": "환경",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-085",
+      "key": "indicator-085",
+      "sourceId": 85,
+      "family": "indicators",
+      "label": "주제공원 서비스권역 내 인구수",
+      "category": "환경",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-086",
+      "key": "indicator-086",
+      "sourceId": 86,
+      "family": "indicators",
+      "label": "주제공원 서비스권역 내 인구비율",
+      "category": "환경",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-087",
+      "key": "indicator-087",
+      "sourceId": 87,
+      "family": "indicators",
+      "label": "전기차충전소 수",
+      "category": "환경",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-088",
+      "key": "indicator-088",
+      "sourceId": 88,
+      "family": "indicators",
+      "label": "전기차충전소 접근성",
+      "category": "환경",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-089",
+      "key": "indicator-089",
+      "sourceId": 89,
+      "family": "indicators",
+      "label": "전기차충전소 서비스권역 내 인구수",
+      "category": "환경",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-090",
+      "key": "indicator-090",
+      "sourceId": 90,
+      "family": "indicators",
+      "label": "전기차충전소 서비스권역 내 인구비율",
+      "category": "환경",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-091",
+      "key": "indicator-091",
+      "sourceId": 91,
+      "family": "indicators",
+      "label": "수소충전소 수",
+      "category": "환경",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-092",
+      "key": "indicator-092",
+      "sourceId": 92,
+      "family": "indicators",
+      "label": "수소충전소 접근성",
+      "category": "환경",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-093",
+      "key": "indicator-093",
+      "sourceId": 93,
+      "family": "indicators",
+      "label": "총 건물 수",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-094",
+      "key": "indicator-094",
+      "sourceId": 94,
+      "family": "indicators",
+      "label": "노후 건물 수",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-095",
+      "key": "indicator-095",
+      "sourceId": 95,
+      "family": "indicators",
+      "label": "노후 건물 비율",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-096",
+      "key": "indicator-096",
+      "sourceId": 96,
+      "family": "indicators",
+      "label": "총 주택 수",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-097",
+      "key": "indicator-097",
+      "sourceId": 97,
+      "family": "indicators",
+      "label": "노후 주택 수",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-098",
+      "key": "indicator-098",
+      "sourceId": 98,
+      "family": "indicators",
+      "label": "노후 주택 비율",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-099",
+      "key": "indicator-099",
+      "sourceId": 99,
+      "family": "indicators",
+      "label": "공동주택 수",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-100",
+      "key": "indicator-100",
+      "sourceId": 100,
+      "family": "indicators",
+      "label": "공동주택 비율",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-101",
+      "key": "indicator-101",
+      "sourceId": 101,
+      "family": "indicators",
+      "label": "노후 공동주택 수",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-102",
+      "key": "indicator-102",
+      "sourceId": 102,
+      "family": "indicators",
+      "label": "노후 공동주택 비율",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-103",
+      "key": "indicator-103",
+      "sourceId": 103,
+      "family": "indicators",
+      "label": "단독주택 수",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-104",
+      "key": "indicator-104",
+      "sourceId": 104,
+      "family": "indicators",
+      "label": "단독주택 비율",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-105",
+      "key": "indicator-105",
+      "sourceId": 105,
+      "family": "indicators",
+      "label": "노후 단독주택 수",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-106",
+      "key": "indicator-106",
+      "sourceId": 106,
+      "family": "indicators",
+      "label": "노후 단독주택 비율",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-107",
+      "key": "indicator-107",
+      "sourceId": 107,
+      "family": "indicators",
+      "label": "토지이용(건물) 압축도",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-108",
+      "key": "indicator-108",
+      "sourceId": 108,
+      "family": "indicators",
+      "label": "토지이용(건물) 복합도",
+      "category": "건물/토지",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "[격자] 개, [시군구] %",
+      "spatial": {
+        "grids": [
+          500
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "sigungu",
+          "sido"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-109",
+      "key": "indicator-109",
+      "sourceId": 109,
+      "family": "indicators",
+      "label": "보건기관 수",
+      "category": "의료",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-110",
+      "key": "indicator-110",
+      "sourceId": 110,
+      "family": "indicators",
+      "label": "보건기관 접근성",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-111",
+      "key": "indicator-111",
+      "sourceId": 111,
+      "family": "indicators",
+      "label": "보건기관 서비스권역 내 인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-112",
+      "key": "indicator-112",
+      "sourceId": 112,
+      "family": "indicators",
+      "label": "보건기관 서비스권역 내 인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-113",
+      "key": "indicator-113",
+      "sourceId": 113,
+      "family": "indicators",
+      "label": "보건기관 서비스권역 외 의료취약인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-114",
+      "key": "indicator-114",
+      "sourceId": 114,
+      "family": "indicators",
+      "label": "보건기관 서비스권역 외 의료취약인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-115",
+      "key": "indicator-115",
+      "sourceId": 115,
+      "family": "indicators",
+      "label": "의원 수",
+      "category": "의료",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-116",
+      "key": "indicator-116",
+      "sourceId": 116,
+      "family": "indicators",
+      "label": "의원 접근성",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-117",
+      "key": "indicator-117",
+      "sourceId": 117,
+      "family": "indicators",
+      "label": "의원 서비스권역 내 인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-118",
+      "key": "indicator-118",
+      "sourceId": 118,
+      "family": "indicators",
+      "label": "의원 서비스권역 내 인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-119",
+      "key": "indicator-119",
+      "sourceId": 119,
+      "family": "indicators",
+      "label": "의원 서비스권역 외 의료취약인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-120",
+      "key": "indicator-120",
+      "sourceId": 120,
+      "family": "indicators",
+      "label": "의원 서비스권역 외 의료취약인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-121",
+      "key": "indicator-121",
+      "sourceId": 121,
+      "family": "indicators",
+      "label": "병원 수",
+      "category": "의료",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-122",
+      "key": "indicator-122",
+      "sourceId": 122,
+      "family": "indicators",
+      "label": "병원 접근성",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-123",
+      "key": "indicator-123",
+      "sourceId": 123,
+      "family": "indicators",
+      "label": "병원 서비스권역 내 인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-124",
+      "key": "indicator-124",
+      "sourceId": 124,
+      "family": "indicators",
+      "label": "병원 서비스권역 내 인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-125",
+      "key": "indicator-125",
+      "sourceId": 125,
+      "family": "indicators",
+      "label": "병원 서비스권역 외 의료취약인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-126",
+      "key": "indicator-126",
+      "sourceId": 126,
+      "family": "indicators",
+      "label": "병원 서비스권역 외 의료취약인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-127",
+      "key": "indicator-127",
+      "sourceId": 127,
+      "family": "indicators",
+      "label": "종합병원 수",
+      "category": "의료",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-128",
+      "key": "indicator-128",
+      "sourceId": 128,
+      "family": "indicators",
+      "label": "종합병원 접근성",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-129",
+      "key": "indicator-129",
+      "sourceId": 129,
+      "family": "indicators",
+      "label": "종합병원 서비스권역 내 인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-130",
+      "key": "indicator-130",
+      "sourceId": 130,
+      "family": "indicators",
+      "label": "종합병원 서비스권역 내 인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-131",
+      "key": "indicator-131",
+      "sourceId": 131,
+      "family": "indicators",
+      "label": "종합병원 서비스권역 외 의료취약인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-132",
+      "key": "indicator-132",
+      "sourceId": 132,
+      "family": "indicators",
+      "label": "종합병원 서비스권역 외 의료취약인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-133",
+      "key": "indicator-133",
+      "sourceId": 133,
+      "family": "indicators",
+      "label": "응급의료시설 수",
+      "category": "의료",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-134",
+      "key": "indicator-134",
+      "sourceId": 134,
+      "family": "indicators",
+      "label": "응급의료시설 접근성",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-135",
+      "key": "indicator-135",
+      "sourceId": 135,
+      "family": "indicators",
+      "label": "응급의료시설 서비스권역 내 인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-136",
+      "key": "indicator-136",
+      "sourceId": 136,
+      "family": "indicators",
+      "label": "응급의료시설 서비스권역 내 인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-137",
+      "key": "indicator-137",
+      "sourceId": 137,
+      "family": "indicators",
+      "label": "응급의료시설 서비스권역 외 의료취약인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-138",
+      "key": "indicator-138",
+      "sourceId": 138,
+      "family": "indicators",
+      "label": "응급의료시설 서비스권역 외 의료취약인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-139",
+      "key": "indicator-139",
+      "sourceId": 139,
+      "family": "indicators",
+      "label": "응급의료시설 골든타임권역 내 인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-140",
+      "key": "indicator-140",
+      "sourceId": 140,
+      "family": "indicators",
+      "label": "응급의료시설 골든타임권역 내 인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-141",
+      "key": "indicator-141",
+      "sourceId": 141,
+      "family": "indicators",
+      "label": "응급의료시설 골든타임권역 외 의료취약인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-142",
+      "key": "indicator-142",
+      "sourceId": 142,
+      "family": "indicators",
+      "label": "응급의료시설 골든타임권역 외 의료취약인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-143",
+      "key": "indicator-143",
+      "sourceId": 143,
+      "family": "indicators",
+      "label": "약국 수",
+      "category": "의료",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-144",
+      "key": "indicator-144",
+      "sourceId": 144,
+      "family": "indicators",
+      "label": "약국 접근성",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-145",
+      "key": "indicator-145",
+      "sourceId": 145,
+      "family": "indicators",
+      "label": "약국 서비스권역 내 인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-146",
+      "key": "indicator-146",
+      "sourceId": 146,
+      "family": "indicators",
+      "label": "약국 서비스권역 내 인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-147",
+      "key": "indicator-147",
+      "sourceId": 147,
+      "family": "indicators",
+      "label": "약국 서비스권역 외 의료취약인구수",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-148",
+      "key": "indicator-148",
+      "sourceId": 148,
+      "family": "indicators",
+      "label": "약국 서비스권역 외 의료취약인구비율",
+      "category": "의료",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-149",
+      "key": "indicator-149",
+      "sourceId": 149,
+      "family": "indicators",
+      "label": "경찰서 수",
+      "category": "안전",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-150",
+      "key": "indicator-150",
+      "sourceId": 150,
+      "family": "indicators",
+      "label": "경찰서 접근성",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-151",
+      "key": "indicator-151",
+      "sourceId": 151,
+      "family": "indicators",
+      "label": "경찰서 골든타임권역 내 인구수",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-152",
+      "key": "indicator-152",
+      "sourceId": 152,
+      "family": "indicators",
+      "label": "경찰서 골든타임권역 내 인구비율",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-153",
+      "key": "indicator-153",
+      "sourceId": 153,
+      "family": "indicators",
+      "label": "경찰서 골든타임권역 외 의료취약인구수",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-154",
+      "key": "indicator-154",
+      "sourceId": 154,
+      "family": "indicators",
+      "label": "경찰서 골든타임권역 외 의료취약인구비율",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-155",
+      "key": "indicator-155",
+      "sourceId": 155,
+      "family": "indicators",
+      "label": "소방서 수",
+      "category": "안전",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-156",
+      "key": "indicator-156",
+      "sourceId": 156,
+      "family": "indicators",
+      "label": "소방서 접근성",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-157",
+      "key": "indicator-157",
+      "sourceId": 157,
+      "family": "indicators",
+      "label": "소방서 골든타임권역 내 인구수",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-158",
+      "key": "indicator-158",
+      "sourceId": 158,
+      "family": "indicators",
+      "label": "소방서 골든타임권역 내 인구비율",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-159",
+      "key": "indicator-159",
+      "sourceId": 159,
+      "family": "indicators",
+      "label": "소방서 골든타임권역 외 의료취약인구수",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-160",
+      "key": "indicator-160",
+      "sourceId": 160,
+      "family": "indicators",
+      "label": "소방서 골든타임권역 외 의료취약인구비율",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-161",
+      "key": "indicator-161",
+      "sourceId": 161,
+      "family": "indicators",
+      "label": "지진옥외대피소 수",
+      "category": "안전",
+      "group": "행정구역 단위 시계열 속성",
+      "item": "",
+      "unit": "개",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "sigungu",
+          "sido",
+          "national"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-162",
+      "key": "indicator-162",
+      "sourceId": 162,
+      "family": "indicators",
+      "label": "지진옥외대피소 접근성",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "km",
+      "spatial": {
+        "grids": [
+          500,
+          250
+        ],
+        "collectionGrid": 500,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-163",
+      "key": "indicator-163",
+      "sourceId": 163,
+      "family": "indicators",
+      "label": "지진옥외대피소 서비스권역 내 인구수",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "명",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    },
+    {
+      "id": "indicator-164",
+      "key": "indicator-164",
+      "sourceId": 164,
+      "family": "indicators",
+      "label": "지진옥외대피소 서비스권역 내 인구비율",
+      "category": "안전",
+      "group": "단시점 공간 및 속성",
+      "item": "",
+      "unit": "%",
+      "spatial": {
+        "grids": [],
+        "collectionGrid": null,
+        "administrative": [
+          "town",
+          "sigungu"
+        ],
+        "boundaryType": "unverified"
+      },
+      "updateCycle": "연 1회"
+    }
+  ]
+}

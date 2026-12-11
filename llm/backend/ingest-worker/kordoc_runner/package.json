@@ -1,0 +1,9 @@
+{
+  "name": "ingest-worker-kordoc-runner",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "kordoc": "2.7.1",
+    "pdfjs-dist": "4.0.379"
+  }
+}

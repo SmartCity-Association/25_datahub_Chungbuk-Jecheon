@@ -1,0 +1,4 @@
+services:
+  gateway:
+    ports:
+      - "${CONSORTIUM_GATEWAY_PORT:?CONSORTIUM_GATEWAY_PORT must be set}:80"

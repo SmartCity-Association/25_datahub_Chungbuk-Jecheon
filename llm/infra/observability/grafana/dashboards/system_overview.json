@@ -1,0 +1,213 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "targets": [
+        {
+          "expr": "up{job=~\"chat-api-.*\",tenant=~\"$tenant\"}",
+          "legendFormat": "chat-api",
+          "refId": "A"
+        },
+        {
+          "expr": "up{job=\"prometheus\"}",
+          "legendFormat": "prometheus",
+          "refId": "B"
+        }
+      ],
+      "title": "Target up",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 6,
+        "y": 0
+      },
+      "id": 2,
+      "targets": [
+        {
+          "expr": "process_resident_memory_bytes{job=~\"chat-api-.*\",tenant=~\"$tenant\"}",
+          "legendFormat": "RSS chat-api",
+          "refId": "A"
+        }
+      ],
+      "title": "chat-api resident memory",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "max": 100,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "id": 3,
+      "targets": [
+        {
+          "expr": "avg(rate(process_cpu_seconds_total{job=~\"chat-api-.*\",tenant=~\"$tenant\"}[5m])) * 100",
+          "legendFormat": "CPU % (single proc avg)",
+          "refId": "A"
+        }
+      ],
+      "title": "chat-api CPU (approx)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "id": 4,
+      "targets": [
+        {
+          "expr": "up{job=~\"redis-.*\",tenant=~\"$tenant\"}",
+          "legendFormat": "redis exporter",
+          "refId": "A"
+        },
+        {
+          "expr": "up{job=~\"qdrant-.*\",tenant=~\"$tenant\"}",
+          "legendFormat": "qdrant",
+          "refId": "B"
+        },
+        {
+          "expr": "up{job=\"node-exporter\"}",
+          "legendFormat": "node-exporter",
+          "refId": "C"
+        },
+        {
+          "expr": "up{job=\"cadvisor\"}",
+          "legendFormat": "cadvisor",
+          "refId": "D"
+        }
+      ],
+      "title": "Infra scrape targets up",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "id": 5,
+      "targets": [
+        {
+          "expr": "redis_memory_used_bytes{job=~\"redis-.*\",tenant=~\"$tenant\"}",
+          "legendFormat": "used",
+          "refId": "A"
+        },
+        {
+          "expr": "redis_config_maxmemory{job=~\"redis-.*\",tenant=~\"$tenant\"}",
+          "legendFormat": "maxmemory config",
+          "refId": "B"
+        }
+      ],
+      "title": "Redis memory (exporter)",
+      "type": "timeseries"
+    }
+  ],
+  "schemaVersion": 38,
+  "tags": [
+    "infra"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "tenant",
+        "type": "query",
+        "label": "Tenant",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": "label_values(up{tenant!=\"\"}, tenant)",
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "System overview",
+  "uid": "sys-overview",
+  "version": 1
+}

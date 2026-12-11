@@ -1,0 +1,6 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #e7eef6; background: #0c121e; font: 14px/1.5 system-ui, 'Malgun Gothic', sans-serif; }
+a { color: inherit; } button,input,select,textarea { font: inherit; } button { cursor: pointer; }
+button:disabled { cursor: default; }
+h1,h2,h3,p { margin-block: 0 .5em; }
+.map-attribution { display: block; width: fit-content; margin: 12px 24px; color: #b4c4d8; font-size: 12px; }

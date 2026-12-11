@@ -1,0 +1,412 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {"type": "grafana", "uid": "-- Grafana --"},
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [
+    {
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "전체 운영 현황",
+      "type": "link",
+      "url": "/d/smartcity-global-ops/global-operations"
+    },
+    {
+      "asDropdown": false,
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "모델 서빙 및 하드웨어",
+      "type": "link",
+      "url": "/d/smartcity-model-serving/model-serving-hardware"
+    }
+  ],
+  "panels": [
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "서버의 전체 논리 CPU 평균 사용률이다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "max": 100,
+          "min": 0,
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 70}, {"color": "red", "value": 85}]},
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+      "id": 1,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto", "wideLayout": true},
+      "targets": [{"expr": "100 - (avg(rate(node_cpu_seconds_total{job=\"node-exporter\",mode=\"idle\"}[$__rate_interval])) * 100)", "legendFormat": "CPU", "refId": "A"}],
+      "title": "CPU 사용량",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "MemAvailable 기준 호스트 메모리 사용률이다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "max": 100,
+          "min": 0,
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 75}, {"color": "red", "value": 90}]},
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+      "id": 2,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto", "wideLayout": true},
+      "targets": [{"expr": "100 * (1 - node_memory_MemAvailable_bytes{job=\"node-exporter\"} / node_memory_MemTotal_bytes{job=\"node-exporter\"})", "legendFormat": "RAM", "refId": "A"}],
+      "title": "RAM 사용량",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "루트 파일시스템 사용률이다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "max": 100,
+          "min": 0,
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 80}, {"color": "red", "value": 92}]},
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+      "id": 3,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto", "wideLayout": true},
+      "targets": [{"expr": "100 * (1 - node_filesystem_avail_bytes{job=\"node-exporter\",mountpoint=\"/\",fstype!~\"tmpfs|fuse.lxcfs|squashfs\"} / node_filesystem_size_bytes{job=\"node-exporter\",mountpoint=\"/\",fstype!~\"tmpfs|fuse.lxcfs|squashfs\"})", "legendFormat": "Disk", "refId": "A"}],
+      "title": "Disk 사용량",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "DCGM 프로파일링 지표로 계산한 GPU 0~3의 최근 5분 최대 연산 사용률이다. 짧은 LLM 추론 피크도 확인할 수 있다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "max": 100,
+          "min": 0,
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 75}, {"color": "red", "value": 90}]},
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0},
+      "id": 4,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto", "wideLayout": true},
+      "targets": [{"expr": "max(max_over_time(DCGM_FI_PROF_GR_ENGINE_ACTIVE{job=\"dcgm-exporter\",gpu=~\"0|1|2|3\"}[5m])) * 100", "legendFormat": "최근 5분 최대", "refId": "A"}],
+      "title": "GPU 연산 사용률",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "-1은 미수집, 0은 비정상, 1은 정상이다. CPU/RAM/Disk는 node-exporter, GPU는 DCGM Exporter, 모델은 각 vLLM 타깃 기준이다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [{"options": {"-1": {"color": "gray", "text": "미수집"}, "0": {"color": "red", "text": "비정상"}, "1": {"color": "green", "text": "정상"}}, "type": "value"}],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "gray", "value": null}, {"color": "red", "value": 0}, {"color": "green", "value": 1}]}
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 10, "w": 6, "x": 0, "y": 4},
+      "id": 5,
+      "options": {"colorMode": "background", "graphMode": "none", "justifyMode": "auto", "orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "name_and_value", "wideLayout": true},
+      "targets": [
+        {"expr": "max(up{job=\"node-exporter\"}) or vector(-1)", "instant": true, "legendFormat": "CPU", "refId": "A"},
+        {"expr": "max(up{job=\"node-exporter\"}) or vector(-1)", "instant": true, "legendFormat": "RAM", "refId": "B"},
+        {"expr": "max(up{job=\"node-exporter\"}) or vector(-1)", "instant": true, "legendFormat": "Disk", "refId": "C"},
+        {"expr": "max(up{job=\"dcgm-exporter\"}) or vector(-1)", "instant": true, "legendFormat": "GPU", "refId": "D"},
+        {"expr": "max(up{job=\"vllm-llm\"}) or vector(-1)", "instant": true, "legendFormat": "LLM", "refId": "E"},
+        {"expr": "max(up{job=\"vllm-reranker\"}) or vector(-1)", "instant": true, "legendFormat": "ReRANK", "refId": "F"},
+        {"expr": "max(up{job=\"vllm-embedding\"}) or vector(-1)", "instant": true, "legendFormat": "Embedding", "refId": "G"}
+      ],
+      "title": "메트릭 수집 상태",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "Grafana OSS Alert list가 현재 Firing, Pending, Error, No Data 상태만 표시한다. ACK 워크플로는 포함하지 않는다.",
+      "gridPos": {"h": 10, "w": 18, "x": 6, "y": 4},
+      "id": 6,
+      "options": {
+        "alertInstanceLabelFilter": "",
+        "alertName": "",
+        "dashboardAlerts": false,
+        "folder": "",
+        "groupBy": [],
+        "groupMode": "default",
+        "maxItems": 20,
+        "sortOrder": 1,
+        "stateFilter": {"error": true, "firing": true, "noData": true, "normal": false, "pending": true, "recovering": false},
+        "viewMode": "list"
+      },
+      "title": "현재 발생 중인 Alert",
+      "type": "alertlist"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 14},
+      "id": 7,
+      "panels": [],
+      "title": "CPU 상세 · 단일 서버",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {
+        "defaults": {"color": {"mode": "palette-classic"}, "custom": {"axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 15, "gradientMode": "opacity", "hideFrom": {"legend": false, "tooltip": false, "viz": false}, "lineInterpolation": "smooth", "lineWidth": 2, "pointSize": 5, "scaleDistribution": {"type": "linear"}, "showPoints": "never", "spanNulls": true, "stacking": {"group": "A", "mode": "none"}}, "max": 100, "min": 0, "unit": "percent"},
+        "overrides": []
+      },
+      "gridPos": {"h": 8, "w": 10, "x": 0, "y": 15},
+      "id": 8,
+      "options": {"legend": {"calcs": ["lastNotNull", "mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [{"expr": "100 - (avg(rate(node_cpu_seconds_total{job=\"node-exporter\",mode=\"idle\"}[$__rate_interval])) * 100)", "legendFormat": "CPU total", "refId": "A"}],
+      "title": "CPU 전체 사용률",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {
+        "defaults": {"color": {"mode": "palette-classic"}, "custom": {"axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 60, "gradientMode": "none", "hideFrom": {"legend": false, "tooltip": false, "viz": false}, "lineInterpolation": "smooth", "lineWidth": 1, "pointSize": 5, "scaleDistribution": {"type": "linear"}, "showPoints": "never", "spanNulls": true, "stacking": {"group": "A", "mode": "normal"}}, "max": 100, "min": 0, "unit": "percent"},
+        "overrides": []
+      },
+      "gridPos": {"h": 8, "w": 8, "x": 10, "y": 15},
+      "id": 9,
+      "options": {"legend": {"calcs": ["lastNotNull", "mean"], "displayMode": "table", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [{"expr": "avg by (mode) (rate(node_cpu_seconds_total{job=\"node-exporter\",mode=~\"user|system|iowait\"}[$__rate_interval])) * 100", "legendFormat": "{{mode}}", "refId": "A"}],
+      "title": "CPU Mode",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "수집 대상의 논리 CPU 수를 표시합니다.",
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 36}, {"color": "red", "value": 48}]}, "unit": "short"}, "overrides": []},
+      "gridPos": {"h": 4, "w": 6, "x": 18, "y": 15},
+      "id": 10,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto", "wideLayout": true},
+      "targets": [{"expr": "node_load1{job=\"node-exporter\"}", "legendFormat": "Load 1m", "refId": "A"}],
+      "title": "Load Average 1m / 48 CPU",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 75}, {"color": "red", "value": 85}]}, "unit": "celsius"}, "overrides": []},
+      "gridPos": {"h": 4, "w": 6, "x": 18, "y": 19},
+      "id": 11,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto", "wideLayout": true},
+      "targets": [{"expr": "max(node_hwmon_temp_celsius{job=\"node-exporter\"})", "legendFormat": "CPU package", "refId": "A"}],
+      "title": "CPU 온도",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 23},
+      "id": 12,
+      "panels": [],
+      "title": "GPU 상세 · DCGM Exporter GPU 0~3",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "palette-classic"}, "custom": {"axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 12, "gradientMode": "opacity", "hideFrom": {"legend": false, "tooltip": false, "viz": false}, "lineInterpolation": "smooth", "lineWidth": 2, "pointSize": 5, "scaleDistribution": {"type": "linear"}, "showPoints": "never", "spanNulls": true, "stacking": {"group": "A", "mode": "none"}}, "max": 100, "min": 0, "unit": "percent"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 24},
+      "id": 13,
+      "options": {"legend": {"calcs": ["lastNotNull", "mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [
+        {"expr": "DCGM_FI_PROF_GR_ENGINE_ACTIVE{job=\"dcgm-exporter\",gpu=\"0\"} * 100", "legendFormat": "GPU 0", "refId": "A"},
+        {"expr": "DCGM_FI_PROF_GR_ENGINE_ACTIVE{job=\"dcgm-exporter\",gpu=\"1\"} * 100", "legendFormat": "GPU 1", "refId": "B"},
+        {"expr": "DCGM_FI_PROF_GR_ENGINE_ACTIVE{job=\"dcgm-exporter\",gpu=\"2\"} * 100", "legendFormat": "GPU 2", "refId": "C"},
+        {"expr": "DCGM_FI_PROF_GR_ENGINE_ACTIVE{job=\"dcgm-exporter\",gpu=\"3\"} * 100", "legendFormat": "GPU 3", "refId": "D"}
+      ],
+      "title": "전체 GPU 사용률",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "palette-classic"}, "custom": {"axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "barAlignment": 0, "drawStyle": "line", "fillOpacity": 12, "gradientMode": "opacity", "hideFrom": {"legend": false, "tooltip": false, "viz": false}, "lineInterpolation": "smooth", "lineWidth": 2, "pointSize": 5, "scaleDistribution": {"type": "linear"}, "showPoints": "never", "spanNulls": true, "stacking": {"group": "A", "mode": "none"}}, "max": 100, "min": 0, "unit": "percent"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 24},
+      "id": 14,
+      "options": {"legend": {"calcs": ["lastNotNull", "mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [
+        {"expr": "100 * DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"0\"} / (DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"0\"} + DCGM_FI_DEV_FB_FREE{job=\"dcgm-exporter\",gpu=\"0\"})", "legendFormat": "GPU 0", "refId": "A"},
+        {"expr": "100 * DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"1\"} / (DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"1\"} + DCGM_FI_DEV_FB_FREE{job=\"dcgm-exporter\",gpu=\"1\"})", "legendFormat": "GPU 1", "refId": "B"},
+        {"expr": "100 * DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"2\"} / (DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"2\"} + DCGM_FI_DEV_FB_FREE{job=\"dcgm-exporter\",gpu=\"2\"})", "legendFormat": "GPU 2", "refId": "C"},
+        {"expr": "100 * DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"3\"} / (DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"3\"} + DCGM_FI_DEV_FB_FREE{job=\"dcgm-exporter\",gpu=\"3\"})", "legendFormat": "GPU 3", "refId": "D"}
+      ],
+      "title": "전체 GPU VRAM 사용률",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "continuous-GrYlRd"}, "max": 100, "min": 0, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 75}, {"color": "red", "value": 90}]}, "unit": "percent"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 6, "x": 0, "y": 32},
+      "id": 15,
+      "options": {"displayMode": "lcd", "maxVizHeight": 300, "minVizHeight": 10, "minVizWidth": 0, "namePlacement": "auto", "orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "showUnfilled": true, "sizing": "auto", "text": {}},
+      "targets": [
+        {"expr": "max_over_time(DCGM_FI_PROF_GR_ENGINE_ACTIVE{job=\"dcgm-exporter\",gpu=\"0\"}[5m]) * 100", "legendFormat": "GPU 0", "refId": "A"},
+        {"expr": "max_over_time(DCGM_FI_PROF_GR_ENGINE_ACTIVE{job=\"dcgm-exporter\",gpu=\"1\"}[5m]) * 100", "legendFormat": "GPU 1", "refId": "B"},
+        {"expr": "max_over_time(DCGM_FI_PROF_GR_ENGINE_ACTIVE{job=\"dcgm-exporter\",gpu=\"2\"}[5m]) * 100", "legendFormat": "GPU 2", "refId": "C"},
+        {"expr": "max_over_time(DCGM_FI_PROF_GR_ENGINE_ACTIVE{job=\"dcgm-exporter\",gpu=\"3\"}[5m]) * 100", "legendFormat": "GPU 3", "refId": "D"}
+      ],
+      "title": "GPU별 최근 5분 최대 연산률",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "continuous-GrYlRd"}, "max": 100, "min": 0, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 80}, {"color": "red", "value": 92}]}, "unit": "percent"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 6, "x": 6, "y": 32},
+      "id": 16,
+      "options": {"displayMode": "lcd", "maxVizHeight": 300, "minVizHeight": 10, "minVizWidth": 0, "namePlacement": "auto", "orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "showUnfilled": true, "sizing": "auto", "text": {}},
+      "targets": [
+        {"expr": "100 * DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"0\"} / (DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"0\"} + DCGM_FI_DEV_FB_FREE{job=\"dcgm-exporter\",gpu=\"0\"})", "legendFormat": "GPU 0", "refId": "A"},
+        {"expr": "100 * DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"1\"} / (DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"1\"} + DCGM_FI_DEV_FB_FREE{job=\"dcgm-exporter\",gpu=\"1\"})", "legendFormat": "GPU 1", "refId": "B"},
+        {"expr": "100 * DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"2\"} / (DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"2\"} + DCGM_FI_DEV_FB_FREE{job=\"dcgm-exporter\",gpu=\"2\"})", "legendFormat": "GPU 2", "refId": "C"},
+        {"expr": "100 * DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"3\"} / (DCGM_FI_DEV_FB_USED{job=\"dcgm-exporter\",gpu=\"3\"} + DCGM_FI_DEV_FB_FREE{job=\"dcgm-exporter\",gpu=\"3\"})", "legendFormat": "GPU 3", "refId": "D"}
+      ],
+      "title": "GPU별 VRAM 사용률",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "continuous-GrYlRd"}, "max": 100, "min": 0, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 75}, {"color": "red", "value": 85}]}, "unit": "celsius"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 6, "x": 12, "y": 32},
+      "id": 17,
+      "options": {"displayMode": "lcd", "maxVizHeight": 300, "minVizHeight": 10, "minVizWidth": 0, "namePlacement": "auto", "orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "showUnfilled": true, "sizing": "auto", "text": {}},
+      "targets": [
+        {"expr": "DCGM_FI_DEV_GPU_TEMP{job=\"dcgm-exporter\",gpu=\"0\"}", "legendFormat": "GPU 0", "refId": "A"},
+        {"expr": "DCGM_FI_DEV_GPU_TEMP{job=\"dcgm-exporter\",gpu=\"1\"}", "legendFormat": "GPU 1", "refId": "B"},
+        {"expr": "DCGM_FI_DEV_GPU_TEMP{job=\"dcgm-exporter\",gpu=\"2\"}", "legendFormat": "GPU 2", "refId": "C"},
+        {"expr": "DCGM_FI_DEV_GPU_TEMP{job=\"dcgm-exporter\",gpu=\"3\"}", "legendFormat": "GPU 3", "refId": "D"}
+      ],
+      "title": "GPU별 온도",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"color": {"mode": "continuous-GrYlRd"}, "min": 0, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 250}, {"color": "red", "value": 320}]}, "unit": "watt"}, "overrides": []},
+      "gridPos": {"h": 8, "w": 6, "x": 18, "y": 32},
+      "id": 18,
+      "options": {"displayMode": "gradient", "maxVizHeight": 300, "minVizHeight": 10, "minVizWidth": 0, "namePlacement": "auto", "orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "showUnfilled": true, "sizing": "auto", "text": {}},
+      "targets": [
+        {"expr": "DCGM_FI_DEV_POWER_USAGE{job=\"dcgm-exporter\",gpu=\"0\"}", "legendFormat": "GPU 0", "refId": "A"},
+        {"expr": "DCGM_FI_DEV_POWER_USAGE{job=\"dcgm-exporter\",gpu=\"1\"}", "legendFormat": "GPU 1", "refId": "B"},
+        {"expr": "DCGM_FI_DEV_POWER_USAGE{job=\"dcgm-exporter\",gpu=\"2\"}", "legendFormat": "GPU 2", "refId": "C"},
+        {"expr": "DCGM_FI_DEV_POWER_USAGE{job=\"dcgm-exporter\",gpu=\"3\"}", "legendFormat": "GPU 3", "refId": "D"}
+      ],
+      "title": "GPU별 전력 사용량",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "DCGM이 XID 오류 코드를 내보내면 표시하고, 오류 시계열이 없지만 GPU 수집이 정상이면 0으로 표시한다.",
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 1}]}, "unit": "short"}, "overrides": []},
+      "gridPos": {"h": 6, "w": 24, "x": 0, "y": 40},
+      "id": 19,
+      "options": {"cellHeight": "sm", "showHeader": true},
+      "targets": [{"expr": "DCGM_FI_DEV_XID_ERRORS{job=\"dcgm-exporter\",gpu=~\"0|1|2|3\"} or (0 * DCGM_FI_PROF_GR_ENGINE_ACTIVE{job=\"dcgm-exporter\",gpu=~\"0|1|2|3\"})", "format": "table", "instant": true, "legendFormat": "GPU {{gpu}} / {{UUID}}", "refId": "A"}],
+      "transformations": [{"id": "sortBy", "options": {"fields": {}, "sort": [{"field": "gpu", "desc": false}]}}],
+      "title": "GPU 최근 XID 오류 코드",
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 46},
+      "id": 20,
+      "panels": [],
+      "title": "수집기 / 핵심 스택 / OS·하드웨어 로그",
+      "type": "row"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "-1은 미수집, 0은 비정상, 1은 정상이다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [{"options": {"-1": {"color": "gray", "text": "미수집"}, "0": {"color": "red", "text": "비정상"}, "1": {"color": "green", "text": "정상"}}, "type": "value"}],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "gray", "value": null}, {"color": "red", "value": 0}, {"color": "green", "value": 1}]}
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 8, "w": 7, "x": 0, "y": 47},
+      "id": 21,
+      "options": {"colorMode": "background", "graphMode": "none", "justifyMode": "auto", "orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "name_and_value", "wideLayout": true},
+      "targets": [
+        {"expr": "max(up{job=\"cadvisor\"}) or vector(-1)", "instant": true, "legendFormat": "cAdvisor", "refId": "A"},
+        {"expr": "max(up{job=\"dcgm-exporter\"}) or vector(-1)", "instant": true, "legendFormat": "DCGM", "refId": "B"},
+        {"expr": "max(up{job=\"prometheus\"}) or vector(-1)", "instant": true, "legendFormat": "Prometheus", "refId": "C"},
+        {"expr": "max(up{job=\"loki\"}) or vector(-1)", "instant": true, "legendFormat": "Loki", "refId": "D"},
+        {"expr": "max(up{job=\"alloy\"}) or vector(-1)", "instant": true, "legendFormat": "Alloy", "refId": "E"}
+      ],
+      "title": "수집기 상태",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "description": "관측 스택은 왼쪽 수집기 상태에서 확인하고, 여기서는 Common과 Langfuse의 필수 Compose 서비스만 묶어 확인한다. 필수 서비스가 모두 존재하고 90초 이내 관측되면 정상이다.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {"mode": "thresholds"},
+          "mappings": [{"options": {"-1": {"color": "gray", "text": "미수집"}, "0": {"color": "red", "text": "비정상"}, "1": {"color": "green", "text": "정상"}}, "type": "value"}],
+          "thresholds": {"mode": "absolute", "steps": [{"color": "gray", "value": null}, {"color": "red", "value": 0}, {"color": "green", "value": 1}]}
+        },
+        "overrides": []
+      },
+      "gridPos": {"h": 8, "w": 17, "x": 7, "y": 47},
+      "id": 22,
+      "options": {"colorMode": "background", "graphMode": "none", "justifyMode": "auto", "orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "name_and_value", "wideLayout": true},
+      "targets": [
+        {"expr": "((count(count by (container_label_com_docker_compose_service) (container_last_seen{job=\"cadvisor\",container_label_com_docker_compose_project=~\"(sc-)?common-infra\",container_label_com_docker_compose_service=~\"postgres|rustfs|keycloak\"})) >= bool 3) * ((time() - min(container_last_seen{job=\"cadvisor\",container_label_com_docker_compose_project=~\"(sc-)?common-infra\",container_label_com_docker_compose_service=~\"postgres|rustfs|keycloak\"})) < bool 90)) or vector(-1)", "instant": true, "legendFormat": "Common", "refId": "A"},
+        {"expr": "((count(count by (container_label_com_docker_compose_service) (container_last_seen{job=\"cadvisor\",container_label_com_docker_compose_project=\"sc-langfuse\",container_label_com_docker_compose_service=~\"langfuse-web|langfuse-worker|langfuse-pg|langfuse-redis|langfuse-ch|langfuse-minio\"})) >= bool 6) * ((time() - min(container_last_seen{job=\"cadvisor\",container_label_com_docker_compose_project=\"sc-langfuse\",container_label_com_docker_compose_service=~\"langfuse-web|langfuse-worker|langfuse-pg|langfuse-redis|langfuse-ch|langfuse-minio\"})) < bool 90)) or vector(-1)", "instant": true, "legendFormat": "Langfuse", "refId": "B"}
+      ],
+      "title": "핵심 Compose 상태",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "loki", "uid": "loki"},
+      "description": "Alloy가 호스트의 영구 systemd 저널에서 수집한 핵심 OS 데몬 오류와 OOM·GPU·PCIe·ECC·NVMe·파일시스템·온도·watchdog 하드웨어 이벤트를 표시한다. 사용자 서비스와 Docker stdout/stderr는 제외한다.",
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 10, "w": 24, "x": 0, "y": 55},
+      "id": 23,
+      "options": {"dedupStrategy": "none", "enableInfiniteScrolling": false, "enableLogDetails": true, "prettifyLogMessage": false, "showCommonLabels": false, "showLabels": false, "showTime": true, "sortOrder": "Descending", "wrapLogMessage": true},
+      "targets": [
+        {"datasource": {"type": "loki", "uid": "loki"}, "editorMode": "code", "expr": "{job=\"systemd-journal\",level=~\"emerg|alert|crit|error\",syslog_identifier=~\"kernel|systemd-udevd|systemd-networkd|NetworkManager|dockerd|containerd|auditd\"} !~ \"(?i)(NVRM|Xid|NVLink|PCIe|EDAC|MCE|machine check|hardware error|GPU has fallen off|GPU reset|ACPI.*error|thermal|overheat|out of memory: killed process|memory failure|I/O error|input/output error|blk_update_request|NVMe|EXT4-fs error|XFS.*error|BTRFS.*error|segfault|watchdog)\" | line_format `[OS] {{.level}} {{.unit}} {{.syslog_identifier}} : {{ __line__ }}`", "queryType": "range", "refId": "A"},
+        {"datasource": {"type": "loki", "uid": "loki"}, "editorMode": "code", "expr": "{job=\"systemd-journal\",syslog_identifier=~\"kernel|systemd-udevd|smartd|nvidia-persistenced\"} |~ \"(?i)(NVRM|Xid|NVLink|PCIe|EDAC|MCE|machine check|hardware error|GPU has fallen off|GPU reset|ACPI.*error|thermal|overheat|out of memory: killed process|memory failure|I/O error|input/output error|blk_update_request|NVMe|EXT4-fs error|XFS.*error|BTRFS.*error|segfault|watchdog)\" | line_format `[HW] {{.level}} {{.unit}} {{.syslog_identifier}} : {{ __line__ }}`", "queryType": "range", "refId": "B"}
+      ],
+      "title": "OS 핵심 오류 / 하드웨어 이벤트",
+      "type": "logs"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "tags": ["smartcity", "system", "hardware", "gpu", "dcgm", "llm-host"],
+  "templating": {"list": []},
+  "time": {"from": "now-1h", "to": "now"},
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "System Dashboard",
+  "uid": "smartcity-system-dashboard-260721",
+  "version": 1,
+  "weekStart": ""
+}

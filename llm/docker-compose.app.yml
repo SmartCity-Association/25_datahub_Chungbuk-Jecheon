@@ -1,0 +1,450 @@
+name: app
+
+services:
+  gateway:
+    build: ./gateway
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Seoul
+    ports:
+      - "${GATEWAY_PORT:-80}:80"
+    depends_on:
+      chatbot:
+        condition: service_started
+      chat-api:
+        condition: service_healthy
+      admin-api:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    networks:
+      - tenant-net
+
+  chatbot:
+    build:
+      context: ./frontend
+      dockerfile: apps/chatbot/Dockerfile
+      args:
+        NEXT_PUBLIC_TENANT_NAME: ${TENANT_NAME:-}
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Seoul
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-}
+      CHAT_API_URL: ${CHAT_API_URL:-http://chat-api:8001}
+      PORT: 3000
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "${CHATBOT_UI_PORT:-3000}:3000"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks:
+      - tenant-net
+
+  admin-fe:
+    build:
+      context: ./frontend
+      dockerfile: apps/admin/Dockerfile
+      args:
+        ADMIN_API_INTERNAL_URL: ${ADMIN_UI_API_INTERNAL_URL:-http://admin-api:8003}
+        ADMIN_API_DEV_URL: ${ADMIN_UI_API_INTERNAL_URL:-http://admin-api:8003}
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-/api/admin}
+        NEXT_PUBLIC_AUTH_ENABLED: ${ADMIN_UI_AUTH_ENABLED:-true}
+        NEXT_PUBLIC_TENANT_NAME: ${TENANT_NAME:-}
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Seoul
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-/api/admin}
+      NEXT_PUBLIC_AUTH_ENABLED: ${ADMIN_UI_AUTH_ENABLED:-true}
+      ADMIN_API_INTERNAL_URL: ${ADMIN_UI_API_INTERNAL_URL:-http://admin-api:8003}
+      ADMIN_API_DEV_URL: ${ADMIN_UI_API_INTERNAL_URL:-http://admin-api:8003}
+      # 관리자 채팅 BFF(app/api/chat/*)가 프록시할 chat-api 주소. 없으면 BFF가 500을 반환한다.
+      CHAT_API_URL: ${CHAT_API_URL:-http://chat-api:8001}
+      PORT: 3000
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "${ADMIN_UI_PORT:-3001}:3000"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks:
+      - tenant-net
+
+  chat-api:
+    image: ${CHAT_API_IMAGE:-smartcity/chat-api:local}
+    build:
+      context: ./backend
+      dockerfile: chat-api/Dockerfile
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Seoul
+      TENANT_ID: ${TENANT_ID:-chungbuk-do}
+      TENANT_NAME: ${TENANT_NAME:-충청북도}
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-llm_rag}
+      POSTGRES_USER: ${POSTGRES_USER:-llm_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
+      CELERY_BROKER_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/1
+      CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/2
+      RAG_QUEUE_NAME: ${RAG_QUEUE_NAME:-rag.chungbuk-do}
+      INGEST_QUEUE_NAME: ${INGEST_QUEUE_NAME:-ingest.chungbuk-do}
+      CHAT_UPLOAD_DIR: ${CHAT_UPLOAD_DIR:-/tmp/uploads}
+      CHAT_UPLOAD_MAX_FILES: ${CHAT_UPLOAD_MAX_FILES:-5}
+      CHAT_UPLOAD_MAX_FILE_SIZE_MB: ${CHAT_UPLOAD_MAX_FILE_SIZE_MB:-30}
+      CHAT_UPLOAD_MAX_TOTAL_SIZE_MB: ${CHAT_UPLOAD_MAX_TOTAL_SIZE_MB:-100}
+      RAG_QUERY_API_KEYS: ${RAG_QUERY_API_KEYS:-}
+      PORTAL_ADMIN_VERIFY_URL: ${PORTAL_ADMIN_VERIFY_URL:-}
+      AUTH_ENABLED: ${CHAT_API_AUTH_ENABLED:-true}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      DEBUG: ${CHAT_API_DEBUG:-false}
+      SWAGGER_UI_ENABLED: ${CHAT_API_SWAGGER_UI_ENABLED:-true}
+      ROOT_PATH: ${CHAT_API_ROOT_PATH:-/api/chat}
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-${LANGFUSE_HOST:-http://langfuse-web:3000}}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-${LANGFUSE_BASE_URL:-http://langfuse-web:3000}}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      OBJECT_STORAGE_URL: ${OBJECT_STORAGE_URL:-http://rustfs:9000}
+      OBJECT_STORAGE_KEY: ${RUSTFS_ACCESS_KEY:?Set RUSTFS_ACCESS_KEY}
+      OBJECT_STORAGE_SECRET: ${RUSTFS_SECRET_KEY:?Set RUSTFS_SECRET_KEY}
+      OBJECT_STORAGE_REGION: ${OBJECT_STORAGE_REGION:-us-east-1}
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-ingest-documents}
+      OBJECT_STORAGE_PREFIX: ${OBJECT_STORAGE_PREFIX:-}
+      MODEL_STATUS_PATH: ${MODEL_STATUS_PATH:-/app/infra/modelops/model-status.json}
+      MODEL_STATUS_SOURCE: ${MODEL_STATUS_SOURCE:-file}
+      MODEL_STATUS_MLFLOW_URI: ${MODEL_STATUS_MLFLOW_URI:-}
+      MODEL_STATUS_MODEL_NAME: ${MODEL_STATUS_MODEL_NAME:-llm-model}
+      MODEL_STATUS_LLM_HEALTH_URL: ${MODEL_STATUS_LLM_HEALTH_URL:-}
+      MODEL_STATUS_MLFLOW_USERNAME: ${MODEL_STATUS_MLFLOW_USERNAME:-}
+      MODEL_STATUS_MLFLOW_PASSWORD: ${MODEL_STATUS_MLFLOW_PASSWORD:-}
+      MODEL_STATUS_MLFLOW_TOKEN: ${MODEL_STATUS_MLFLOW_TOKEN:-}
+      MODEL_STATUS_LLM_API_KEY: ${MODEL_STATUS_LLM_API_KEY:-}
+      MODEL_STATUS_POLL_INTERVAL: ${MODEL_STATUS_POLL_INTERVAL:-3}
+      MODEL_STATUS_REQUEST_TIMEOUT: ${MODEL_STATUS_REQUEST_TIMEOUT:-2}
+      MODEL_STATUS_HEARTBEAT_TTL: ${MODEL_STATUS_HEARTBEAT_TTL:-60}
+      MODEL_STATUS_CACHE_TTL: ${MODEL_STATUS_CACHE_TTL:-10}
+      DAYS_COUNT: ${DAYS_COUNT:-1}
+      LIMIT_VALUE: ${LIMIT_VALUE:-1000000}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    volumes:
+      - ingest-uploads:/tmp/uploads
+      - ./infra/modelops:/app/infra/modelops:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+    networks:
+      - common-net
+      - tenant-net
+
+  admin-api:
+    build:
+      context: ./backend
+      dockerfile: admin-api/Dockerfile
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Seoul
+      TENANT_ID: ${TENANT_ID:-chungbuk-do}
+      TENANT_NAME: ${TENANT_NAME:-충청북도}
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-llm_rag}
+      POSTGRES_USER: ${POSTGRES_USER:-llm_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
+      CELERY_BROKER_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/1
+      CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/2
+      INGEST_QUEUE_NAME: ${INGEST_QUEUE_NAME:-ingest.chungbuk-do}
+      QDRANT_HOST: qdrant
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-rag_chunks}
+      DEBUG: ${ADMIN_API_DEBUG:-false}
+      ROOT_PATH: ${ADMIN_API_ROOT_PATH:-/api/admin}
+      AUTH_ENABLED: ${ADMIN_API_AUTH_ENABLED:-true}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ADMIN_CHAT_ACCESS_TOKEN_EXPIRE_MINUTES: ${ADMIN_CHAT_ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      ADMIN_CHAT_REFRESH_TOKEN_YEARS: ${ADMIN_CHAT_REFRESH_TOKEN_YEARS:-99}
+      ADMIN_CHAT_REFRESH_COOKIE_NAME: ${ADMIN_CHAT_REFRESH_COOKIE_NAME:-admin_chat_refresh}
+      ADMIN_CHAT_SUPER_ADMIN_ID: ${ADMIN_CHAT_SUPER_ADMIN_ID:-cb_admin}
+      # An explicitly empty production issuer must stay empty until portal provisioning.
+      SSO_ISSUER_URL: ${ADMIN_API_SSO_ISSUER_URL:-}
+      SSO_CLIENT_ID: ${SSO_CLIENT_ID:-}
+      SSO_CLIENT_SECRET: ${SSO_CLIENT_SECRET:-}
+      SSO_AUDIENCE: ${SSO_AUDIENCE:-}
+      SSO_ORGANIZATION_CODES: ${SSO_ORGANIZATION_CODES:-chungbuk}
+      AUTH_OIDC_REDIRECT_URI: ${ADMIN_API_AUTH_OIDC_REDIRECT_URI:-http://localhost/api/admin/auth/callback}
+      AUTH_FRONTEND_REDIRECT_URL: ${ADMIN_API_AUTH_FRONTEND_REDIRECT_URL:-http://localhost:3001/dashboard}
+      OBJECT_STORAGE_URL: ${OBJECT_STORAGE_URL:-http://rustfs:9000}
+      OBJECT_STORAGE_PUBLIC_URL: ${OBJECT_STORAGE_PUBLIC_URL:-http://localhost:9000}
+      OBJECT_STORAGE_KEY: ${RUSTFS_ACCESS_KEY:-${RUSTFS_ROOT_USER:?Set RUSTFS_ROOT_USER}}
+      OBJECT_STORAGE_SECRET: ${RUSTFS_SECRET_KEY:-${RUSTFS_ROOT_PASSWORD:?Set RUSTFS_ROOT_PASSWORD}}
+      OBJECT_STORAGE_REGION: ${OBJECT_STORAGE_REGION:-us-east-1}
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-ingest-documents}
+      OBJECT_STORAGE_PREFIX: ${OBJECT_STORAGE_PREFIX:-}
+      DATAMART_HOST: ${DATAMART_HOST:-}
+      DATAMART_PORT: ${DATAMART_PORT:-5432}
+      DATAMART_USER: ${DATAMART_USER:-}
+      DATAMART_PASSWORD: ${DATAMART_PASSWORD:-}
+      DATAMART_DATABASE: ${DATAMART_DATABASE:-}
+      DATAMART_SCHEMA: ${DATAMART_SCHEMA:-public}
+      DATAMART_SSLMODE: ${DATAMART_SSLMODE:-require}
+      DAYS_COUNT: ${DAYS_COUNT:-1}
+      LIMIT_VALUE: ${LIMIT_VALUE:-1000000}
+      LANGFUSE_PROMPTS_URL: ${LANGFUSE_PROMPTS_URL:-}
+      LANGFUSE_TRACES_URL: ${LANGFUSE_TRACES_URL:-}
+      LANGFUSE_DATASETS_URL: ${LANGFUSE_DATASETS_URL:-}
+      LANGFUSE_EVALUATIONS_URL: ${LANGFUSE_EVALUATIONS_URL:-}
+      GRAFANA_SERVICE_DASHBOARD_URL: ${GRAFANA_SERVICE_DASHBOARD_URL:-}
+      GRAFANA_INFRA_DASHBOARD_URL: ${GRAFANA_INFRA_DASHBOARD_URL:-}
+      GRAFANA_LLM_DASHBOARD_URL: ${GRAFANA_LLM_DASHBOARD_URL:-}
+      GRAFANA_USER_KPI_DASHBOARD_URL: ${GRAFANA_USER_KPI_DASHBOARD_URL:-}
+      MLFLOW_MODELS_URL: ${MLFLOW_MODELS_URL:-}
+    volumes:
+      - ingest-uploads:/tmp/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+    networks:
+      - common-net
+      - tenant-net
+
+  rag-worker:
+    build:
+      context: ./backend
+      dockerfile: rag-worker/Dockerfile
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      SMARTCITY_PROMPT_DIR: /run/smartcity/prompts
+      TZ: Asia/Seoul
+      CELERY_BROKER_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/1
+      CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/2
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-llm_rag}
+      POSTGRES_USER: ${POSTGRES_USER:-llm_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      NL2SQL_DATABASE_URL: "${NL2SQL_DATABASE_URL:-}"
+      NL2SQL_SCHEMA: ${NL2SQL_SCHEMA:-nl2sql}
+      NL2SQL_CANDIDATE_LIMIT: ${NL2SQL_CANDIDATE_LIMIT:-100}
+      NL2SQL_RESULT_LIMIT: ${NL2SQL_RESULT_LIMIT:-500}
+      NL2SQL_STATEMENT_TIMEOUT_MS: ${NL2SQL_STATEMENT_TIMEOUT_MS:-3000}
+      NL2SQL_JOIN_ENABLED: "${NL2SQL_JOIN_ENABLED:-true}"
+      NL2SQL_FOLLOW_UP_MAX_CHARS: ${NL2SQL_FOLLOW_UP_MAX_CHARS:-160}
+      # External datamart for datasets registered as data_source_type='datamart'.
+      DATAMART_HOST: ${DATAMART_HOST:-}
+      DATAMART_PORT: ${DATAMART_PORT:-5432}
+      DATAMART_USER: ${DATAMART_USER:-}
+      DATAMART_PASSWORD: ${DATAMART_PASSWORD:-}
+      DATAMART_DATABASE: ${DATAMART_DATABASE:-}
+      DATAMART_SCHEMA: ${DATAMART_SCHEMA:-public}
+      DATAMART_SSLMODE: ${DATAMART_SSLMODE:-require}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
+      RAG_QUEUE_NAME: ${RAG_QUEUE_NAME:-rag.chungbuk-do}
+      QDRANT_HOST: qdrant
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_LLM_BASE_URL: ${OPENAI_LLM_BASE_URL:-http://host.docker.internal:8110/v1}
+      OPENAI_EMBED_BASE_URL: ${OPENAI_EMBED_BASE_URL:-http://host.docker.internal:8130/v1}
+      OPENAI_EMBED_MODEL: ${OPENAI_EMBED_MODEL:-embedding-model}
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-llm-model}
+      OPENAI_CHAT_TEMPERATURE: ${OPENAI_CHAT_TEMPERATURE:-0}
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-rag_chunks}
+      EMBED_DIM: ${EMBED_DIM:-1024}
+      RETRIEVAL_MODE: ${RETRIEVAL_MODE:-hybrid}
+      SPARSE_PROVIDER: ${SPARSE_PROVIDER:-bm25}
+      SPARSE_MODEL: ${SPARSE_MODEL:-Qdrant/bm25}
+      RRF_K: ${RRF_K:-60}
+      RRF_DENSE_WEIGHT: ${RRF_DENSE_WEIGHT:-0.4}
+      RRF_SPARSE_WEIGHT: ${RRF_SPARSE_WEIGHT:-0.6}
+      HYBRID_PREFETCH_LIMIT: ${HYBRID_PREFETCH_LIMIT:-20}
+      TENANT_ID: ${TENANT_ID:-chungbuk-do}
+      PROMPT_VERSION: ${PROMPT_VERSION:-chungbuk-do-v1}
+      RAG_WORKFLOW_VERSION: ${RAG_WORKFLOW_VERSION:-agentic-rag-v1}
+      RERANKER_URL: ${RERANKER_URL:-http://host.docker.internal:8140}
+      RERANKER_MODEL: ${RERANKER_MODEL:-reranker-model}
+      RERANK_PROVIDER: ${RERANK_PROVIDER:-local}
+      SGUARD_ENABLED: ${SGUARD_ENABLED:-false}
+      SGUARD_BASE_URL: ${SGUARD_BASE_URL:-http://host.docker.internal:8150/v1}
+      SGUARD_MODEL: ${SGUARD_MODEL:-jailbreak-model}
+      SGUARD_TIMEOUT: ${SGUARD_TIMEOUT:-10}
+      SGUARD_UNSAFE_THRESHOLD: ${SGUARD_UNSAFE_THRESHOLD:-0.6}
+      SGUARD_FAIL_OPEN: ${SGUARD_FAIL_OPEN:-true}
+      PII_FILTER_ENABLED: ${PII_FILTER_ENABLED:-true}
+      RELEVANCE_THRESHOLD: ${RELEVANCE_THRESHOLD:-0.3}
+      HALLUCINATION_THRESHOLD: ${HALLUCINATION_THRESHOLD:-0.5}
+      REWRITE_MAX: ${REWRITE_MAX:-1}
+      REGENERATE_MAX: ${REGENERATE_MAX:-1}
+      REDIS_DB_CHECKPOINT: ${REDIS_DB_CHECKPOINT:-3}
+      CHECKPOINT_TTL_SEC: ${CHECKPOINT_TTL_SEC:-86400}
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-${LANGFUSE_HOST:-http://langfuse-web:3000}}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-${LANGFUSE_BASE_URL:-http://langfuse-web:3000}}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      PROMPT_PROVIDER: ${PROMPT_PROVIDER:-auto}
+      LANGFUSE_PROMPT_ENABLED: ${LANGFUSE_PROMPT_ENABLED:-true}
+      LANGFUSE_PROMPT_LABEL: ${LANGFUSE_PROMPT_LABEL:-production}
+      LANGFUSE_PROMPT_PREFIX: ${LANGFUSE_PROMPT_PREFIX:-rag}
+      LANGFUSE_PROMPT_CACHE_TTL_SEC: ${LANGFUSE_PROMPT_CACHE_TTL_SEC:-300}
+      LANGFUSE_PROMPT_MAX_RETRIES: ${LANGFUSE_PROMPT_MAX_RETRIES:-2}
+      LANGFUSE_PROMPT_FETCH_TIMEOUT_SEC: ${LANGFUSE_PROMPT_FETCH_TIMEOUT_SEC:-10}
+      LANGFUSE_PROMPT_FALLBACK_ENABLED: ${LANGFUSE_PROMPT_FALLBACK_ENABLED:-true}
+      LANGFUSE_PROMPT_PREFETCH_ENABLED: ${LANGFUSE_PROMPT_PREFETCH_ENABLED:-true}
+    volumes:
+      - type: bind
+        source: ${SMARTCITY_PROMPT_HOST_DIR:-/etc/smartcity/prompts}
+        target: /run/smartcity/prompts
+        read_only: true
+        bind:
+          create_host_path: false
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+    networks:
+      - common-net
+      - tenant-net
+
+  ingest-worker:
+    build:
+      context: ./backend
+      dockerfile: ingest-worker/Dockerfile
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      SMARTCITY_PROMPT_DIR: /run/smartcity/prompts
+      TZ: Asia/Seoul
+      TENANT_ID: ${TENANT_ID:-chungbuk-do}
+      TENANT_NAME: ${TENANT_NAME:-충청북도}
+      CELERY_BROKER_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/1
+      CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/2
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-llm_rag}
+      POSTGRES_USER: ${POSTGRES_USER:-llm_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
+      INGEST_QUEUE_NAME: ${INGEST_QUEUE_NAME:-ingest.chungbuk-do}
+      QDRANT_HOST: qdrant
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-rag_chunks}
+      EMBED_DIM: ${EMBED_DIM:-1024}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_LLM_BASE_URL: ${OPENAI_LLM_BASE_URL:-http://host.docker.internal:8110/v1}
+      OPENAI_EMBED_BASE_URL: ${OPENAI_EMBED_BASE_URL:-http://host.docker.internal:8130/v1}
+      OPENAI_EMBED_MODEL: ${OPENAI_EMBED_MODEL:-embedding-model}
+      OBJECT_STORAGE_URL: ${OBJECT_STORAGE_URL:-http://rustfs:9000}
+      OBJECT_STORAGE_KEY: ${RUSTFS_ACCESS_KEY:-${RUSTFS_ROOT_USER:?Set RUSTFS_ROOT_USER}}
+      OBJECT_STORAGE_SECRET: ${RUSTFS_SECRET_KEY:-${RUSTFS_ROOT_PASSWORD:?Set RUSTFS_ROOT_PASSWORD}}
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-ingest-documents}
+      OBJECT_STORAGE_PREFIX: ${OBJECT_STORAGE_PREFIX:-}
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-${LANGFUSE_HOST:-http://langfuse-web:3000}}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-${LANGFUSE_BASE_URL:-http://langfuse-web:3000}}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+    volumes:
+      - type: bind
+        source: ${SMARTCITY_PROMPT_HOST_DIR:-/etc/smartcity/prompts}
+        target: /run/smartcity/prompts
+        read_only: true
+        bind:
+          create_host_path: false
+      - ingest-uploads:/tmp/uploads
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          # Docling의 문서·표 인식 모델을 위한 메모리 한도입니다.
+          memory: 8G
+    networks:
+      - common-net
+      - tenant-net
+
+  flower:
+    image: mher/flower:2.0
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Seoul
+    command: >
+      celery
+        --broker=redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/1
+        flower
+        --port=5565
+        --broker_api=redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/1
+    ports:
+      - "${FLOWER_PORT:-5565}:5565"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    networks:
+      - tenant-net
+
+volumes:
+  ingest-uploads:
+
+networks:
+  common-net:
+    external: true
+    name: ${COMMON_NETWORK_NAME:-sc-common-net}
+  tenant-net:
+    external: true
+    name: ${TENANT_NETWORK_NAME:-sc-chungbuk-net}

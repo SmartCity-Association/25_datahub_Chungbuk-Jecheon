@@ -1,0 +1,107 @@
+name: common-infra
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Seoul
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-llm_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ${COMMON_DATA_ROOT:-./infra/data/common}/postgres/data:/var/lib/postgresql/data
+      - ./infra/data/postgres/init:/docker-entrypoint-initdb.d:ro
+    command: >
+      postgres
+        -c max_connections=300
+        -c shared_buffers=256MB
+        -c effective_cache_size=512MB
+        -c work_mem=4MB
+        -c maintenance_work_mem=64MB
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-llm_user} -d ${POSTGRES_DB:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    networks:
+      - common-net
+
+  postgres-init:
+    image: postgres:16-alpine
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Seoul
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER:-llm_user}
+      APP_POSTGRES_DATABASES: ${APP_POSTGRES_DATABASES:-sc_chungbuk_db,sc_jecheon_db}
+      APP_POSTGRES_OWNER: ${APP_POSTGRES_OWNER:-llm_user}
+    volumes:
+      - ./infra/data/postgres/bootstrap:/bootstrap:ro
+    entrypoint:
+      - sh
+      - -lc
+      - |
+        sh /bootstrap/02_app_databases.sh
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "2"
+    networks:
+      - common-net
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    restart: unless-stopped
+    user: "${RUSTFS_CONTAINER_USER:-0:0}"
+    command: server /data --console-address ":9001"
+    ports:
+      - "${RUSTFS_PORT:-9000}:9000"
+      - "${RUSTFS_CONSOLE_PORT:-9001}:9001"
+    environment:
+      TZ: Asia/Seoul
+      RUSTFS_ROOT_USER: ${RUSTFS_ROOT_USER:?Set RUSTFS_ROOT_USER}
+      RUSTFS_ROOT_PASSWORD: ${RUSTFS_ROOT_PASSWORD:?Set RUSTFS_ROOT_PASSWORD}
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:?Set RUSTFS_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:?Set RUSTFS_SECRET_KEY}
+      RUSTFS_ALLOW_INSECURE_DEFAULT_CREDENTIALS: ${RUSTFS_ALLOW_INSECURE_DEFAULT_CREDENTIALS:-false}
+    volumes:
+      - ${COMMON_DATA_ROOT:-./infra/data/common}/rustfs:/data
+      - ${COMMON_DATA_ROOT:-./infra/data/common}/rustfs-logs:/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    networks:
+      - common-net
+
+networks:
+  common-net:
+    external: true
+    name: ${COMMON_NETWORK_NAME:-sc-common-net}

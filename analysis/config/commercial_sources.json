@@ -1,0 +1,79 @@
+{
+  "commercial_card_etl_01": {
+    "file": "../sql/commercial/sources/commercial_card_etl_01.sql"
+  },
+  "commercial_public_data_01": {
+    "file": "../sql/commercial/sources/commercial_public_data_01.sql"
+  },
+  "commercial_public_data_02": {
+    "file": "../sql/commercial/sources/commercial_public_data_02.sql"
+  },
+  "commercial_public_data_03": {
+    "file": "../sql/commercial/sources/commercial_public_data_03.sql"
+  },
+  "commercial_public_data_04": {
+    "file": "../sql/commercial/sources/commercial_public_data_04.sql"
+  },
+  "commercial_public_data_05": {
+    "file": "../sql/commercial/sources/commercial_public_data_05.sql"
+  },
+  "commercial_public_data_06": {
+    "file": "../sql/commercial/sources/commercial_public_data_06.sql"
+  },
+  "commercial_public_data_07": {
+    "file": "../sql/commercial/sources/commercial_public_data_07.sql"
+  },
+  "commercial_public_data_08": {
+    "file": "../sql/commercial/sources/commercial_public_data_08.sql"
+  },
+  "commercial_public_data_09": {
+    "file": "../sql/commercial/sources/commercial_public_data_09.sql"
+  },
+  "commercial_public_data_10": {
+    "file": "../sql/commercial/sources/commercial_public_data_10.sql"
+  },
+  "commercial_public_data_11": {
+    "file": "../sql/commercial/sources/commercial_public_data_11.sql"
+  },
+  "commercial_public_data_12": {
+    "file": "../sql/commercial/sources/commercial_public_data_12.sql"
+  },
+  "commercial_public_data_13": {
+    "file": "../sql/commercial/sources/commercial_public_data_13.sql"
+  },
+  "commercial_public_data_14": {
+    "file": "../sql/commercial/sources/commercial_public_data_14.sql"
+  },
+  "commercial_public_data_15": {
+    "file": "../sql/commercial/sources/commercial_public_data_15.sql"
+  },
+  "commercial_public_data_16": {
+    "file": "../sql/commercial/sources/commercial_public_data_16.sql"
+  },
+  "card_raw": {
+    "file": "../sql/commercial/sources/card_raw.sql",
+    "required_month_column": "std_ymd"
+  },
+  "movement_raw": {
+    "file": "../sql/commercial/sources/movement_raw.sql",
+    "required_month_column": "etl_ym"
+  },
+  "license_tn_lcl_gov_hospitals_stat": {
+    "file": "../sql/commercial/sources/license_tn_lcl_gov_hospitals_stat.sql"
+  },
+  "license_tn_lcl_gov_clinics_stat": {
+    "file": "../sql/commercial/sources/license_tn_lcl_gov_clinics_stat.sql"
+  },
+  "license_tn_lcl_gov_cprs_spts_fclt_stat": {
+    "file": "../sql/commercial/sources/license_tn_lcl_gov_cprs_spts_fclt_stat.sql"
+  },
+  "license_tn_lcl_gov_fitness_centers_stat": {
+    "file": "../sql/commercial/sources/license_tn_lcl_gov_fitness_centers_stat.sql"
+  },
+  "license_tn_lcl_gov_martial_arts_dojo_stat": {
+    "file": "../sql/commercial/sources/license_tn_lcl_gov_martial_arts_dojo_stat.sql"
+  },
+  "license_tn_lcl_gov_swimming_pools_stat": {
+    "file": "../sql/commercial/sources/license_tn_lcl_gov_swimming_pools_stat.sql"
+  }
+}

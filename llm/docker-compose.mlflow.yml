@@ -1,0 +1,79 @@
+name: mlflow
+
+services:
+  mlflow-postgres:
+    image: ${MLFLOW_POSTGRES_IMAGE:-postgres:16-alpine}
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Seoul
+      POSTGRES_DB: ${MLFLOW_POSTGRES_DB:-mlflow}
+      POSTGRES_USER: ${MLFLOW_POSTGRES_USER:-mlflow}
+      POSTGRES_PASSWORD: ${MLFLOW_POSTGRES_PASSWORD:?Set MLFLOW_POSTGRES_PASSWORD}
+    ports:
+      - "${MLFLOW_POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - ${MLFLOW_DATA_ROOT:-./infra/data/mlflow}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MLFLOW_POSTGRES_USER:-mlflow} -d ${MLFLOW_POSTGRES_DB:-mlflow}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+    networks:
+      - common-net
+
+  mlflow-server:
+    image: ${MLFLOW_IMAGE:-smartcity/mlflow:3.18.0}
+    build:
+      context: ./infra/mlflow
+      args:
+        MLFLOW_MODELS_ONLY_UI: ${MLFLOW_MODELS_ONLY_UI:-true}
+    restart: unless-stopped
+    depends_on:
+      mlflow-postgres:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Seoul
+      MLFLOW_BACKEND_STORE_URI: postgresql+psycopg2://${MLFLOW_POSTGRES_USER:-mlflow}:${MLFLOW_POSTGRES_PASSWORD:?Set MLFLOW_POSTGRES_PASSWORD}@mlflow-postgres:5432/${MLFLOW_POSTGRES_DB:-mlflow}
+      MLFLOW_ARTIFACTS_DESTINATION: ${MLFLOW_ARTIFACTS_DESTINATION:-/mlflow/artifacts}
+      # Keep MLflow's localhost/private-IP defaults and allow the Compose service name.
+      MLFLOW_SERVER_ALLOWED_HOSTS: ${MLFLOW_SERVER_ALLOWED_HOSTS:-localhost,127.0.0.1,[::1],0.0.0.0,localhost:*,127.0.0.1:*,[[]::1]:*,0.0.0.0:*,192.168.*,10.*,172.16.*,172.17.*,172.18.*,172.19.*,172.20.*,172.21.*,172.22.*,172.23.*,172.24.*,172.25.*,172.26.*,172.27.*,172.28.*,172.29.*,172.30.*,172.31.*,fc00:*,fd00:*,mlflow-server,mlflow-server:*}
+      # Browser writes (including DELETE) require the public UI origin, even on the same host.
+      MLFLOW_SERVER_CORS_ALLOWED_ORIGINS: ${MLFLOW_SERVER_CORS_ALLOWED_ORIGINS:-http://localhost:${MLFLOW_PORT:-15000}}
+    ports:
+      - "${MLFLOW_PORT:-15000}:5000"
+    volumes:
+      - ${MLFLOW_DATA_ROOT:-./infra/data/mlflow}/artifacts:${MLFLOW_ARTIFACTS_DESTINATION:-/mlflow/artifacts}
+    command:
+      - sh
+      - -lc
+      - >
+        mkdir -p "$${MLFLOW_ARTIFACTS_DESTINATION}" &&
+        mlflow server
+        --host 0.0.0.0
+        --port 5000
+        --backend-store-uri "$${MLFLOW_BACKEND_STORE_URI}"
+        --serve-artifacts
+        --artifacts-destination "$${MLFLOW_ARTIFACTS_DESTINATION}"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    networks:
+      - common-net
+
+networks:
+  common-net:
+    external: true
+    name: ${COMMON_NETWORK_NAME:-sc-common-net}

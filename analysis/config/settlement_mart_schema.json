@@ -1,0 +1,1284 @@
+{
+  "tables": [
+    {
+      "name": "tn_dong_stlmt_env_anls_rslt",
+      "logical": "행정동정주환경분석결과",
+      "pk": [
+        "crtr_ym",
+        "mois_dong_cd",
+        "scnr_id"
+      ],
+      "rows": 1071,
+      "columns": [
+        {
+          "name": "crtr_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "기준연월",
+          "domain": "연월C6",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "기준연월. 분석 기준 연월(YYYYMM, 마트 생성월). 분석 대상 자료의 관측월이 아닌 마트 생성 기준연월. 원천 STDR_YM을 유지"
+        },
+        {
+          "name": "mois_dong_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "logical": "행정안전부행정동코드",
+          "domain": "코드C10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "행정안전부행정동코드. 행정동코드(10자리, 문자열). 10자리 원천 코드를 유지. 미매핑은 NULL로 보존"
+        },
+        {
+          "name": "sigun_cd",
+          "type": "VARCHAR(5)",
+          "nullable": false,
+          "logical": "시군코드",
+          "domain": "코드C5",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군코드. 시군코드(5자리). 청주시 43110인 시군 코드. 구 단위 시군구코드가 아님"
+        },
+        {
+          "name": "sigun_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군명",
+          "domain": "명V40",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군명. 시군명"
+        },
+        {
+          "name": "emd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "읍면동명",
+          "domain": "명V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동명. 읍면동명"
+        },
+        {
+          "name": "scnr_id",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시나리오아이디",
+          "domain": "아이디V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "시나리오아이디. 시나리오 ID(industry/childcare/senior/rural/vitality/balanced=AHP 테마, equal=동일가중)"
+        },
+        {
+          "name": "scnr_nm",
+          "type": "VARCHAR(300)",
+          "nullable": false,
+          "logical": "시나리오명",
+          "domain": "명V300",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시나리오명. 시나리오(테마) 표시명"
+        },
+        {
+          "name": "scnr_se_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "logical": "시나리오구분코드",
+          "domain": "코드V10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "시나리오구분코드. AHP=정책 테마 가중치, EQUAL=국토연구원 동일가중"
+        },
+        {
+          "name": "ppltn_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "인구부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "인구부문가중치수치. 인구 부문 가중치(0~10)"
+        },
+        {
+          "name": "ecnm_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "경제부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "경제부문가중치수치. 경제 부문 가중치(0~10)"
+        },
+        {
+          "name": "hous_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "주거부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "주거부문가중치수치. 주거 부문 가중치(0~10)"
+        },
+        {
+          "name": "land_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "토지부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "토지부문가중치수치. 토지 부문 가중치(0~10)"
+        },
+        {
+          "name": "trfc_infra_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "교통인프라부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "교통인프라부문가중치수치. 교통 인프라 부문 가중치(0~10)"
+        },
+        {
+          "name": "edu_infra_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "교육인프라부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "교육인프라부문가중치수치. 교육 인프라 부문 가중치(0~10)"
+        },
+        {
+          "name": "pbhlth_mdlcr_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "보건의료부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "보건의료부문가중치수치. 보건·의료 부문 가중치(0~10)"
+        },
+        {
+          "name": "nature_hlth_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "자연건강부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "자연건강부문가중치수치. 자연·건강 부문 가중치(0~10)"
+        },
+        {
+          "name": "ppltn_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "인구부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "인구부문지수. 인구 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "ecnm_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "경제부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "경제부문지수. 경제 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "hous_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "주거부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "주거부문지수. 주거 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "land_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "토지부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "토지부문지수. 토지 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "trfc_infra_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "교통인프라부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "교통인프라부문지수. 교통 인프라 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "edu_infra_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "교육인프라부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "교육인프라부문지수. 교육 인프라 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "pbhlth_mdlcr_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "보건의료부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "보건의료부문지수. 보건·의료 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "nature_hlth_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "자연건강부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "자연건강부문지수. 자연·건강 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "anls_excl_sect_cd_cn",
+          "type": "VARCHAR(200)",
+          "nullable": true,
+          "logical": "분석제외부문코드내용",
+          "domain": "내용V200",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "분석제외부문코드내용. 자료 없음(NaN)이라 종합지수 산출에서 제외된 부문(쉼표 구분, 없으면 NULL). 원천 쉼표 구분 코드 목록과 NULL 유지. 부문 코드값을 바꾸거나 별도 행으로 분리하지 않음"
+        },
+        {
+          "name": "snths_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": false,
+          "logical": "종합지수",
+          "domain": "율N7,2",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "종합지수. 종합지수(T점수, 부문지수 가중평균 후 평균50·SD10 재표준화)"
+        },
+        {
+          "name": "ctpv_rnk",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "시도순위",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시도순위. 충북 전체 순위(읍면동 테이블=읍면동 기준, 시군 테이블=11개 시군 기준). 충청북도 전체에서 해당 공간 단위와 시나리오에 대한 원천 순위"
+        },
+        {
+          "name": "sigun_rnk",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "시군내순위",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군내순위. 시군 내 순위(읍면동 테이블만)"
+        },
+        {
+          "name": "decile_no",
+          "type": "NUMERIC(2,0)",
+          "nullable": false,
+          "logical": "십분위번호",
+          "domain": "번호N2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "십분위번호. 10분위(1=상위 10%)"
+        }
+      ],
+      "null_counts": {
+        "anls_excl_sect_cd_cn": 560,
+        "hous_sect_idx": 504,
+        "edu_infra_sect_idx": 14
+      },
+      "periods": {
+        "crtr_ym": [
+          "202610"
+        ]
+      },
+      "source": "tb_dong_result",
+      "source_file": "90_작업이력/분석담당자/ayseok/정주 환경 분석/개발전달/mart/tb_dong_result.csv",
+      "source_sha256": "2fa329f368aca1608e94d5550f40a358cd27bf1000272c46a16048b807b33066",
+      "first_row": [
+        "202610",
+        "4377033000",
+        "43770",
+        "음성군",
+        "맹동면",
+        "balanced",
+        "정주여건 종합 균형형",
+        "AHP",
+        "10.0",
+        "10.0",
+        "10.0",
+        "1.0",
+        "10.0",
+        "10.0",
+        "10.0",
+        "10.0",
+        "61.56",
+        "80.0",
+        "61.92",
+        "55.35",
+        "54.07",
+        "56.4",
+        "54.66",
+        "71.85",
+        "",
+        "74.51",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "tn_sigun_stlmt_env_anls_rslt",
+      "logical": "시군정주환경분석결과",
+      "pk": [
+        "crtr_ym",
+        "sigun_cd",
+        "scnr_id"
+      ],
+      "rows": 77,
+      "columns": [
+        {
+          "name": "crtr_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "기준연월",
+          "domain": "연월C6",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "기준연월. 분석 기준 연월(YYYYMM, 마트 생성월). 분석 대상 자료의 관측월이 아닌 마트 생성 기준연월. 원천 STDR_YM을 유지"
+        },
+        {
+          "name": "sigun_cd",
+          "type": "VARCHAR(5)",
+          "nullable": false,
+          "logical": "시군코드",
+          "domain": "코드C5",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군코드. 시군코드(5자리). 청주시 43110인 시군 코드. 구 단위 시군구코드가 아님"
+        },
+        {
+          "name": "sigun_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군명",
+          "domain": "명V40",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군명. 시군명"
+        },
+        {
+          "name": "emd_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "읍면동수",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동수. 시군 내 분석 대상 읍면동 수"
+        },
+        {
+          "name": "scnr_id",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시나리오아이디",
+          "domain": "아이디V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "시나리오아이디. 시나리오 ID(industry/childcare/senior/rural/vitality/balanced=AHP 테마, equal=동일가중)"
+        },
+        {
+          "name": "scnr_nm",
+          "type": "VARCHAR(300)",
+          "nullable": false,
+          "logical": "시나리오명",
+          "domain": "명V300",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시나리오명. 시나리오(테마) 표시명"
+        },
+        {
+          "name": "scnr_se_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "logical": "시나리오구분코드",
+          "domain": "코드V10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "시나리오구분코드. AHP=정책 테마 가중치, EQUAL=국토연구원 동일가중"
+        },
+        {
+          "name": "ppltn_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "인구부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "인구부문가중치수치. 인구 부문 가중치(0~10)"
+        },
+        {
+          "name": "ecnm_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "경제부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "경제부문가중치수치. 경제 부문 가중치(0~10)"
+        },
+        {
+          "name": "hous_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "주거부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "주거부문가중치수치. 주거 부문 가중치(0~10)"
+        },
+        {
+          "name": "land_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "토지부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "토지부문가중치수치. 토지 부문 가중치(0~10)"
+        },
+        {
+          "name": "trfc_infra_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "교통인프라부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "교통인프라부문가중치수치. 교통 인프라 부문 가중치(0~10)"
+        },
+        {
+          "name": "edu_infra_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "교육인프라부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "교육인프라부문가중치수치. 교육 인프라 부문 가중치(0~10)"
+        },
+        {
+          "name": "pbhlth_mdlcr_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "보건의료부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "보건의료부문가중치수치. 보건·의료 부문 가중치(0~10)"
+        },
+        {
+          "name": "nature_hlth_sect_wgvl_nvl",
+          "type": "NUMERIC(4,1)",
+          "nullable": false,
+          "logical": "자연건강부문가중치수치",
+          "domain": "수N4,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "자연건강부문가중치수치. 자연·건강 부문 가중치(0~10)"
+        },
+        {
+          "name": "ppltn_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "인구부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "인구부문지수. 인구 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "ecnm_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "경제부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "경제부문지수. 경제 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "hous_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "주거부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "주거부문지수. 주거 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "land_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "토지부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "토지부문지수. 토지 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "trfc_infra_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "교통인프라부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "교통인프라부문지수. 교통 인프라 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "edu_infra_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "교육인프라부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "교육인프라부문지수. 교육 인프라 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "pbhlth_mdlcr_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "보건의료부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "보건의료부문지수. 보건·의료 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "nature_hlth_sect_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": true,
+          "logical": "자연건강부문지수",
+          "domain": "율N7,2",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "자연건강부문지수. 자연·건강 부문지수(T점수, 자료 없음이면 NULL)"
+        },
+        {
+          "name": "anls_excl_sect_cd_cn",
+          "type": "VARCHAR(200)",
+          "nullable": true,
+          "logical": "분석제외부문코드내용",
+          "domain": "내용V200",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "분석제외부문코드내용. 자료 없음(NaN)이라 종합지수 산출에서 제외된 부문(쉼표 구분, 없으면 NULL). 원천 쉼표 구분 코드 목록과 NULL 유지. 부문 코드값을 바꾸거나 별도 행으로 분리하지 않음"
+        },
+        {
+          "name": "snths_idx",
+          "type": "NUMERIC(7,2)",
+          "nullable": false,
+          "logical": "종합지수",
+          "domain": "율N7,2",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "종합지수. 종합지수(T점수, 부문지수 가중평균 후 평균50·SD10 재표준화)"
+        },
+        {
+          "name": "ctpv_rnk",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "logical": "시도순위",
+          "domain": "수N10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시도순위. 충북 전체 순위(읍면동 테이블=읍면동 기준, 시군 테이블=11개 시군 기준). 충청북도 전체에서 해당 공간 단위와 시나리오에 대한 원천 순위"
+        }
+      ],
+      "null_counts": {
+        "anls_excl_sect_cd_cn": 70,
+        "edu_infra_sect_idx": 7
+      },
+      "periods": {
+        "crtr_ym": [
+          "202610"
+        ]
+      },
+      "source": "tb_sgg_result",
+      "source_file": "90_작업이력/분석담당자/ayseok/정주 환경 분석/개발전달/mart/tb_sgg_result.csv",
+      "source_sha256": "0cf86d17e82d550c25fad4b658f1bb508a0d192a14fddf8edc9b1df1a63dfc6f",
+      "first_row": [
+        "202610",
+        "43110",
+        "청주시",
+        "43",
+        "balanced",
+        "정주여건 종합 균형형",
+        "AHP",
+        "10.0",
+        "10.0",
+        "10.0",
+        "1.0",
+        "10.0",
+        "10.0",
+        "10.0",
+        "10.0",
+        "71.96",
+        "55.08",
+        "60.37",
+        "35.15",
+        "52.07",
+        "68.57",
+        "60.66",
+        "68.29",
+        "",
+        "73.33",
+        "1"
+      ]
+    },
+    {
+      "name": "tn_stlmt_env_infra_prst",
+      "logical": "정주환경인프라현황",
+      "pk": [
+        "crtr_ym",
+        "anls_unit_se_cd",
+        "rgn_cd"
+      ],
+      "rows": 166,
+      "columns": [
+        {
+          "name": "crtr_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "기준연월",
+          "domain": "연월C6",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "기준연월. 분석 기준 연월(YYYYMM, 마트 생성월). 분석 대상 자료의 관측월이 아닌 마트 생성 기준연월. 원천 STDR_YM을 유지"
+        },
+        {
+          "name": "anls_unit_se_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "logical": "분석단위구분코드",
+          "domain": "코드V20",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "분석단위구분코드. 분석 단위(DONG=읍면동, SGG=시군, CB_DONG_AVG=충북 읍면동 평균, CB_SGG_AVG=충북 시군 평균)"
+        },
+        {
+          "name": "rgn_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "logical": "지역코드",
+          "domain": "코드V10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "지역코드. 지역코드(읍면동 10자리 / 시군 5자리 / 충북 43). CB_DONG_AVG와 CB_SGG_AVG는 모두 43. 분석단위와 함께 식별"
+        },
+        {
+          "name": "sigun_cd",
+          "type": "VARCHAR(5)",
+          "nullable": true,
+          "logical": "시군코드",
+          "domain": "코드C5",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군코드. 시군코드(5자리). 청주시 43110인 시군 코드. 구 단위 시군구코드가 아님"
+        },
+        {
+          "name": "rgn_nm",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "logical": "지역명",
+          "domain": "명V200",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "지역명. 시군명. DONG/SGG행은 소속 시군명, 충북 평균행은 충청북도라는 원천 표시지역명을 유지"
+        },
+        {
+          "name": "emd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": true,
+          "logical": "읍면동명",
+          "domain": "명V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동명. 읍면동명"
+        },
+        {
+          "name": "respop_ppltn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "상주인구수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "상주인구수. 상주(주민등록)인구(명). 단위 명. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "liveppltn_mmavg_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "생활인구월평균수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "생활인구월평균수. 생활인구(월평균)(명). 단위 명. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "infant_ppltn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "영유아인구수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "영유아인구수. 영유아(0~6세) 인구(명). 단위 명. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "youth_ppltn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "청년인구수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "청년인구수. 청년(20~39세) 인구(명). 단위 명. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "eldrly_ppltn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "고령인구수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "고령인구수. 65세 이상 인구(명). 단위 명. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "aptcpx_lcpmt_hh_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "공동주택인허가세대수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "공동주택인허가세대수. 공동주택 세대수(인허가 누적)(세대). 단위 세대. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "arch_tyrs_avg_nvl",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "건축연한평균수치",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "건축연한평균수치. 평균 건축연한(세대수 가중)(년). 단위 년. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "agfrrgn_area_rt",
+          "type": "NUMERIC(7,1)",
+          "nullable": true,
+          "logical": "농림지역면적비율",
+          "domain": "율N7,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "농림지역면적비율. 농림지역 면적비율(%). 단위 %. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "crcd_mmavg_use_amt",
+          "type": "NUMERIC(16,1)",
+          "nullable": true,
+          "logical": "신용카드월평균사용금액",
+          "domain": "금액N16,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "신용카드월평균사용금액. 카드소비액(월평균)(원). 단위 원. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "hsptl_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "병원수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "병원수. 병원 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "clin_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "의원수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "의원수. 의원 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "snwlfclt_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "노인복지시설수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "노인복지시설수. 노인복지시설 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "schl_nvl",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "학교수치",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "학교수치. 학교 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "chcarecntr_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "어린이집수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "어린이집수. 어린이집 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "kndrgtn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "유치원수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "유치원수. 유치원 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "busstop_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "버스정류장수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "버스정류장수. 버스정류장 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "bustml_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "버스터미널수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "버스터미널수. 버스터미널 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "railstn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "철도역수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "철도역수. 철도역 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "prkspc_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "주차면수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "주차면수. 주차면수(면). 단위 면. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "park_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "공원수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "공원수. 공원 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "prkar",
+          "type": "NUMERIC(19,9)",
+          "nullable": true,
+          "logical": "공원면적",
+          "domain": "면적N19,9",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "공원면적. 공원면적(㎡). 단위 ㎡. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "cprssptsfclt_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "종합체육시설수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "종합체육시설수. 종합체육시설업 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "ftnscntr_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "체력단련장수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "체력단련장수. 체력단련장업 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "swmpool_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "수영장수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "수영장수. 수영장업 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "sptsdojo_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "체육도장수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "체육도장수. 체육도장업 수(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "sptsfclt_sum_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "체육시설합계수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "체육시설합계수. 체육시설 합계(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "bzent_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "사업체수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "사업체수. 사업체 수(시군 값을 인구 비례 배분)(개). 단위 개. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "prctr_cnt",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "logical": "종사자수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "종사자수. 종사자 수(시군 값을 인구 비례 배분)(명). 단위 명. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "ppltn1kper_bzent_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "인구천명당사업체수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "인구천명당사업체수. 인구 1천명당 사업체 수(사업체 밀도)(개). 단위 개/천명. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "ppltn100per_prctr_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": true,
+          "logical": "인구백명당종사자수",
+          "domain": "수N12,1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "인구백명당종사자수. 인구 100명당 종사자 수(명). 단위 명/백명. 공간단위별 실측/평균/배분 구분과 소수 원천값 유지. 누락은 0으로 채우지 않음"
+        },
+        {
+          "name": "hous_lcpmt_hstry_absn_yn",
+          "type": "VARCHAR(1)",
+          "nullable": true,
+          "logical": "주거인허가이력부재여부",
+          "domain": "여부C1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "주거인허가이력부재여부. 주거 인허가 이력 없음(1=예, 주거 부문 산출 제외). 원천 1.0→Y, 0.0→N, 빈칸→NULL의 일대일 표기 변환"
+        },
+        {
+          "name": "land_tot_imps_yn",
+          "type": "VARCHAR(1)",
+          "nullable": true,
+          "logical": "토지집계불가여부",
+          "domain": "여부C1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "토지집계불가여부. 토지 집계 불가(1=예, 농림비율 0 처리). 원천 1.0→Y, 0.0→N, 빈칸→NULL의 일대일 표기 변환"
+        },
+        {
+          "name": "fclt_tot_omsn_suspcn_yn",
+          "type": "VARCHAR(1)",
+          "nullable": true,
+          "logical": "시설집계누락의심여부",
+          "domain": "여부C1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시설집계누락의심여부. 시설 집계 누락 의심(1=예, 시설 지표 산출 제외). 원천 1.0→Y, 0.0→N, 빈칸→NULL의 일대일 표기 변환"
+        },
+        {
+          "name": "sigun_ecnm_aprt_yn",
+          "type": "VARCHAR(1)",
+          "nullable": true,
+          "logical": "시군경제배분여부",
+          "domain": "여부C1",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군경제배분여부. 사업체·종사자를 시군 값으로 배분(1=예, 11개 시군 전체). 원천 1.0→Y, 0.0→N, 빈칸→NULL의 일대일 표기 변환"
+        }
+      ],
+      "null_counts": {
+        "sigun_cd": 2,
+        "emd_nm": 13,
+        "bzent_cnt": 138,
+        "prctr_cnt": 138,
+        "ppltn1kper_bzent_cnt": 2,
+        "ppltn100per_prctr_cnt": 2,
+        "hous_lcpmt_hstry_absn_yn": 13,
+        "land_tot_imps_yn": 13,
+        "fclt_tot_omsn_suspcn_yn": 13,
+        "sigun_ecnm_aprt_yn": 13,
+        "aptcpx_lcpmt_hh_cnt": 72,
+        "arch_tyrs_avg_nvl": 72
+      },
+      "periods": {
+        "crtr_ym": [
+          "202610"
+        ]
+      },
+      "source": "tb_infra_status",
+      "source_file": "90_작업이력/분석담당자/ayseok/정주 환경 분석/개발전달/mart/tb_infra_status.csv",
+      "source_sha256": "7bc80413c2db83b94a2f0d46e701f2f706f77dd91dcc60b21003db56ceabb361",
+      "first_row": [
+        "202610",
+        "CB_DONG_AVG",
+        "43",
+        "",
+        "충청북도",
+        "",
+        "10434.7",
+        "36449.7",
+        "381.2",
+        "2353.9",
+        "2405.2",
+        "1658.6",
+        "13.4",
+        "49.6",
+        "9417182477.4",
+        "1.0",
+        "13.5",
+        "4.3",
+        "3.2",
+        "5.1",
+        "2.0",
+        "70.5",
+        "1.0",
+        "0.1",
+        "195.6",
+        "3.8",
+        "108643.8",
+        "0.1",
+        "3.0",
+        "0.1",
+        "3.3",
+        "6.5",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "tn_stlmt_env_fclt_pstn_info",
+      "logical": "정주환경시설위치정보",
+      "pk": [
+        "crtr_ym",
+        "fclt_pstn_sn"
+      ],
+      "rows": 17581,
+      "columns": [
+        {
+          "name": "crtr_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "logical": "기준연월",
+          "domain": "연월C6",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "기준연월. 분석 기준 연월(YYYYMM, 마트 생성월). 분석 대상 자료의 관측월이 아닌 마트 생성 기준연월. 원천 STDR_YM을 유지"
+        },
+        {
+          "name": "fclt_pstn_sn",
+          "type": "BIGINT",
+          "nullable": false,
+          "logical": "시설위치일련번호",
+          "domain": "일련번호N19",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "시설위치일련번호. 신규 전달용 식별자. 동일한 시설 행의 원본 중복 29건을 삭제하지 않기 위한 전달용 행 식별자. 시설 고유 관리번호가 아니며 다른 파일 버전 사이의 영속 ID로 사용하지 않음"
+        },
+        {
+          "name": "fclt_type_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "logical": "시설유형코드",
+          "domain": "코드V20",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "기관표준도메인 등록",
+          "description": "시설유형코드. 시설유형 코드"
+        },
+        {
+          "name": "fclt_type_nm",
+          "type": "VARCHAR(300)",
+          "nullable": false,
+          "logical": "시설유형명",
+          "domain": "명V300",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시설유형명. 시설유형명"
+        },
+        {
+          "name": "fclt_nm",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "logical": "시설명",
+          "domain": "명V256",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시설명. 시설명"
+        },
+        {
+          "name": "busstop_id",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "logical": "버스정류장아이디",
+          "domain": "명V20",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "버스정류장아이디. 원천 버스정류소 ID를 문자열로 보존. 버스정류장만 값이 있고 다른 시설은 NULL. 파일 행 식별번호와 구분"
+        },
+        {
+          "name": "lat",
+          "type": "NUMERIC(12,10)",
+          "nullable": false,
+          "logical": "위도",
+          "domain": "위도N12,10",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "위도. 위도(WGS84). WGS84. 원천 소수 최대 10자리 보존"
+        },
+        {
+          "name": "lot",
+          "type": "NUMERIC(13,10)",
+          "nullable": false,
+          "logical": "경도",
+          "domain": "경도N13,10",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "경도. 경도(WGS84). WGS84. 원천 소수 최대 10자리 보존"
+        },
+        {
+          "name": "mois_dong_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "logical": "행정안전부행정동코드",
+          "domain": "코드C10",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "행정안전부행정동코드. 행정동코드(10자리, 문자열). 10자리 원천 코드를 유지. 미매핑은 NULL로 보존"
+        },
+        {
+          "name": "sgg_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "시군구명",
+          "domain": "명V40",
+          "term_status": "공통표준용어 재사용",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "시군구명. 시군명. 원천 청주시 상당구/서원구/청원구/흥덕구를 보존. 다른 시군은 원천 시군명 그대로 유지"
+        },
+        {
+          "name": "emd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "logical": "읍면동명",
+          "domain": "명V40",
+          "term_status": "기관표준용어 등록",
+          "domain_status": "공통표준도메인 재사용",
+          "description": "읍면동명. 읍면동명"
+        }
+      ],
+      "null_counts": {
+        "mois_dong_cd": 8
+      },
+      "periods": {
+        "crtr_ym": [
+          "202610"
+        ]
+      },
+      "source": "tb_infra_point",
+      "source_file": "90_작업이력/분석담당자/ayseok/정주 환경 분석/개발전달/mart/tb_infra_point.csv",
+      "source_sha256": "5c112d094df2127aa7bc97e35c19610b8482e75a5fa606428839bf3b8f86b6ca",
+      "first_row": [
+        "202610",
+        "1",
+        "bus",
+        "버스정류장",
+        "원이담",
+        "TSB280000037",
+        "36.868275",
+        "127.8645188",
+        "4376031000",
+        "괴산군",
+        "감물면"
+      ],
+      "duplicates_excluding_row_id": 29
+    }
+  ]
+}

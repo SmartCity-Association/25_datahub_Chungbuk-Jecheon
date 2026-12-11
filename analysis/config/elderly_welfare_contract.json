@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "description": "고령인구 복지취약지역 분석 결과 4종 적재 계약",
+  "source_files": {
+    "workbook": "복지취약지역_공간분석_결과.xlsx",
+    "grid_csv": "고령생활인구_격자.csv"
+  },
+  "regional_hierarchy": [
+    {"sgg_prefix": "43111", "sigun_cd": "43110", "sigun_nm": "청주시"},
+    {"sgg_prefix": "43112", "sigun_cd": "43110", "sigun_nm": "청주시"},
+    {"sgg_prefix": "43113", "sigun_cd": "43110", "sigun_nm": "청주시"},
+    {"sgg_prefix": "43114", "sigun_cd": "43110", "sigun_nm": "청주시"},
+    {"sgg_prefix": "43130", "sigun_cd": "43130", "sigun_nm": "충주시"},
+    {"sgg_prefix": "43150", "sigun_cd": "43150", "sigun_nm": "제천시"},
+    {"sgg_prefix": "43720", "sigun_cd": "43720", "sigun_nm": "보은군"},
+    {"sgg_prefix": "43730", "sigun_cd": "43730", "sigun_nm": "옥천군"},
+    {"sgg_prefix": "43740", "sigun_cd": "43740", "sigun_nm": "영동군"},
+    {"sgg_prefix": "43745", "sigun_cd": "43745", "sigun_nm": "증평군"},
+    {"sgg_prefix": "43750", "sigun_cd": "43750", "sigun_nm": "진천군"},
+    {"sgg_prefix": "43760", "sigun_cd": "43760", "sigun_nm": "괴산군"},
+    {"sgg_prefix": "43770", "sigun_cd": "43770", "sigun_nm": "음성군"},
+    {"sgg_prefix": "43800", "sigun_cd": "43800", "sigun_nm": "단양군"}
+  ],
+  "ctpv": {"rgn_cd": "43", "rgn_nm": "충청북도"},
+  "code_values": {
+    "anls_unit_se_cd": {"DONG": "읍면동", "SGG": "시군", "CTPV": "시도(충청북도 전체)"},
+    "wlfar_vlnrb_grd_nm": ["1등급", "2등급", "3등급", "4등급", "5등급"],
+    "hotspot_jgmt_nm": ["핫스팟 99%", "핫스팟 95%", "핫스팟 90%", "유의하지 않음", "콜드스팟 90%", "콜드스팟 95%", "콜드스팟 99%"],
+    "crsp_se_nm": ["최우선 대응", "우선 대응", "관찰"]
+  },
+  "tables": [
+    {
+      "key": "vulnerability",
+      "source": "workbook",
+      "sheet": "1. 읍면동별 결과",
+      "table_name": "tn_emd_eldrly_wlfar_vlnrb_anls_rslt",
+      "description": "읍면동고령복지취약분석결과",
+      "period_column": "crtr_ym",
+      "pk_columns": ["crtr_ym", "mois_dong_cd"],
+      "indexes": [["crtr_ym", "sigun_cd"]],
+      "columns": [
+        {"source": null, "target": "crtr_ym", "db_type": "CHAR(6)", "nullable": false, "logical_name": "기준연월", "domain": "연월C6", "transform": "param_crtr_ym", "description": "분석 기준연월. 원천 시트에 컬럼이 없어 적재 시 지정(기본 202512, 2025년 12월 주민등록 기준)"},
+        {"source": "행정동코드", "target": "mois_dong_cd", "db_type": "VARCHAR(10)", "nullable": false, "logical_name": "행정안전부행정동코드", "domain": "코드V10", "transform": "dong_cd", "description": "원천 10자리 행정동코드"},
+        {"source": null, "target": "sigun_cd", "db_type": "VARCHAR(5)", "nullable": false, "logical_name": "시군코드", "domain": "코드V5", "transform": "derived_sigun_cd", "description": "행정동코드 앞 5자리로 정한 시군코드. 청주시 4개 구는 43110"},
+        {"source": "시군", "target": "sigun_nm", "db_type": "VARCHAR(40)", "nullable": false, "logical_name": "시군명", "domain": "명V40", "transform": "sigun_nm", "description": "원천 시군명"},
+        {"source": "읍면동", "target": "emd_nm", "db_type": "VARCHAR(40)", "nullable": false, "logical_name": "읍면동명", "domain": "명V40", "transform": "text", "description": "원천 읍면동명(표기 변경 없음)"},
+        {"source": "65세 이상 인구 비율(%)", "target": "eldrly_ppltn_rt", "db_type": "NUMERIC(5,2)", "nullable": false, "logical_name": "고령인구비율", "domain": "율N5,2", "transform": "number", "min": 0, "max": 100, "description": "주민등록인구 중 65세 이상 인구 비율(%)"},
+        {"source": "65세 이상 인구수(명)", "target": "eldrly_ppltn_cnt", "db_type": "NUMERIC(12,1)", "nullable": false, "logical_name": "고령인구수", "domain": "수N12,1", "transform": "number", "min": 0, "description": "65세 이상 주민등록인구수(명)"},
+        {"source": "최근 5년 고령인구 증감률(%)", "target": "eldrly_ppltn_icdc_rt", "db_type": "NUMERIC(7,2)", "nullable": false, "logical_name": "고령인구증감비율", "domain": "율N7,2", "transform": "number", "description": "최근 5년(2020년 12월 대비 2025년 12월) 65세 이상 인구 증감률(%)"},
+        {"source": "65세 이상 1천 명당 노인복지시설 수(개)", "target": "eldrly_ppltn1kper_snwlfclt_cnt", "db_type": "NUMERIC(10,3)", "nullable": false, "logical_name": "고령인구천명당노인복지시설수", "domain": "수N10,3", "transform": "number", "min": 0, "description": "65세 이상 인구 1천 명당 노인복지시설 수(개)"},
+        {"source": "인구 1천 명당 병원·의원 수(개)", "target": "ppltn1kper_hsptl_clin_cnt", "db_type": "NUMERIC(10,3)", "nullable": false, "logical_name": "인구천명당병원의원수", "domain": "수N10,3", "transform": "number", "min": 0, "description": "인구 1천 명당 병원·의원 수(개)"},
+        {"source": "버스정류장 밀도(생활권 면적 기준)(개/㎢)", "target": "busstop_dnsty", "db_type": "NUMERIC(7,2)", "nullable": false, "logical_name": "버스정류장밀도", "domain": "수N7,2", "transform": "number", "min": 0, "description": "생활권 면적 1㎢당 버스정류장 수(개/㎢)"},
+        {"source": "고령인구 밀집 점수", "target": "eldrly_ppltn_cnctr_scr", "db_type": "NUMERIC(7,2)", "nullable": false, "logical_name": "고령인구밀집점수", "domain": "수N7,2", "transform": "number", "min": 0, "max": 100, "description": "고령인구 밀집 영역 점수(0~100, 클수록 취약)"},
+        {"source": "복지·의료 접근 점수", "target": "wlfar_mdlcr_acs_scr", "db_type": "NUMERIC(7,2)", "nullable": false, "logical_name": "복지의료접근점수", "domain": "수N7,2", "transform": "number", "min": 0, "max": 100, "description": "복지·의료 접근 영역 점수(0~100, 클수록 취약)"},
+        {"source": "이동 접근 점수", "target": "mvmn_acs_scr", "db_type": "NUMERIC(7,2)", "nullable": false, "logical_name": "이동접근점수", "domain": "수N7,2", "transform": "number", "min": 0, "max": 100, "description": "이동 접근 영역 점수(0~100, 클수록 취약)"},
+        {"source": "복지 취약성 지수", "target": "wlfar_vlnrb_idx", "db_type": "NUMERIC(5,2)", "nullable": false, "logical_name": "복지취약지수", "domain": "율N5,2", "transform": "number", "min": 0, "max": 100, "description": "3개 영역 6개 지표의 AHP 가중 합(0~100, 클수록 취약)"},
+        {"source": "순위", "target": "ctpv_rnk", "db_type": "NUMERIC(10,0)", "nullable": false, "logical_name": "시도순위", "domain": "수N10", "transform": "integral", "min": 1, "description": "충북 153개 읍면동 중 복지취약지수 순위(1=가장 취약)"},
+        {"source": "등급", "target": "wlfar_vlnrb_grd_nm", "db_type": "VARCHAR(40)", "nullable": false, "logical_name": "복지취약등급명", "domain": "명V40", "transform": "text", "allowed": "wlfar_vlnrb_grd_nm", "description": "복지취약지수 5분위 등급(1등급=상위 20%)"},
+        {"source": "취약 요인", "target": "vlnrb_fctr_cn", "db_type": "VARCHAR(200)", "nullable": true, "logical_name": "취약요인내용", "domain": "내용V200", "transform": "text", "description": "취약 요인으로 판정된 지표 목록(쉼표 구분 원문)"},
+        {"source": "Gi* z(지수)", "target": "wlfar_vlnrb_idx_hotspot_stndrz_scr", "db_type": "NUMERIC(10,3)", "nullable": false, "logical_name": "복지취약지수핫스팟표준화점수", "domain": "수N10,3", "transform": "number", "description": "복지취약지수의 Getis-Ord Gi* 표준화 점수(z)"},
+        {"source": "Gi* p(지수)", "target": "wlfar_vlnrb_idx_hotspot_sgnfprb", "db_type": "NUMERIC(5,4)", "nullable": false, "logical_name": "복지취약지수핫스팟유의확률", "domain": "율N5,4", "transform": "number", "min": 0, "max": 1, "description": "복지취약지수 Gi* 유의확률(p)"},
+        {"source": "핫스팟(지수)", "target": "wlfar_vlnrb_idx_hotspot_jgmt_nm", "db_type": "VARCHAR(40)", "nullable": false, "logical_name": "복지취약지수핫스팟판정명", "domain": "명V40", "transform": "text", "allowed": "hotspot_jgmt_nm", "description": "복지취약지수 핫스팟·콜드스팟 판정(신뢰수준)"},
+        {"source": "Gi* z(고령인구 비율)", "target": "eldrly_ppltn_rt_hotspot_stndrz_scr", "db_type": "NUMERIC(10,3)", "nullable": false, "logical_name": "고령인구비율핫스팟표준화점수", "domain": "수N10,3", "transform": "number", "description": "고령인구비율의 Getis-Ord Gi* 표준화 점수(z)"},
+        {"source": "Gi* p(고령인구 비율)", "target": "eldrly_ppltn_rt_hotspot_sgnfprb", "db_type": "NUMERIC(5,4)", "nullable": false, "logical_name": "고령인구비율핫스팟유의확률", "domain": "율N5,4", "transform": "number", "min": 0, "max": 1, "description": "고령인구비율 Gi* 유의확률(p)"},
+        {"source": "핫스팟(고령인구 비율)", "target": "eldrly_ppltn_rt_hotspot_jgmt_nm", "db_type": "VARCHAR(40)", "nullable": false, "logical_name": "고령인구비율핫스팟판정명", "domain": "명V40", "transform": "text", "allowed": "hotspot_jgmt_nm", "description": "고령인구비율 핫스팟·콜드스팟 판정(신뢰수준)"},
+        {"source": "대응 구분", "target": "crsp_se_nm", "db_type": "VARCHAR(40)", "nullable": false, "logical_name": "대응구분명", "domain": "명V40", "transform": "text", "allowed": "crsp_se_nm", "description": "돌봄 대응 구분(최우선 대응: 1등급+핫스팟 95% 이상, 우선 대응, 관찰)"}
+      ]
+    },
+    {
+      "key": "living_population",
+      "source": "workbook",
+      "sheet": ["5. 읍면동별 고령 생활인구", "4. 시군별 고령 생활인구"],
+      "table_name": "tn_eldrly_dlylvng_ppltn_stats",
+      "description": "고령생활인구통계",
+      "period_column": "crtr_yr",
+      "pk_columns": ["crtr_yr", "anls_unit_se_cd", "rgn_cd"],
+      "indexes": [["crtr_yr", "sigun_cd"]],
+      "columns": [
+        {"source": null, "target": "crtr_yr", "db_type": "CHAR(4)", "nullable": false, "logical_name": "기준연도", "domain": "연도C4", "transform": "header_crtr_yr", "description": "비교 기준 연도(원천 헤더의 나중 연도, 예 2025)"},
+        {"source": null, "target": "cmpr_yr", "db_type": "CHAR(4)", "nullable": false, "logical_name": "비교연도", "domain": "연도C4", "transform": "header_cmpr_yr", "description": "비교 대상 연도(원천 헤더의 앞 연도, 예 2024)"},
+        {"source": null, "target": "anls_unit_se_cd", "db_type": "VARCHAR(20)", "nullable": false, "logical_name": "분석단위구분코드", "domain": "코드V20", "transform": "anls_unit", "allowed": "anls_unit_se_cd", "description": "DONG 읍면동, SGG 시군, CTPV 충청북도 전체"},
+        {"source": null, "target": "rgn_cd", "db_type": "VARCHAR(10)", "nullable": false, "logical_name": "지역코드", "domain": "코드V10", "transform": "rgn_cd", "description": "DONG은 행정동코드 10자리, SGG는 시군코드 5자리, CTPV는 시도코드 43"},
+        {"source": null, "target": "rgn_nm", "db_type": "VARCHAR(200)", "nullable": false, "logical_name": "지역명", "domain": "명V200", "transform": "rgn_nm", "description": "DONG은 읍면동명, SGG는 시군명, CTPV는 충청북도"},
+        {"source": null, "target": "sigun_cd", "db_type": "VARCHAR(5)", "nullable": true, "logical_name": "시군코드", "domain": "코드V5", "transform": "derived_sigun_cd", "description": "소속 시군코드(CTPV 행은 없음)"},
+        {"source": null, "target": "sigun_nm", "db_type": "VARCHAR(40)", "nullable": true, "logical_name": "시군명", "domain": "명V40", "transform": "sigun_nm", "description": "소속 시군명(CTPV 행은 없음)"},
+        {"source": "생활인구 {cmpr_yr}", "target": "cmpr_yr_avg_dlylvng_ppltn_cnt", "db_type": "NUMERIC(12,1)", "nullable": false, "logical_name": "비교연도평균생활인구수", "domain": "수N12,1", "transform": "number", "min": 0, "description": "비교연도 전체 생활인구 연평균(명). 연간 시간대별 합계 ÷ (연 일수 × 24)"},
+        {"source": "생활인구 {crtr_yr}", "target": "crtr_yr_avg_dlylvng_ppltn_cnt", "db_type": "NUMERIC(12,1)", "nullable": false, "logical_name": "기준연도평균생활인구수", "domain": "수N12,1", "transform": "number", "min": 0, "description": "기준연도 전체 생활인구 연평균(명)"},
+        {"source": "65세 이상 생활인구 {cmpr_yr}", "target": "cmpr_yr_eldrly_avg_dlylvng_ppltn_cnt", "db_type": "NUMERIC(12,1)", "nullable": false, "logical_name": "비교연도고령평균생활인구수", "domain": "수N12,1", "transform": "number", "min": 0, "description": "비교연도 65세 이상 생활인구 연평균(명)"},
+        {"source": "65세 이상 생활인구 {crtr_yr}", "target": "crtr_yr_eldrly_avg_dlylvng_ppltn_cnt", "db_type": "NUMERIC(12,1)", "nullable": false, "logical_name": "기준연도고령평균생활인구수", "domain": "수N12,1", "transform": "number", "min": 0, "description": "기준연도 65세 이상 생활인구 연평균(명)"},
+        {"source": "65세 이상 증감(명)", "target": "eldrly_avg_dlylvng_ppltn_icdc_cnt", "db_type": "NUMERIC(12,1)", "nullable": false, "logical_name": "고령평균생활인구증감수", "domain": "수N12,1", "transform": "number", "description": "기준연도 − 비교연도 65세 이상 생활인구(명)"},
+        {"source": "65세 이상 증감률(%)", "target": "eldrly_avg_dlylvng_ppltn_icdc_rt", "db_type": "NUMERIC(7,2)", "nullable": false, "logical_name": "고령평균생활인구증감비율", "domain": "율N7,2", "transform": "number", "description": "65세 이상 생활인구 증감률(%)"},
+        {"source": "65세 이상 비중 {cmpr_yr}(%)", "target": "cmpr_yr_eldrly_dlylvng_ppltn_rt", "db_type": "NUMERIC(5,2)", "nullable": false, "logical_name": "비교연도고령생활인구비율", "domain": "율N5,2", "transform": "number", "min": 0, "max": 100, "description": "비교연도 생활인구 중 65세 이상 비중(%)"},
+        {"source": "65세 이상 비중 {crtr_yr}(%)", "target": "crtr_yr_eldrly_dlylvng_ppltn_rt", "db_type": "NUMERIC(5,2)", "nullable": false, "logical_name": "기준연도고령생활인구비율", "domain": "율N5,2", "transform": "number", "min": 0, "max": 100, "description": "기준연도 생활인구 중 65세 이상 비중(%)"},
+        {"source": "65세 이상 비중 변화(%p)", "target": "eldrly_dlylvng_ppltn_rt_icdc_nvl", "db_type": "NUMERIC(7,2)", "nullable": false, "logical_name": "고령생활인구비율증감수치", "domain": "수N7,2", "transform": "number", "description": "65세 이상 비중 변화(%p)"},
+        {"source": ["증감률 순위(충북)", "증감률 순위"], "target": "ctpv_rnk", "db_type": "NUMERIC(10,0)", "nullable": true, "logical_name": "시도순위", "domain": "수N10", "transform": "integral", "min": 1, "description": "충북 내 65세 이상 생활인구 증감률 순위(DONG은 153개 중, SGG는 11개 중, CTPV는 없음)"},
+        {"source": "증감률 순위(시군 내)", "target": "sigun_rnk", "db_type": "NUMERIC(10,0)", "nullable": true, "logical_name": "시군순위", "domain": "수N10", "transform": "integral", "min": 1, "description": "시군 내 읍면동 증감률 순위(DONG만)"}
+      ]
+    },
+    {
+      "key": "population_rate",
+      "source": "workbook",
+      "sheet": "3. 시군별 고령인구 비율 추이",
+      "table_name": "tn_eldrly_ppltn_rt_stats",
+      "description": "고령인구비율통계",
+      "period_column": "crtr_yr",
+      "pk_columns": ["crtr_yr", "anls_unit_se_cd", "rgn_cd"],
+      "indexes": [],
+      "columns": [
+        {"source": null, "target": "crtr_yr", "db_type": "CHAR(4)", "nullable": false, "logical_name": "기준연도", "domain": "연도C4", "transform": "header_year", "description": "주민등록인구 기준연도(각 연도 12월)"},
+        {"source": null, "target": "anls_unit_se_cd", "db_type": "VARCHAR(20)", "nullable": false, "logical_name": "분석단위구분코드", "domain": "코드V20", "transform": "anls_unit", "allowed": "anls_unit_se_cd", "description": "SGG 시군, CTPV 충청북도 전체"},
+        {"source": null, "target": "rgn_cd", "db_type": "VARCHAR(10)", "nullable": false, "logical_name": "지역코드", "domain": "코드V10", "transform": "rgn_cd", "description": "SGG는 시군코드 5자리, CTPV는 시도코드 43"},
+        {"source": "시군", "target": "rgn_nm", "db_type": "VARCHAR(200)", "nullable": false, "logical_name": "지역명", "domain": "명V200", "transform": "rgn_nm", "description": "시군명 또는 충청북도"},
+        {"source": "{year}년", "target": "eldrly_ppltn_rt", "db_type": "NUMERIC(5,2)", "nullable": false, "logical_name": "고령인구비율", "domain": "율N5,2", "transform": "number", "min": 0, "max": 100, "description": "해당 연도 12월 주민등록인구 중 65세 이상 비율(%)"}
+      ]
+    },
+    {
+      "key": "grid",
+      "source": "grid_csv",
+      "table_name": "tn_grid_eldrly_dlylvng_ppltn_stats",
+      "description": "격자고령생활인구통계",
+      "period_column": "crtr_yr",
+      "pk_columns": ["crtr_yr", "grid_xcrd", "grid_ycrd"],
+      "indexes": [["crtr_yr", "mois_dong_cd"], ["crtr_yr", "sigun_cd"]],
+      "columns": [
+        {"source": null, "target": "crtr_yr", "db_type": "CHAR(4)", "nullable": false, "logical_name": "기준연도", "domain": "연도C4", "transform": "header_crtr_yr", "description": "비교 기준 연도(원천 헤더의 나중 연도)"},
+        {"source": null, "target": "cmpr_yr", "db_type": "CHAR(4)", "nullable": false, "logical_name": "비교연도", "domain": "연도C4", "transform": "header_cmpr_yr", "description": "비교 대상 연도(원천 헤더의 앞 연도)"},
+        {"source": "X", "target": "grid_xcrd", "db_type": "NUMERIC(10,0)", "nullable": false, "logical_name": "격자X좌표", "domain": "좌표N10", "transform": "integral", "description": "50m 격자 중심 X좌표(EPSG:5179, m)"},
+        {"source": "Y", "target": "grid_ycrd", "db_type": "NUMERIC(10,0)", "nullable": false, "logical_name": "격자Y좌표", "domain": "좌표N10", "transform": "integral", "description": "50m 격자 중심 Y좌표(EPSG:5179, m)"},
+        {"source": "행정동코드", "target": "mois_dong_cd", "db_type": "VARCHAR(10)", "nullable": false, "logical_name": "행정안전부행정동코드", "domain": "코드V10", "transform": "dong_cd", "description": "격자가 속한 행정동코드(기준연도 코드로 통일)"},
+        {"source": null, "target": "sigun_cd", "db_type": "VARCHAR(5)", "nullable": false, "logical_name": "시군코드", "domain": "코드V5", "transform": "derived_sigun_cd", "description": "행정동코드 앞 5자리로 정한 시군코드. 청주시 4개 구는 43110"},
+        {"source": "65세 이상 생활인구 {cmpr_yr}", "target": "cmpr_yr_eldrly_avg_dlylvng_ppltn_cnt", "db_type": "NUMERIC(12,1)", "nullable": false, "logical_name": "비교연도고령평균생활인구수", "domain": "수N12,1", "transform": "number", "min": 0, "description": "비교연도 격자의 65세 이상 생활인구 연평균(명)"},
+        {"source": "65세 이상 생활인구 {crtr_yr}", "target": "crtr_yr_eldrly_avg_dlylvng_ppltn_cnt", "db_type": "NUMERIC(12,1)", "nullable": false, "logical_name": "기준연도고령평균생활인구수", "domain": "수N12,1", "transform": "number", "min": 0, "description": "기준연도 격자의 65세 이상 생활인구 연평균(명)"},
+        {"source": "65세 이상 증감(명)", "target": "eldrly_avg_dlylvng_ppltn_icdc_cnt", "db_type": "NUMERIC(12,1)", "nullable": false, "logical_name": "고령평균생활인구증감수", "domain": "수N12,1", "transform": "number", "description": "기준연도 − 비교연도 65세 이상 생활인구(명)"}
+      ]
+    }
+  ],
+  "new_standard_candidates": {
+    "words": [
+      {"name": "비교", "abbr": "CMPR", "english": "Comparison", "format": "N", "description": "둘 이상의 대상을 견주어 차이를 살핌"},
+      {"name": "취약", "abbr": "VLNRB", "english": "Vulnerable", "format": "N", "description": "무르고 약하여 어려움에 대응하기 어려운 상태"},
+      {"name": "밀집", "abbr": "CNCTR", "english": "Concentration", "format": "N", "description": "빈틈없이 빽빽하게 모여 있음"},
+      {"name": "핫스팟", "abbr": "HOTSPOT", "english": "Hot Spot", "format": "N", "description": "값이 높은 지역이 공간적으로 모여 있는 곳(Getis-Ord Gi*)"},
+      {"name": "유의확률", "abbr": "SGNFPRB", "english": "Significance Probability", "format": "Y", "domain_class": "율", "description": "통계 검정에서 귀무가설이 맞을 때 관측값 이상이 나올 확률(p값)"},
+      {"name": "격자", "abbr": "GRID", "english": "Grid", "format": "N", "description": "일정한 크기로 나눈 정사각형 공간 단위"}
+    ],
+    "common_words_used": ["대응(CRSP)", "접근(ACS)", "X좌표(XCRD)", "Y좌표(YCRD)"],
+    "domains": [
+      {"name": "율N5,4", "class": "율", "type": "NUMERIC", "length": 5, "scale": 4, "description": "0~1 범위의 확률·비율(소수 4자리)"},
+      {"name": "좌표N10", "class": "좌표", "type": "NUMERIC", "length": 10, "scale": 0, "description": "투영좌표계(EPSG:5179)의 m 단위 정수 좌표"}
+    ]
+  }
+}

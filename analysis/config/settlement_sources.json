@@ -1,0 +1,75 @@
+{
+  "settlement_card_etl_01": {
+    "file": "../sql/settlement/sources/settlement_card_etl_01.sql"
+  },
+  "settlement_public_data_01": {
+    "file": "../sql/settlement/sources/settlement_public_data_01.sql"
+  },
+  "settlement_public_data_02": {
+    "file": "../sql/settlement/sources/settlement_public_data_02.sql"
+  },
+  "settlement_public_data_03": {
+    "file": "../sql/settlement/sources/settlement_public_data_03.sql"
+  },
+  "settlement_public_data_04": {
+    "file": "../sql/settlement/sources/settlement_public_data_04.sql"
+  },
+  "settlement_public_data_05": {
+    "file": "../sql/settlement/sources/settlement_public_data_05.sql"
+  },
+  "settlement_public_data_06": {
+    "file": "../sql/settlement/sources/settlement_public_data_06.sql"
+  },
+  "settlement_public_data_07": {
+    "file": "../sql/settlement/sources/settlement_public_data_07.sql"
+  },
+  "settlement_public_data_08": {
+    "file": "../sql/settlement/sources/settlement_public_data_08.sql"
+  },
+  "settlement_public_data_09": {
+    "file": "../sql/settlement/sources/settlement_public_data_09.sql"
+  },
+  "settlement_public_data_10": {
+    "file": "../sql/settlement/sources/settlement_public_data_10.sql"
+  },
+  "settlement_public_data_11": {
+    "file": "../sql/settlement/sources/settlement_public_data_11.sql"
+  },
+  "settlement_public_data_12": {
+    "file": "../sql/settlement/sources/settlement_public_data_12.sql"
+  },
+  "settlement_public_data_13": {
+    "file": "../sql/settlement/sources/settlement_public_data_13.sql"
+  },
+  "settlement_public_data_14": {
+    "file": "../sql/settlement/sources/settlement_public_data_14.sql"
+  },
+  "settlement_public_data_15": {
+    "file": "../sql/settlement/sources/settlement_public_data_15.sql"
+  },
+  "settlement_public_data_16": {
+    "file": "../sql/settlement/sources/settlement_public_data_16.sql"
+  },
+  "settlement_public_data_17": {
+    "file": "../sql/settlement/sources/settlement_public_data_17.sql"
+  },
+  "settlement_public_data_18": {
+    "file": "../sql/settlement/sources/settlement_public_data_18.sql"
+  },
+  "settlement_public_data_19": {
+    "file": "../sql/settlement/sources/settlement_public_data_19.sql"
+  },
+  "settlement_public_data_20": {
+    "file": "../sql/settlement/sources/settlement_public_data_20.sql"
+  },
+  "settlement_public_data_21": {
+    "file": "../sql/settlement/sources/settlement_public_data_21.sql"
+  },
+  "settlement_public_data_22": {
+    "file": "../sql/settlement/sources/settlement_public_data_22.sql"
+  },
+  "card_raw": {
+    "file": "../sql/settlement/sources/card_raw.sql",
+    "required_month_column": "std_ymd"
+  }
+}

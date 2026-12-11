@@ -1,0 +1,23 @@
+# Versions exercised by the standalone CSV pipeline are recorded in constraints-tested.txt.
+-c constraints-tested.txt
+-r preprocessing/requirements.txt
+pandas
+numpy
+SQLAlchemy
+psycopg2-binary
+PyMySQL
+geopandas
+pyproj
+pyarrow
+scipy
+scikit-learn
+shap
+openpyxl
+ipython
+requests
+duckdb>=1.4,<3
+sqlglot>=30,<31
+psutil>=7,<8
+libpysal>=4.13,<5
+esda==2.8.0
+numba

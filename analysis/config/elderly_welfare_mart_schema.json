@@ -1,0 +1,389 @@
+{
+  "tables": [
+    {
+      "name": "tn_emd_eldrly_wlfar_vlnrb_anls_rslt",
+      "pk": [
+        "crtr_ym",
+        "mois_dong_cd"
+      ],
+      "period_column": "crtr_ym",
+      "columns": [
+        {
+          "name": "crtr_ym",
+          "type": "CHAR(6)",
+          "nullable": false,
+          "comment": "기준연월"
+        },
+        {
+          "name": "mois_dong_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "comment": "행정안전부행정동코드"
+        },
+        {
+          "name": "sigun_cd",
+          "type": "VARCHAR(5)",
+          "nullable": false,
+          "comment": "시군코드"
+        },
+        {
+          "name": "sigun_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "comment": "시군명"
+        },
+        {
+          "name": "emd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "comment": "읍면동명"
+        },
+        {
+          "name": "eldrly_ppltn_rt",
+          "type": "NUMERIC(5,2)",
+          "nullable": false,
+          "comment": "고령인구비율"
+        },
+        {
+          "name": "eldrly_ppltn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": false,
+          "comment": "고령인구수"
+        },
+        {
+          "name": "eldrly_ppltn_icdc_rt",
+          "type": "NUMERIC(7,2)",
+          "nullable": false,
+          "comment": "고령인구증감비율"
+        },
+        {
+          "name": "eldrly_ppltn1kper_snwlfclt_cnt",
+          "type": "NUMERIC(10,3)",
+          "nullable": false,
+          "comment": "고령인구천명당노인복지시설수"
+        },
+        {
+          "name": "ppltn1kper_hsptl_clin_cnt",
+          "type": "NUMERIC(10,3)",
+          "nullable": false,
+          "comment": "인구천명당병원의원수"
+        },
+        {
+          "name": "busstop_dnsty",
+          "type": "NUMERIC(7,2)",
+          "nullable": false,
+          "comment": "버스정류장밀도"
+        },
+        {
+          "name": "eldrly_ppltn_cnctr_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": false,
+          "comment": "고령인구밀집점수"
+        },
+        {
+          "name": "wlfar_mdlcr_acs_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": false,
+          "comment": "복지의료접근점수"
+        },
+        {
+          "name": "mvmn_acs_scr",
+          "type": "NUMERIC(7,2)",
+          "nullable": false,
+          "comment": "이동접근점수"
+        },
+        {
+          "name": "wlfar_vlnrb_idx",
+          "type": "NUMERIC(5,2)",
+          "nullable": false,
+          "comment": "복지취약지수"
+        },
+        {
+          "name": "ctpv_rnk",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "comment": "시도순위"
+        },
+        {
+          "name": "wlfar_vlnrb_grd_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "comment": "복지취약등급명"
+        },
+        {
+          "name": "vlnrb_fctr_cn",
+          "type": "VARCHAR(200)",
+          "nullable": true,
+          "comment": "취약요인내용"
+        },
+        {
+          "name": "wlfar_vlnrb_idx_hotspot_stndrz_scr",
+          "type": "NUMERIC(10,3)",
+          "nullable": false,
+          "comment": "복지취약지수핫스팟표준화점수"
+        },
+        {
+          "name": "wlfar_vlnrb_idx_hotspot_sgnfprb",
+          "type": "NUMERIC(5,4)",
+          "nullable": false,
+          "comment": "복지취약지수핫스팟유의확률"
+        },
+        {
+          "name": "wlfar_vlnrb_idx_hotspot_jgmt_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "comment": "복지취약지수핫스팟판정명"
+        },
+        {
+          "name": "eldrly_ppltn_rt_hotspot_stndrz_scr",
+          "type": "NUMERIC(10,3)",
+          "nullable": false,
+          "comment": "고령인구비율핫스팟표준화점수"
+        },
+        {
+          "name": "eldrly_ppltn_rt_hotspot_sgnfprb",
+          "type": "NUMERIC(5,4)",
+          "nullable": false,
+          "comment": "고령인구비율핫스팟유의확률"
+        },
+        {
+          "name": "eldrly_ppltn_rt_hotspot_jgmt_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "comment": "고령인구비율핫스팟판정명"
+        },
+        {
+          "name": "crsp_se_nm",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "comment": "대응구분명"
+        }
+      ]
+    },
+    {
+      "name": "tn_eldrly_dlylvng_ppltn_stats",
+      "pk": [
+        "crtr_yr",
+        "anls_unit_se_cd",
+        "rgn_cd"
+      ],
+      "period_column": "crtr_yr",
+      "columns": [
+        {
+          "name": "crtr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "comment": "기준연도"
+        },
+        {
+          "name": "cmpr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "comment": "비교연도"
+        },
+        {
+          "name": "anls_unit_se_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "comment": "분석단위구분코드"
+        },
+        {
+          "name": "rgn_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "comment": "지역코드"
+        },
+        {
+          "name": "rgn_nm",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "comment": "지역명"
+        },
+        {
+          "name": "sigun_cd",
+          "type": "VARCHAR(5)",
+          "nullable": true,
+          "comment": "시군코드"
+        },
+        {
+          "name": "sigun_nm",
+          "type": "VARCHAR(40)",
+          "nullable": true,
+          "comment": "시군명"
+        },
+        {
+          "name": "cmpr_yr_avg_dlylvng_ppltn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": false,
+          "comment": "비교연도평균생활인구수"
+        },
+        {
+          "name": "crtr_yr_avg_dlylvng_ppltn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": false,
+          "comment": "기준연도평균생활인구수"
+        },
+        {
+          "name": "cmpr_yr_eldrly_avg_dlylvng_ppltn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": false,
+          "comment": "비교연도고령평균생활인구수"
+        },
+        {
+          "name": "crtr_yr_eldrly_avg_dlylvng_ppltn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": false,
+          "comment": "기준연도고령평균생활인구수"
+        },
+        {
+          "name": "eldrly_avg_dlylvng_ppltn_icdc_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": false,
+          "comment": "고령평균생활인구증감수"
+        },
+        {
+          "name": "eldrly_avg_dlylvng_ppltn_icdc_rt",
+          "type": "NUMERIC(7,2)",
+          "nullable": false,
+          "comment": "고령평균생활인구증감비율"
+        },
+        {
+          "name": "cmpr_yr_eldrly_dlylvng_ppltn_rt",
+          "type": "NUMERIC(5,2)",
+          "nullable": false,
+          "comment": "비교연도고령생활인구비율"
+        },
+        {
+          "name": "crtr_yr_eldrly_dlylvng_ppltn_rt",
+          "type": "NUMERIC(5,2)",
+          "nullable": false,
+          "comment": "기준연도고령생활인구비율"
+        },
+        {
+          "name": "eldrly_dlylvng_ppltn_rt_icdc_nvl",
+          "type": "NUMERIC(7,2)",
+          "nullable": false,
+          "comment": "고령생활인구비율증감수치"
+        },
+        {
+          "name": "ctpv_rnk",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "comment": "시도순위"
+        },
+        {
+          "name": "sigun_rnk",
+          "type": "NUMERIC(10,0)",
+          "nullable": true,
+          "comment": "시군순위"
+        }
+      ]
+    },
+    {
+      "name": "tn_eldrly_ppltn_rt_stats",
+      "pk": [
+        "crtr_yr",
+        "anls_unit_se_cd",
+        "rgn_cd"
+      ],
+      "period_column": "crtr_yr",
+      "columns": [
+        {
+          "name": "crtr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "comment": "기준연도"
+        },
+        {
+          "name": "anls_unit_se_cd",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "comment": "분석단위구분코드"
+        },
+        {
+          "name": "rgn_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "comment": "지역코드"
+        },
+        {
+          "name": "rgn_nm",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "comment": "지역명"
+        },
+        {
+          "name": "eldrly_ppltn_rt",
+          "type": "NUMERIC(5,2)",
+          "nullable": false,
+          "comment": "고령인구비율"
+        }
+      ]
+    },
+    {
+      "name": "tn_grid_eldrly_dlylvng_ppltn_stats",
+      "pk": [
+        "crtr_yr",
+        "grid_xcrd",
+        "grid_ycrd"
+      ],
+      "period_column": "crtr_yr",
+      "columns": [
+        {
+          "name": "crtr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "comment": "기준연도"
+        },
+        {
+          "name": "cmpr_yr",
+          "type": "CHAR(4)",
+          "nullable": false,
+          "comment": "비교연도"
+        },
+        {
+          "name": "grid_xcrd",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "comment": "격자X좌표"
+        },
+        {
+          "name": "grid_ycrd",
+          "type": "NUMERIC(10,0)",
+          "nullable": false,
+          "comment": "격자Y좌표"
+        },
+        {
+          "name": "mois_dong_cd",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "comment": "행정안전부행정동코드"
+        },
+        {
+          "name": "sigun_cd",
+          "type": "VARCHAR(5)",
+          "nullable": false,
+          "comment": "시군코드"
+        },
+        {
+          "name": "cmpr_yr_eldrly_avg_dlylvng_ppltn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": false,
+          "comment": "비교연도고령평균생활인구수"
+        },
+        {
+          "name": "crtr_yr_eldrly_avg_dlylvng_ppltn_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": false,
+          "comment": "기준연도고령평균생활인구수"
+        },
+        {
+          "name": "eldrly_avg_dlylvng_ppltn_icdc_cnt",
+          "type": "NUMERIC(12,1)",
+          "nullable": false,
+          "comment": "고령평균생활인구증감수"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    --background: 255 255 255;
+    --foreground: 24 24 27;
+
+    --primary: 124 92 255;
+    --primary-foreground: 255 255 255;
+
+    --secondary: 244 244 245;
+    --secondary-foreground: 24 24 27;
+
+    --accent: 124 92 255;
+    --accent-foreground: 255 255 255;
+    --accent-soft: 124 92 255;
+    --accent-text: 91 63 230;
+
+    --muted: 250 250 250;
+    --muted-hover: 244 244 245;
+    --muted-foreground: 113 113 122;
+    --faint-foreground: 161 161 170;
+
+    --border: 237 237 237;
+    --input: 237 237 237;
+    --ring: 124 92 255;
+
+    --destructive: 200 67 67;
+    --destructive-foreground: 255 255 255;
+
+    --card: 255 255 255;
+    --card-foreground: 24 24 27;
+    --popover: 255 255 255;
+    --popover-foreground: 24 24 27;
+
+    --sidebar: 255 255 255;
+    --sidebar-foreground: 24 24 27;
+    --sidebar-accent: 244 244 245;
+    --sidebar-accent-foreground: 24 24 27;
+    --sidebar-border: 237 237 237;
+    --sidebar-ring: 124 92 255;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: rgb(var(--border));
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-family:
+      'Pretendard Variable',
+      Pretendard,
+      -apple-system,
+      BlinkMacSystemFont,
+      system-ui,
+      sans-serif;
+    letter-spacing: -0.1px;
+  }
+
+  #__next,
+  main {
+    height: 100%;
+  }
+}
