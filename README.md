@@ -42,3 +42,7 @@ FILE ETL을 새 DB 볼륨으로 처음 실행하면 `datasrc`와 빈 `datamart` 
 ## 라이선스 및 공유 범위
 
 공개 대상 코드는 [Apache License 2.0](LICENSE)을 따릅니다. 별도 배포 바이너리·모델·데이터는 각 구성 요소의 배포 조건을 확인하세요. 운영 데이터, DB 덤프, 내부 주소, 인증정보, 미승인 원천 파일과 이미지 아카이브는 커밋하지 않습니다.
+
+## 문의 및 지원
+
+ **E-mail : 충북과학기술혁신원** [cbdatahub@cbist.or.kr](mailto:cbdatahub@cbist.or.kr)
